@@ -1,0 +1,83 @@
+{
+  "updated": "2026-12-12",
+  "week": "Week of Dec 14–20, 2026",
+  "area": "Drive times are from North Providence, RI",
+  "headline": "Tins are down to about $12–15 profit each. Sell into holiday traffic, and only buy at retail.",
+  "keyPoints": [
+    "The overall card market is flat this week (TCGIndex +0.1%, PokemonWizard +0.9%, CardTrack −0.7%). Older cards are still the ones rising.",
+    "30th Celebration ex Tins keep slipping: about $47 each, down 14% in a week. At $29.99–32.99 retail that is roughly $12–15 profit selling in person for cash.",
+    "PSA (Nov 25), TAG (Nov 30) and CGC (Dec 3) no longer give number grades to English gold Mega Hyper Rares because the gold foil can fade. Sell those raw.",
+    "The Mega Greninja ex League Battle Deck is selling around $20 vs its $29.99 MSRP. Not a flip.",
+    "Modern cards barely moved this year: Scarlet & Violet / Mega Evolution singles up about 5% vs about 119% for EX-era cards (NerdSnack, Dec 5).",
+    "Holiday shoppers make the next two weeks a good time to sell at shows and on Facebook."
+  ],
+  "rules": {
+    "psaFee": 39.99,
+    "gradeMinRaw": 50,
+    "minFlipProfit": 10,
+    "showAccept": 0.85,
+    "shopPays": 0.775,
+    "paypalPct": 0.0349,
+    "paypalFixed": 0.49,
+    "ebayPct": 0.1325,
+    "ebayFixed": 0.40,
+    "bulkUnder": 2,
+    "tax": { "RI": 0.07, "MA": 0.0625, "CT": 0.0635, "Other": 0.07 }
+  },
+  "goldWarning": "Gold Mega Hyper Rares can't get a number grade from PSA, TAG or CGC right now, and the foil can fade over time. Sell it raw soon, after checking the gold under bright light.",
+  "vintageSets": ["base set", "jungle", "fossil", "team rocket", "gym heroes", "gym challenge", "neo ", "legendary collection", "expedition", "aquapolis", "skyridge", "ex ruby", "ex sapphire", "ex emerald", "ex deoxys", "ex dragon", "ex team", "ex hidden", "ex fire", "ex legend", "ex unseen", "ex delta", "ex holon", "ex crystal", "ex power", "diamond & pearl", "platinum", "heartgold", "call of legends", "evolutions", "xy promo", "celebrations"],
+  "sealed": [
+    { "name": "30th Celebration ex Tin", "keywords": ["30th", "tin"], "game": "pokemon", "msrp": 29.99, "market": 46.68, "change": "−14% in 7 days", "trend": "down", "note": "Still sliding about 14% a week. Sell this week rather than hold." },
+    { "name": "30th Celebration Pokémon Center ETB", "keywords": ["30th", "pokemon center", "elite trainer box"], "game": "pokemon", "msrp": 59.99, "market": 268.14, "change": "47% under its $504 high", "trend": "soft", "note": "About 4.5× MSRP but well off its high. Good time to sell one." },
+    { "name": "30th Celebration Ultra-Premium Collection (Day)", "keywords": ["30th", "ultra premium collection"], "game": "pokemon", "msrp": 179.99, "market": 293.82, "change": "53% under its high", "trend": "soft", "note": "Near its low. Sell if someone offers near market in person." },
+    { "name": "Prismatic Evolutions ETB", "keywords": ["prismatic", "elite trainer box"], "game": "pokemon", "msrp": 49.99, "market": 124.07, "change": "steady", "trend": "steady", "note": "Steady around $124. Fine to hold." },
+    { "name": "Mega Greninja ex League Battle Deck", "keywords": ["greninja", "league battle deck"], "game": "pokemon", "msrp": 29.99, "market": 19.79, "change": "−39% in 7 days", "trend": "down", "note": "Selling under MSRP. Sell or play it; don't buy more." },
+    { "name": "Delta Reign ETB", "keywords": ["delta reign", "elite trainer box"], "game": "pokemon", "msrp": 49.99, "market": 79.83, "change": "Nov 16 price", "trend": "steady", "note": "About $80 in mid-November. Check sold listings for a fresh price." }
+  ],
+  "buys": [
+    { "name": "30th Celebration ex Tin", "game": "pokemon", "msrp": 29.99, "resale": 46.68, "where": "Walmart, Target, Five Below restocks", "note": "Buy only at retail and sell the same week. Prices are falling." },
+    { "name": "Delta Reign Elite Trainer Box", "game": "pokemon", "msrp": 49.99, "resale": 79.83, "where": "Target restocks (reported Dec 13)", "note": "Resale price is from Nov 16. Check sold listings first." },
+    { "name": "Delta Reign Booster Bundle", "game": "pokemon", "msrp": 26.94, "resale": 42.10, "where": "Target, Walmart", "note": "Resale price is from Nov 16. Check sold listings first." },
+    { "name": "Mega Greninja ex League Battle Deck", "game": "pokemon", "msrp": 29.99, "resale": 19.79, "where": "Retail", "note": "Selling under MSRP. Skip." }
+  ],
+  "holdIdeas": [
+    "Prismatic Evolutions ETBs have been steady around $124 for months.",
+    "Older (vintage and EX-era) singles are still the strongest gainers.",
+    "Skip Flowing Fists preorders (Feb 6, 2027) until prerelease results in late January show which cards people want."
+  ],
+  "drops": [
+    { "date": "2026-12-13", "name": "Target restock, second pallet at select stores (may include Ascended Heroes and Delta Reign)", "game": "pokemon", "msrp": "", "where": "Target, before opening", "flip": "Leaked and unconfirmed. Call your store." },
+    { "date": "2026-12-15", "name": "TCG Pocket: Legend of the Silver Ocean (app only)", "game": "pokemon", "msrp": "", "where": "iOS / Android", "flip": "No effect on physical cards" },
+    { "date": "2026-12-18", "name": "One Piece starter decks ST-37 and ST-38", "game": "onepiece", "msrp": "$16.99", "where": "Local game stores, retail", "flip": "Not a flip; for players" },
+    { "date": "2027-01-29", "name": "Pokémon Day 2027 Collection", "game": "pokemon", "msrp": "$14.99", "where": "Retail preorder", "flip": "A few at MSRP only" },
+    { "date": "2027-01-29", "name": "One Piece East Blue extra booster (EB-06)", "game": "onepiece", "msrp": "TBA", "where": "Retail", "flip": "Too early to tell" },
+    { "date": "2027-02-06", "name": "Mega Evolution: Flowing Fists (prereleases Jan 23–31)", "game": "pokemon", "msrp": "TBA", "where": "All retailers", "flip": "Wait for prerelease results" }
+  ],
+  "shows": [
+    { "date": "2026-12-13", "time": "9 am", "name": "Ocean State Card Con", "where": "Civic Center, West Warwick, RI", "drive": "~20 min", "notes": "Biggest RI show" },
+    { "date": "2026-12-16", "time": "5 pm", "name": "The Rhody Show", "where": "Teamwork Sports Center, Warwick, RI", "drive": "~20 min", "notes": "Free, 45+ tables" },
+    { "date": "2026-12-17", "time": "5 pm", "name": "Sports Card Show", "where": "Elks Hall, Woonsocket, RI", "drive": "~20 min", "notes": "Mostly sports" },
+    { "date": "2026-12-19", "time": "9 am", "name": "On The Level Card Show", "where": "Coventry-WG Elks, West Greenwich, RI", "drive": "~30 min", "notes": "General card show" },
+    { "date": "2026-12-20", "time": "9 am", "name": "East Bay Sports Cards & Comics", "where": "VFW Post 237, Bristol, RI", "drive": "~30 min", "notes": "Sports and comics" },
+    { "date": "2026-12-26", "time": "9 am", "name": "On The Level Card Show", "where": "Elks Lodge #2285, West Greenwich, RI", "drive": "~30 min", "notes": "30+ tables" },
+    { "date": "2026-12-27", "time": "10 am", "name": "Cards & Collectibles Show", "where": "American Legion, Charlestown, RI", "drive": "~45 min", "notes": "General card show" },
+    { "date": "2027-01-24", "time": "10 am", "name": "New England For The Hobby Card Show", "where": "Elk's Lodge, Smithfield, RI", "drive": "~15 min", "notes": "General card show" }
+  ],
+  "risks": [
+    "Fake PSA slab labels sell online for about $4, some with real cert numbers. Compare the card in hand to the photo on PSA's cert page, and check the slab for pry marks.",
+    "Japan is reprinting 30th Celebration booster boxes for late January, which may weigh on 30th prices.",
+    "Holiday scams: preorder scams, brand-new accounts listing below market, and fake 'drop alert' messages that steal logins."
+  ],
+  "sources": [
+    { "title": "TCGIndex market study", "url": "https://tcgindex.io/pokemon/market-study" },
+    { "title": "PokemonWizard market stats", "url": "https://www.pokemonwizard.com/stats" },
+    { "title": "NerdSnack: 2026 winners and losers", "url": "https://nerdsnack.com/tcg-price-winners-losers-2026/" },
+    { "title": "outof.games: 30th ex Tin", "url": "https://outof.games/realms/pokemon-tcg/products/30th-celebration-ex-tin-sylveon-ex-retail-version/" },
+    { "title": "NerdSnack: Delta Reign prices", "url": "https://nerdsnack.com/pokemon-delta-reign-release-date-price-chase-cards/" },
+    { "title": "TCG Deals: retail drops", "url": "https://tcgdeals.app/retail-drops" },
+    { "title": "CartTactic: Target restock leak", "url": "https://carttactic.com/target-pokemon-restock-leak-possible-dec-11-and-dec-13-in-store-drops-20261211/" },
+    { "title": "Treasure Hunter: Rhode Island shows", "url": "https://www.treasurehunter.show/shows/rhode-island" },
+    { "title": "PSA: gold Mega Hyper Rare notice", "url": "https://www.psacard.com/articles/articleview/15794" },
+    { "title": "One Piece Card Game: ST-37", "url": "https://en.onepiece-cardgame.com/products/st37.html" }
+  ]
+}
