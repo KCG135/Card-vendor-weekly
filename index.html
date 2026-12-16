@@ -99,6 +99,8 @@ details>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px
 .out b{display:block;font:700 clamp(36px,6vw,48px) Lexend,sans-serif;color:var(--yel);line-height:1.1}
 .out span{color:#c9d3ee;font-size:14px}
 .eq{font-size:15px;margin-top:10px;text-align:center;font-variant-numeric:tabular-nums}
+.cmp{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-variant-numeric:tabular-nums}
+.cmp p{margin:4px 0 0;font-size:15px}.cmp .big{font:700 18px Lexend,sans-serif;margin:0}.cmp .f{font-size:13px;margin-top:8px}
 footer{padding-block:30px;font-size:14px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}.calc{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -149,9 +151,11 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
       <div class="cl">
         <label for="cmk">Market price</label><output class="ro" id="cmk">—</output>
         <label for="cpct">% of market</label><div class="pct"><input type="number" id="cpct" min="1" max="200" step="1" value="80" inputmode="decimal"><span>%</span></div>
+        <label for="coffer">Offer</label><div class="pct"><span>$</span><input type="number" id="coffer" min="0" step="0.01" inputmode="decimal" placeholder="Optional"></div>
       </div>
       <div class="out"><b id="cres">—</b><span id="cat">at 80% of market</span></div>
       <p class="eq" id="ceq"></p>
+      <div class="cmp" id="cmp" aria-live="polite" hidden></div>
       <p class="small muted" style="margin:6px 0 0">At shows, many vendors sell at 80–90% of market. Market prices come from TCGplayer and can be a day old; check recent sales on big-ticket items.</p>
     </div>
   </div>
@@ -442,15 +446,28 @@ $('#results').addEventListener('click',e=>{const b=e.target.closest('.res');if(!
 
 /* ---------- calculator ---------- */
 let CUR=null;
-function pick(r){CUR=r;$('#cname').textContent=r.name;
+function pick(r){CUR=r;$('#coffer').value='';$('#cname').textContent=r.name;
   $('#cmeta').innerHTML=esc(r.meta||'')+(r.url&&/^https:\/\//.test(r.url)?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">See on TCGplayer</a>`:'');calc();}
 function calc(){const pct=parseFloat($('#cpct').value);const okp=isFinite(pct)&&pct>0;
   store.set('cvw-pct',okp?pct:80);
   $('#cmk').textContent=CUR&&CUR.p!=null?usd(CUR.p):'—';
   $('#cat').textContent=`at ${okp?pct:'—'}% of market`;
   if(CUR&&CUR.p!=null&&okp){const v=CUR.p*pct/100;$('#cres').textContent=usd(v);$('#ceq').textContent=`${usd(CUR.p)} × ${pct}% = ${usd(v)}`}
-  else{$('#cres').textContent='—';$('#ceq').textContent=CUR&&CUR.p==null?'No market price for this item.':''}}
-$('#cpct').addEventListener('input',calc);
+  else{$('#cres').textContent='—';$('#ceq').textContent=CUR&&CUR.p==null?'No market price for this item.':''}
+  offer(pct,okp);}
+const pc=n=>(Math.round(n*10)/10).toLocaleString('en-US')+'%';
+function offer(pct,okp){const o=parseFloat($('#coffer').value),box=$('#cmp');
+  if(!isFinite(o)||o<=0){box.hidden=true;return}box.hidden=false;
+  if(!CUR||CUR.p==null||!(CUR.p>0)){box.innerHTML='<p class="big">Pick an item with a market price first.</p>';return}
+  const op=o/CUR.p*100;let h=`<p class="big">Offer: ${esc(usd(o))} = ${esc(pc(op))} of market</p><p class="small muted">${esc(usd(o))} ÷ ${esc(usd(CUR.p))} = ${esc(pc(op))}</p>`;
+  if(okp){const want=CUR.p*pct/100,dp=o-want,dq=Math.round((op-pct)*10)/10;
+    h+=dq===0&&Math.abs(dp)<.005?`<p>Matches your ${esc(pc(pct))} price (${esc(usd(want))}).</p>`
+      :`<p>${esc(usd(Math.abs(dp)))} ${dp<0?'less':'more'} than your ${esc(pc(pct))} price (${esc(usd(want))}).<br>${esc(pc(op))} vs ${esc(pc(pct))} = ${esc(pc(Math.abs(dq)))} ${dq<0?'lower':'higher'}.</p>`;
+    h+=dq>=0?'<span class="f f-Hold">Good: meets or beats your price</span>'
+      :dq>=-5?`<span class="f f-Grade-">Close: within 5% of your price. Counter near ${esc(usd(want))}.</span>`
+      :'<span class="f f-Sell">Low: more than 5% under your price</span>';}
+  box.innerHTML=h;}
+$('#cpct').addEventListener('input',calc);$('#coffer').addEventListener('input',()=>{const p=parseFloat($('#cpct').value);offer(p,isFinite(p)&&p>0)});
 {const p=store.get('cvw-pct');if(p)$('#cpct').value=p;}
 calc();
 
