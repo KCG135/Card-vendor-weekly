@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Card Vendor Weekly</title>
-<meta name="description" content="Weekly Pokémon and One Piece plan for local vendors: top moves, restocks and releases, card shows, a TCGplayer price search, a selling calculator and inventory flags.">
+<meta name="description" content="Weekly Pokémon and One Piece plan for local vendors: top moves, restocks and releases, card shows, a TCGplayer price search, a Profit Analyzer and inventory flags.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -186,7 +186,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
       <div class="results" id="results"></div>
     </div>
     <div class="card calc" id="calc">
-      <h3>Selling calculator</h3>
+      <h3>Profit Analyzer</h3>
       <div class="chead"><img id="cimg" alt="" hidden><div><p class="calc-name name" id="cname">Pick a product from the search, or tap a card in your inventory.</p>
       <p class="small muted" id="cmeta" style="margin:0"></p></div></div>
       <div class="cl">
@@ -450,7 +450,7 @@ function renderMoves(){
   if(gr.length)mv.push({t:`Check ${gr.length} card${gr.length>1?'s':''} for grading`,tags:[`≈ ${usd0(gr.length*R.psaFee)} in fees`,'Medium risk','Slow money'],
     p:`${gr.map(r=>r.n).join(', ')}. Look up each card's PSA 10 sold price first, and send only clean cards.`,d:''});
   if(S.styles.includes('hold'))mv.push({t:'For long holds: buy steady products, not hype',tags:['Patient money'],p:(FEED.holdIdeas||[])[0]||'',d:`<ul class="small">${(FEED.holdIdeas||[]).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`});
-  if(!sell.length&&S.sells.includes('show')&&nextShow)mv.push({t:`Sell at ${nextShow.name}`,tags:[fmtDate(nextShow.date),nextShow.drive],p:`Holiday traffic makes this a good time to sell. Price your table with the calculator below: ask 90% of market, accept 80–85%.`,d:''});
+  if(!sell.length&&S.sells.includes('show')&&nextShow)mv.push({t:`Sell at ${nextShow.name}`,tags:[fmtDate(nextShow.date),nextShow.drive],p:`Holiday traffic makes this a good time to sell. Price your table with the Profit Analyzer: ask 90% of market, accept 80–85%.`,d:''});
   mv.push({t:'Keep the rest of your cash',tags:['Spend $0','Saves money'],p:'With no clear margin, the best move is to wait. Prices this time of year are driven by holiday hype, and preorder scams are common.',d:''});
   $('#moves-sub').innerHTML=`Sized for a ${esc(usd0(S.budget))} weekly budget, ${esc(S.styles.map(s=>({flip:'quick flips',hold:'long holds',grade:'grading'})[s]).join(' + ')||'mixed style')}${S.margin?`, ${esc(S.margin)}% minimum margin`:''}. <a href="#you">Change your setup</a>${INV.length?'':' or <a href="#inventory">add your inventory</a> for sell and grade moves'}.`;
   $('#moves').innerHTML=mv.slice(0,5).map((m,i)=>`<article class="m"><div class="n">${i+1}</div><h3>${esc(m.t)}</h3><div>${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div><p>${esc(m.p)}</p>${m.d?`<details><summary>Math and notes</summary>${m.d}</details>`:''}</div></article>`).join('');
@@ -463,7 +463,7 @@ function renderInvReport(){
   $('#r-title').textContent='Your inventory, item by item';
   $('#kpis').innerHTML=[[usd0(tot),'At market'],[usd0(sealed),'Sealed'],[usd0(tot-sealed),'Singles'],[usd0(sellV),`Flagged to sell (≈ ${usd0(cash)} via ${chan.split(' (')[0]})`],(known.length||!items.length)?[(kv>paid?'+':kv<paid?'−':'')+usd0(Math.abs(kv-paid)),'Gain where you entered cost']:null,[items.reduce((a,r)=>a+r.q,0),'Items']].filter(Boolean).map(([b,s])=>`<div><b>${esc(b)}</b><span class="small muted">${esc(s)}</span></div>`).join('');
   const est=items.filter(r=>r.est).length,miss=items.filter(r=>r.p==null).length;
-  $('#inv-note').textContent=!items.length?'Nothing uploaded yet. Add your inventory above to fill in these numbers and see an action for each item.':`${items.length} lines read.`+(est?` ${est} price${est>1?'s':''} filled in from this week's market data.`:'')+(miss?` ${miss} item${miss>1?'s have':' has'} no price; look ${miss>1?'them':'it'} up in Price check.`:'')+' Tap an item to price it in the calculator.';
+  $('#inv-note').textContent=!items.length?'Nothing uploaded yet. Add your inventory above to fill in these numbers and see an action for each item.':`${items.length} lines read.`+(est?` ${est} price${est>1?'s':''} filled in from this week's market data.`:'')+(miss?` ${miss} item${miss>1?'s have':' has'} no price; look ${miss>1?'them':'it'} up in Price check.`:'')+' Tap an item to price it in the Profit Analyzer.';
   window.__items=items;renderInv();
 }
 function renderInv(){
