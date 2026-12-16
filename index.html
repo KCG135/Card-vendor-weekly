@@ -121,6 +121,43 @@ details>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px
 .cmp .diff{padding:14px 16px;border-radius:12px;font:700 clamp(26px,5vw,32px) Lexend,sans-serif;font-variant-numeric:tabular-nums}
 .cmp .g{background:#1d7a46;color:#fff}.cmp .y{background:var(--yel);color:#1b2a52}.cmp .rd{background:var(--red);color:#fff}
 .cmp .diff span{display:block;font:600 13px Inter,sans-serif;opacity:.9;margin-top:2px}
+/* CALENDAR: shows (red), events (blue), restocks and releases (yellow). Tap a day to list it below. */
+.cal{padding:16px 14px}
+.cal.white{color-scheme:light;background:#fff;color:#141b2d;border-color:#dfe3ee}
+.cal{--c-show:#e3350d;--c-event:light-dark(#2a75bb,#7fb4ea);--c-drop:light-dark(#e0a800,#ffcb05);--day:light-dark(#f6f7fb,#0f1626)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cal-h h3{font-size:clamp(22px,6vw,28px)}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--day);color:var(--ink);font:700 22px Lexend,sans-serif;cursor:pointer}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.legend button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--day);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.legend button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.dot.show{background:var(--c-show)}.dot.event{background:var(--c-event)}.dot.rs{background:var(--c-drop)}
+.legend .hint{flex-basis:100%;font-size:12px;color:var(--mute)}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+.cal-g .wd{text-align:center;font-size:12px;font-weight:600;color:var(--mute);padding:4px 0}
+.cal-g .day{aspect-ratio:1/1.08;border-radius:10px;border:1px solid var(--line);background:var(--day);color:var(--ink);font:700 15px Lexend,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:6px 2px 0;cursor:pointer}
+.cal-g .day.past{opacity:.4;cursor:default}
+.cal-g .day.today .n{background:var(--red);color:#fff;border-radius:999px;padding:0 6px}
+.cal-g .day.sel{outline:3px solid var(--yel);outline-offset:-1px}
+.cal.white .cal-g .day.sel{outline-color:#1b2a52}
+.cal-g .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.cal-g .dots .dot{width:8px;height:8px}
+.cal-g .more{font:600 10px Inter,sans-serif;color:var(--mute);line-height:8px}
+.cal-list{margin-top:18px}
+.cal-list h4{font:700 19px Lexend,sans-serif;margin:0}
+.cal-list .lk{display:inline-block;margin:6px 0 10px;background:none;border:0;padding:6px 0;color:var(--blue);font:600 15px Inter,sans-serif;cursor:pointer}
+.cal-list .dh{font:600 14px Lexend,sans-serif;color:var(--mute);margin:14px 0 6px}
+.ev{background:var(--day);border:1px solid var(--line);border-left:5px solid var(--c-show);border-radius:12px;padding:12px 14px;margin-top:8px}
+.ev.event{border-left-color:var(--c-event)}.ev.rs{border-left-color:var(--c-drop)}
+.ev .k{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.ev b.t{display:block;font:700 16px Lexend,sans-serif;margin:3px 0 4px;line-height:1.25}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:14px}
+.ev dt{color:var(--mute)}.ev dd{margin:0}
+.ev .tipbox{margin-top:8px}
+.ex{font:700 10px Inter,sans-serif;padding:1px 6px;border-radius:999px;background:var(--yel);color:#1b2a52;margin-left:4px}
 footer{padding-block:30px;font-size:14px;color:var(--mute)}
 /* RESTOCKS table: stays a real table on phones; tip opens a row below */
 .rt{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
@@ -156,7 +193,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 </div>
 </header>
 <nav class="secs" aria-label="Sections"><div class="wrap">
-  <a href="#moves-sec">Top moves</a><a href="#updates">Major updates</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows</a><a href="#you">Your setup</a><a href="#inventory">Inventory</a>
+  <a href="#moves-sec">Top moves</a><a href="#updates">Major updates</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Calendar</a><a href="#you">Your setup</a><a href="#inventory">Inventory</a>
 </div></nav>
 
 <main>
@@ -211,11 +248,19 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section class="band" id="shows-sec" style="padding-top:0"><div class="wrap">
-  <h2>Card shows</h2>
+  <h2>Shows and events calendar</h2>
   <p class="muted small" id="area" style="margin:6px 0 0"></p>
-  <div class="card scroll" style="margin-top:12px">
-    <table class="t stack" id="shows"><thead><tr><th>When</th><th>Show</th><th>Where</th><th>Drive</th><th>Notes</th></tr></thead><tbody></tbody></table>
-    <p class="small muted">Vendor table fees are rarely posted. Ask the organizer before you plan to vend.</p></div>
+  <div class="card cal white" id="cal" style="margin-top:12px">
+    <div class="cal-h"><h3 id="cal-m">—</h3><div class="cal-nav"><button type="button" id="cal-prev" aria-label="Previous month">‹</button><button type="button" id="cal-next" aria-label="Next month">›</button></div></div>
+    <div class="legend" id="cal-leg">
+      <button type="button" data-k="show" aria-pressed="true"><span class="dot show"></span>Card shows</button>
+      <button type="button" data-k="event" aria-pressed="true"><span class="dot event"></span>Events and promos</button>
+      <button type="button" data-k="rs" aria-pressed="true"><span class="dot rs"></span>Restocks and releases</button>
+      <span class="hint">Tap a color to hide or show it. Tap a day to see what's on.</span>
+    </div>
+    <div class="cal-g" id="cal-g" role="grid" aria-label="Calendar"></div>
+    <div class="cal-list" id="cal-list" aria-live="polite"></div>
+    <p class="small muted" style="margin:14px 0 0">Vendor table fees are rarely posted. Ask the organizer before you plan to vend.</p></div>
   <div class="grid2">
     <div class="card"><h3>Risk watch</h3><ul class="small" id="risks"></ul></div>
     <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if its profit after sales tax is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
@@ -420,11 +465,70 @@ function renderFeed(){
   $('#points').innerHTML=FEED.keyPoints.map(p=>`<li>${esc(p)}</li>`).join('');
   const dr=FEED.drops.filter(d=>parseDate(d.date)>=today&&g.includes(d.game));
   $('#drops tbody').innerHTML=dr.length?dr.map(dropRow).join(''):'<tr><td colspan="4" class="muted">No upcoming restocks or releases listed this week.</td></tr>';
-  const sh=FEED.shows.filter(d=>parseDate(d.date)>=today);
-  $('#shows tbody').innerHTML=sh.length?sh.map(d=>`<tr><td class="nw"><b>${esc(fmtDate(d.date))}</b> ${esc(d.time)}</td><td>${esc(d.name)}</td><td>${esc(d.where)}</td><td class="nw">${esc(d.drive)}</td><td>${esc(d.notes)}</td></tr>`).join(''):'<tr><td colspan="5" class="muted">No upcoming shows listed.</td></tr>';
+  renderCal();
   $('#risks').innerHTML=FEED.risks.map(r=>`<li>${esc(r)}</li>`).join('');
   $('#sources').innerHTML=FEED.sources.map(s=>/^https:\/\//.test(s.url)?`<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`:`<li>${esc(s.title)}</li>`).join('');
 }
+
+/* ---------- calendar ---------- */
+/* Items come from market.json: shows, drops (restocks/releases) and events (promos, prereleases, release events).
+   An event may have endDate for a multi-day run (e.g. a prerelease weekend). */
+const CAL={y:today.getFullYear(),m:today.getMonth(),sel:null,all:false,hide:new Set(store.get('cvw-cal-hide')||[])};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function calItems(){
+  const g=(()=>{const x=settings().games;return x.length?x:['pokemon']})(),out=[];
+  (FEED.shows||[]).forEach(d=>out.push({k:'show',date:d.date,d}));
+  (FEED.drops||[]).filter(d=>g.includes(d.game||'pokemon')).forEach(d=>out.push({k:'rs',date:d.date,d}));
+  (FEED.events||[]).filter(d=>g.includes(d.game||'pokemon')).forEach(d=>{
+    const a=parseDate(d.date),b=d.endDate?parseDate(d.endDate):a;
+    for(let t=new Date(a);t<=b&&out.length<2000;t.setDate(t.getDate()+1))out.push({k:'event',date:iso(t),d});});
+  return out.filter(x=>parseDate(x.date)>=today&&!CAL.hide.has(x.k));
+}
+function byDay(items){const m={};items.forEach(x=>(m[x.date]=m[x.date]||[]).push(x));const o={show:0,event:1,rs:2};Object.values(m).forEach(a=>a.sort((p,q)=>o[p.k]-o[q.k]));return m}
+function calRange(){const all=[...(FEED.shows||[]),...(FEED.drops||[]),...(FEED.events||[])].map(d=>parseDate(d.endDate||d.date)).filter(d=>d>=today);
+  const last=all.length?new Date(Math.max(...all)):today;return{y0:today.getFullYear(),m0:today.getMonth(),y1:last.getFullYear(),m1:last.getMonth()}}
+function evCard(x,showDate){
+  const d=x.d,dt=parseDate(x.date),when=esc(dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}));
+  let kind,title,rows=[],tip='';
+  if(x.k==='show'){kind='Card show';title=d.name;rows=[['When',`${showDate?when+', ':''}${d.time||''}`],['Where',d.where],['Drive',d.drive?d.drive+' from North Providence':''],['Notes',d.notes]];}
+  else if(x.k==='event'){kind=d.type||'Event';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',d.where],['Promo',d.promo],['Notes',d.notes]];}
+  else{const type=DROP_TYPES.includes(d.type)?d.type:'New release',st=Array.isArray(d.stores)?d.stores.filter(Boolean).slice(0,3):[];
+    kind=type;const prods=Array.isArray(d.products)&&d.products.length?d.products:[{name:d.name,msrp:d.msrp}];
+    title=prods.map(p=>p.name).join(' + ');rows=[['When',showDate?when:''],['Stores',st.length?st.join(', ')+(d.moreStores?' and most retailers':''):(d.moreStores?'Most retailers':'Stores TBA')],['MSRP',prods.map(p=>p.msrp||'TBA').join(' / ')]];tip=d.tip||d.flip||'';}
+  const game=(x.k!=='show'&&d.game==='onepiece')?' · One Piece':'';
+  return `<div class="ev ${x.k}"><div class="k"><span class="dot ${x.k}"></span>${esc(kind)}${game}${d.example?'<span class="ex">EXAMPLE</span>':''}</div><b class="t">${esc(title)}</b>`+
+    `<dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`+
+    (tip?`<div class="tipbox"><b>Flip tip:</b> ${esc(tip)}</div>`:'')+`</div>`;
+}
+function renderCal(){
+  if(!FEED)return;
+  const R=calRange(),m=byDay(calItems()),first=new Date(CAL.y,CAL.m,1),days=new Date(CAL.y,CAL.m+1,0).getDate();
+  const mName=first.toLocaleDateString('en-US',{month:'long'});
+  $('#cal-m').textContent=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  $('#cal-prev').disabled=CAL.y*12+CAL.m<=R.y0*12+R.m0;$('#cal-next').disabled=CAL.y*12+CAL.m>=R.y1*12+R.m1;
+  if(!CAL.sel||parseDate(CAL.sel).getMonth()!==CAL.m||parseDate(CAL.sel).getFullYear()!==CAL.y){
+    const keys=Object.keys(m).filter(k=>k.startsWith(iso(first).slice(0,7))).sort();
+    CAL.sel=keys.includes(iso(today))?iso(today):(keys[0]||null);if(!CAL.sel)CAL.all=true;}
+  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div></div>'.repeat(first.getDay());
+  for(let i=1;i<=days;i++){const dt=new Date(CAL.y,CAL.m,i),k=iso(dt),it=m[k]||[],past=dt<today;
+    const dots=it.slice(0,4).map(x=>`<span class="dot ${x.k}"></span>`).join('')+(it.length>4?'<span class="more">+'+(it.length-4)+'</span>':'');
+    const lab=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+(it.length?`, ${it.length} item${it.length>1?'s':''}`:'');
+    h+=`<button type="button" class="day${past?' past':''}${+dt===+today?' today':''}${k===CAL.sel&&!CAL.all?' sel':''}" data-d="${k}" aria-label="${esc(lab)}"${past?' disabled':''}><span class="n">${i}</span><span class="dots">${dots}</span></button>`;}
+  $('#cal-g').innerHTML=h;
+  let L='';
+  if(CAL.all||!CAL.sel){const keys=Object.keys(m).filter(k=>k.startsWith(iso(first).slice(0,7))).sort();
+    L=`<h4>All of ${esc(mName)}</h4>`+(keys.length?keys.map(k=>`<div class="dh">${esc(parseDate(k).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</div>`+m[k].map(x=>evCard(x,false)).join('')).join(''):`<p class="muted small">Nothing listed for the rest of ${esc(mName)} yet.</p>`);}
+  else{const it=m[CAL.sel]||[];
+    L=`<h4>${esc(parseDate(CAL.sel).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</h4><button type="button" class="lk" id="cal-all">See all of ${esc(mName)}</button>`+
+      (it.length?it.map(x=>evCard(x,false)).join(''):'<p class="muted small">Nothing listed this day.</p>');}
+  $('#cal-list').innerHTML=L;
+  $('#cal-leg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(!CAL.hide.has(b.dataset.k))));
+}
+$('#cal-g').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;CAL.sel=b.dataset.d;CAL.all=false;renderCal()});
+$('#cal-list').addEventListener('click',e=>{if(e.target.id==='cal-all'){CAL.all=true;renderCal()}});
+$('#cal-prev').addEventListener('click',()=>{CAL.m--;if(CAL.m<0){CAL.m=11;CAL.y--}CAL.sel=null;CAL.all=false;renderCal()});
+$('#cal-next').addEventListener('click',()=>{CAL.m++;if(CAL.m>11){CAL.m=0;CAL.y++}CAL.sel=null;CAL.all=false;renderCal()});
+$('#cal-leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;CAL.hide.has(k)?CAL.hide.delete(k):CAL.hide.add(k);store.set('cvw-cal-hide',[...CAL.hide]);renderCal()});
 function invItems(S){return INV.map(it=>{const [f,w]=decide(it,S);return{...it,f,w,v:(it.p||0)*it.q}})}
 function renderMoves(){
   const S=settings(),R=FEED.rules,tax=R.tax[S.state]??R.tax.Other,games=S.games.length?S.games:['pokemon'];
