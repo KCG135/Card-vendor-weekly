@@ -51,15 +51,14 @@
     "Skip Flowing Fists preorders (Feb 6, 2027) until prerelease results in late January show which cards people want."
   ],
   "drops": [
-    { "date": "2026-12-15", "name": "TCG Pocket: Legend of the Silver Ocean (app only)", "game": "pokemon", "msrp": "", "where": "iOS / Android", "flip": "No effect on physical cards" },
-    { "date": "2026-12-16", "name": "Target drawing winners picked (First Partner Illustration Collection Series 1; Black Kyurem ex & Melmetal ex), 10 am", "game": "pokemon", "msrp": "", "where": "Target app", "flip": "Pick up and sell the same week" },
-    { "date": "2026-12-18", "name": "One Piece starter decks ST-37 and ST-38", "game": "onepiece", "msrp": "$16.99", "where": "Local game stores, retail", "flip": "Not a flip; for players" },
-    { "date": "2026-12-18", "name": "Mega Greninja ex League Battle Deck (street date at remaining retailers)", "game": "pokemon", "msrp": "$29.99", "where": "Retail", "flip": "No: sells for about $20" },
-    { "date": "2026-12-19", "name": "Five Below possible Saturday restock (30th Sylveon ex / Greninja ex Boxes, Mini Tins)", "game": "pokemon", "msrp": "$25 / $15", "where": "Five Below, at opening", "flip": "Boxes yes (~$47); Mini Tins no. Pattern, not confirmed" },
-    { "date": "2027-01-08", "name": "30th Celebration Tin (GameStop product page date)", "game": "pokemon", "msrp": "$21.99", "where": "GameStop", "flip": "More supply; may push tin prices down" },
-    { "date": "2027-01-29", "name": "Pokémon Day 2027 Collection", "game": "pokemon", "msrp": "$14.99", "where": "Retail preorder", "flip": "A few at MSRP only" },
-    { "date": "2027-01-29", "name": "One Piece East Blue extra booster (EB-06)", "game": "onepiece", "msrp": "TBA", "where": "Retail", "flip": "Too early to tell" },
-    { "date": "2027-02-06", "name": "Mega Evolution: Flowing Fists (prereleases Jan 23–31; Pokémon Center preorders sold out Dec 14)", "game": "pokemon", "msrp": "TBA", "where": "All retailers", "flip": "Wait for prerelease results" }
+    {"date": "2026-12-16", "game": "pokemon", "type": "Raffle", "stores": ["Target"], "moreStores": false, "products": [{"name": "First Partner Illustration Collection Series 1", "msrp": ""}, {"name": "Black Kyurem ex & Melmetal ex", "msrp": ""}], "tip": "Winners are picked at 10 am in the Target app. If you win, pick up and sell the same week."},
+    {"date": "2026-12-18", "game": "onepiece", "type": "New release", "stores": ["Local game stores"], "moreStores": false, "products": [{"name": "One Piece starter decks ST-37 and ST-38", "msrp": "$16.99"}], "tip": "Not a flip. Good for players."},
+    {"date": "2026-12-18", "game": "pokemon", "type": "New release", "stores": ["Pokémon Center"], "moreStores": true, "products": [{"name": "Mega Greninja ex League Battle Deck", "msrp": "$29.99"}], "tip": "Not a flip: it sells for about $20, below MSRP. This is the street date at the remaining retailers."},
+    {"date": "2026-12-19", "game": "pokemon", "type": "Restock", "stores": ["Five Below"], "moreStores": false, "products": [{"name": "30th Sylveon ex / Greninja ex Box", "msrp": "$25"}, {"name": "30th Mini Tins", "msrp": "$15"}], "tip": "Boxes yes (about $47 market). Mini Tins no. Saturday restock at opening is a pattern, not confirmed."},
+    {"date": "2027-01-08", "game": "pokemon", "type": "New release", "stores": ["GameStop"], "moreStores": false, "products": [{"name": "30th Celebration Tin", "msrp": "$21.99"}], "tip": "Date from GameStop's product page. More supply may push tin prices down."},
+    {"date": "2027-01-29", "game": "pokemon", "type": "Preorder", "stores": [], "moreStores": true, "products": [{"name": "Pokémon Day 2027 Collection", "msrp": "$14.99"}], "tip": "Preorders are open now; it releases Jan 29. Buy a few at MSRP only."},
+    {"date": "2027-01-29", "game": "onepiece", "type": "New release", "stores": [], "moreStores": false, "products": [{"name": "One Piece East Blue extra booster (EB-06)", "msrp": ""}], "tip": "Too early to tell."},
+    {"date": "2027-02-06", "game": "pokemon", "type": "New release", "stores": [], "moreStores": true, "products": [{"name": "Mega Evolution: Flowing Fists", "msrp": ""}], "tip": "Prereleases run Jan 23–31. Pokémon Center preorders sold out Dec 14. Wait for prerelease results before buying."}
   ],
   "shows": [
     { "date": "2026-12-16", "time": "5 pm", "name": "The Rhody Show", "where": "Teamwork Sports Center, Warwick, RI", "drive": "~20 min", "notes": "Free, 45+ tables" },
