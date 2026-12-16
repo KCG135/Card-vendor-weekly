@@ -215,7 +215,6 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
       <textarea id="paste" placeholder="2x Prismatic Evolutions ETB $124&#10;Umbreon VMAX 215/203 $1250&#10;3 30th Celebration Tin $47"></textarea>
       <div class="row">
         <button class="btn" type="button" id="go">Check my inventory</button>
-        <button class="btn ghost" type="button" id="sample">Try a sample</button>
         <button class="btn ghost" type="button" id="clear" hidden>Start over</button>
       </div>
       <p class="status" id="status" aria-live="polite"></p>
@@ -223,7 +222,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
   </div>
 </div></section>
 
-<section class="band" id="invrep" style="padding-top:0" hidden><div class="wrap">
+<section class="band" id="invrep" style="padding-top:0"><div class="wrap">
   <h2 id="r-title">Your inventory, item by item</h2>
   <div class="kpis" id="kpis"></div>
   <p class="muted small" id="inv-note"></p>
@@ -245,18 +244,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const usd=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const usd0=n=>'$'+Math.round(n).toLocaleString('en-US');
-const SAMPLE=`Category,Set,Product Name,Card Number,Rarity,Grade,Average Cost Paid,Quantity,Market Price
-Pokemon,30th Celebration,30th Celebration ex Tin - Sylveon ex,,Sealed,,31.99,3,46.68
-Pokemon,30th Celebration,30th Celebration Pokemon Center Elite Trainer Box,,Sealed,,59.99,1,268.14
-Pokemon,Prismatic Evolutions,Prismatic Evolutions Elite Trainer Box,,Sealed,,54.99,2,124.07
-Pokemon,Mega Evolution,Mega Gardevoir ex,187/132,Mega Hyper Rare,Ungraded,,1,132.00
-Pokemon,Lost Origin,Pikachu V,TG16,Trainer Gallery,Ungraded,,1,90.00
-Pokemon,Base Set,Charmeleon,24/102,Uncommon,Ungraded,8.00,1,14.50
-Pokemon,Surging Sparks,Pikachu ex,57/191,Double Rare,Ungraded,,1,6.25
-Pokemon,Stellar Crown,Assorted commons,,Common,Ungraded,,40,0.10
-Pokemon,Evolving Skies,Umbreon VMAX,215/203,Secret Rare,PSA 9,,1,1250.00
-One Piece,OP-09,The Four Emperors Booster Pack,,Sealed,,4.99,10,9.50`;
-let FEED=null,INV=[],isSample=false;
+let FEED=null,INV=[];
 const today=new Date();today.setHours(0,0,0,0);
 const parseDate=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
 const fmtDate=s=>parseDate(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
@@ -268,7 +256,7 @@ function settings(){const mg=parseFloat($('#margin').value);return{styles:checks
 function loadSettings(){const s=store.get('cvw-settings');if(!s)return;
   for(const n of ['styles','sells','games'])document.querySelectorAll(`input[name=${n}]`).forEach(i=>i.checked=(s[n]||[]).includes(i.value));
   if(s.budget!=null)$('#budget').value=s.budget;if(s.margin)$('#margin').value=s.margin;if(s.state)$('#state').value=s.state;}
-$('#setup').addEventListener('input',()=>{store.set('cvw-settings',settings());if(FEED){renderFeed();renderMoves()}if(INV.length&&FEED)renderInvReport();});
+$('#setup').addEventListener('input',()=>{store.set('cvw-settings',settings());if(FEED){renderFeed();renderMoves()}if(FEED)renderInvReport();});
 $('#setup').addEventListener('submit',e=>e.preventDefault());
 
 /* ---------- inventory parsing ---------- */
@@ -399,16 +387,16 @@ function renderInvReport(){
   const tot=items.reduce((a,r)=>a+r.v,0),sealed=items.filter(r=>r.type==='sealed').reduce((a,r)=>a+r.v,0);
   const sellV=items.filter(r=>r.f==='Sell').reduce((a,r)=>a+r.v,0),[chan,cash]=net(sellV,S);
   const known=items.filter(r=>r.cost!=null&&r.p!=null),paid=known.reduce((a,r)=>a+r.cost*r.q,0),kv=known.reduce((a,r)=>a+r.v,0);
-  $('#r-title').textContent=isSample?'Sample inventory (made-up items)':'Your inventory, item by item';
-  $('#kpis').innerHTML=[[usd0(tot),'At market'],[usd0(sealed),'Sealed'],[usd0(tot-sealed),'Singles'],[usd0(sellV),`Flagged to sell (≈ ${usd0(cash)} via ${chan.split(' (')[0]})`],known.length?[(kv>=paid?'+':'−')+usd0(Math.abs(kv-paid)),'Gain where you entered cost']:null,[items.reduce((a,r)=>a+r.q,0),'Items']].filter(Boolean).map(([b,s])=>`<div><b>${esc(b)}</b><span class="small muted">${esc(s)}</span></div>`).join('');
+  $('#r-title').textContent='Your inventory, item by item';
+  $('#kpis').innerHTML=[[usd0(tot),'At market'],[usd0(sealed),'Sealed'],[usd0(tot-sealed),'Singles'],[usd0(sellV),`Flagged to sell (≈ ${usd0(cash)} via ${chan.split(' (')[0]})`],(known.length||!items.length)?[(kv>paid?'+':kv<paid?'−':'')+usd0(Math.abs(kv-paid)),'Gain where you entered cost']:null,[items.reduce((a,r)=>a+r.q,0),'Items']].filter(Boolean).map(([b,s])=>`<div><b>${esc(b)}</b><span class="small muted">${esc(s)}</span></div>`).join('');
   const est=items.filter(r=>r.est).length,miss=items.filter(r=>r.p==null).length;
-  $('#inv-note').textContent=`${items.length} lines read.`+(est?` ${est} price${est>1?'s':''} filled in from this week's market data.`:'')+(miss?` ${miss} item${miss>1?'s have':' has'} no price; look ${miss>1?'them':'it'} up in Price check.`:'')+' Tap an item to price it in the calculator.';
+  $('#inv-note').textContent=!items.length?'Nothing uploaded yet. Add your inventory above to fill in these numbers and see an action for each item.':`${items.length} lines read.`+(est?` ${est} price${est>1?'s':''} filled in from this week's market data.`:'')+(miss?` ${miss} item${miss>1?'s have':' has'} no price; look ${miss>1?'them':'it'} up in Price check.`:'')+' Tap an item to price it in the calculator.';
   window.__items=items;renderInv();
 }
 function renderInv(){
   const items=window.__items||[],q=$('#q').value.trim().toLowerCase(),ff=$('#ff').value;
   const list=items.map((r,i)=>({...r,i})).filter(r=>(!q||(r.n+' '+r.set).toLowerCase().includes(q))&&(!ff||r.f===ff)).sort((a,b)=>b.v-a.v);
-  $('#inv tbody').innerHTML=list.length?list.map(r=>`<tr data-i="${r.i}" style="cursor:pointer"><td><b>${esc(r.n)}</b>${r.set?` <span class="small muted">${esc(r.set)}</span>`:''}${r.graded?` <span class="small muted">${esc(r.grade)}</span>`:''}</td><td class="r">${r.q}</td><td class="r">${r.p!=null?usd(r.p)+(r.est?'*':''):'—'}</td><td class="r">${usd(r.v)}</td><td><span class="f f-${esc(r.f.replace(/[^A-Za-z]/g,'-'))}">${esc(r.f)}</span></td><td class="small">${esc(r.w)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No items match.</td></tr>';
+  $('#inv tbody').innerHTML=list.length?list.map(r=>`<tr data-i="${r.i}" style="cursor:pointer"><td><b>${esc(r.n)}</b>${r.set?` <span class="small muted">${esc(r.set)}</span>`:''}${r.graded?` <span class="small muted">${esc(r.grade)}</span>`:''}</td><td class="r">${r.q}</td><td class="r">${r.p!=null?usd(r.p)+(r.est?'*':''):'—'}</td><td class="r">${usd(r.v)}</td><td><span class="f f-${esc(r.f.replace(/[^A-Za-z]/g,'-'))}">${esc(r.f)}</span></td><td class="small">${esc(r.w)}</td></tr>`).join(''):(items.length?'<tr><td colspan="6" class="muted" data-l="" style="padding-inline-start:0!important">No items match.</td></tr>':'<tr><td colspan="6" class="muted" data-l="" style="padding-inline-start:0!important">No items yet. Upload a file or paste a list above.</td></tr>');
   $('#cnt').textContent=`Showing ${list.length} of ${items.length}.`+(items.some(r=>r.est)?' * price from this week\'s market data.':'');
 }
 $('#q').addEventListener('input',renderInv);$('#ff').addEventListener('input',renderInv);
@@ -468,12 +456,12 @@ calc();
 
 /* ---------- inventory input ---------- */
 const st=(t,bad)=>{$('#status').textContent=t;$('#status').className='status'+(bad?' err':'')};
-function useRows(rows,label,sample=false){
+function useRows(rows,label){
   if(!FEED){st('Market data hasn\'t loaded yet. Refresh the page in a moment.',true);return}
   const mapped=mapRows(rows);
   if(!mapped||!mapped.length){st('Couldn\'t find a name column. Make sure the first row has headers like "Product Name", "Quantity" and "Market Price", or paste a list instead.',true);return}
-  INV=mapped.map(enrich);isSample=sample;store.set('cvw-inv',{rows,label,sample});
-  st(`Read ${INV.length} lines from ${label}. Your top moves are updated.`);$('#clear').hidden=false;$('#invrep').hidden=false;renderInvReport();renderMoves();
+  INV=mapped.map(enrich);store.set('cvw-inv',{rows,label});
+  st(`Read ${INV.length} lines from ${label}. Your top moves are updated.`);$('#clear').hidden=false;renderInvReport();renderMoves();
   $('#invrep').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function loadXLSX(){return new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
@@ -493,13 +481,13 @@ $('#go').addEventListener('click',()=>{const t=$('#paste').value.trim();
   if(!t){if(INV.length)$('#invrep').scrollIntoView({behavior:'smooth'});else st('Choose a file or paste a list first.',true);return}
   const rows=parseCSV(t);if(mapRows(rows))return useRows(rows,'your pasted spreadsheet');
   useRows([['Name','Quantity','Price'],...parseTyped(t).map(x=>[x.n,x.q,x.p??''])],'your list');});
-$('#sample').addEventListener('click',()=>useRows(parseCSV(SAMPLE),'the sample inventory',true));
-$('#clear').addEventListener('click',()=>{INV=[];store.del('cvw-inv');$('#invrep').hidden=true;$('#clear').hidden=true;$('#paste').value='';$('#file').value='';st('Cleared from this device.');renderMoves()});
+$('#clear').addEventListener('click',()=>{INV=[];store.del('cvw-inv');$('#q').value='';$('#ff').value='';renderInvReport();$('#clear').hidden=true;$('#paste').value='';$('#file').value='';st('Cleared from this device.');renderMoves()});
 
 /* ---------- boot ---------- */
 loadSettings();
 fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>{FEED=f;
-  const saved=store.get('cvw-inv');if(saved&&saved.rows){INV=(mapRows(saved.rows)||[]).map(enrich);isSample=!!saved.sample;if(INV.length){$('#invrep').hidden=false;$('#clear').hidden=false;st(`Showing your last upload (${saved.label}).`);renderInvReport()}}
+  const saved=store.get('cvw-inv');if(saved&&saved.sample)store.del('cvw-inv');else if(saved&&saved.rows){INV=(mapRows(saved.rows)||[]).map(enrich);if(INV.length){$('#clear').hidden=false;st(`Showing your last upload (${saved.label}).`)}}
+  renderInvReport();
   renderFeed();renderMoves();
 }).catch(()=>{$('#week').textContent='Couldn\'t load this week\'s market data. Refresh the page, or check that market.json sits next to index.html.'});
 }

@@ -7,8 +7,7 @@ Everything runs in the visitor's browser. Inventories are never uploaded anywher
 ## Files
 
 - `index.html`: the website
-- `market.json`: this week's market data (prices, drops, shows, risks). Replace it each week.
-- `sample-inventory.csv`: a made-up inventory you can use to test uploads
+- `market.json`: this week's market data (prices, drops, shows, risks). Updated automatically every Monday and Thursday.
 
 ## Put it online (one time)
 
@@ -18,11 +17,9 @@ Everything runs in the visitor's browser. Inventories are never uploaded anywher
 4. Go to **Settings**, then **Pages** (left menu). Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 5. After 1–2 minutes, refresh that page. Your link appears at the top: `https://YOUR-USERNAME.github.io/card-vendor-weekly/`
 
-## Update it each week
+## Weekly updates
 
-1. Open your repository on github.com.
-2. Click **Add file**, then **Upload files**, and drag in the new `market.json`.
-3. Click **Commit changes**. The site updates within about a minute.
+Scheduled Claude tasks save a new `market.json` here every Monday morning and Thursday evening, and card prices refresh daily through the GitHub Action. Nothing needs to be uploaded by hand.
 
 ## Good to know
 
