@@ -72,6 +72,10 @@
     { "date": "2026-12-27", "time": "10 am", "name": "Cards & Collectibles Show", "where": "American Legion, Charlestown, RI", "drive": "~45 min", "notes": "General card show" },
     { "date": "2027-01-24", "time": "10 am", "name": "New England For The Hobby Card Show", "where": "Elk's Lodge, Smithfield, RI", "drive": "~15 min", "notes": "General card show" }
   ],
+  "events": [
+    { "date": "2027-01-23", "endDate": "2027-01-31", "game": "pokemon", "type": "Prerelease", "name": "Mega Evolution: Flowing Fists prerelease events", "where": "Participating local game stores (Play! Pokémon)", "promo": "Stamped prerelease promo cards", "notes": "Call your local store to sign up; spots fill fast." },
+    { "date": "2027-01-29", "game": "pokemon", "type": "Promo release", "name": "Pokémon Day 2027 stamped Pikachu promo", "where": "In the Pokémon Day 2027 Collection ($14.99), most retailers", "promo": "Foil Pikachu stamped \"Pokémon Day 2027\"", "notes": "Buy a few at MSRP only." }
+  ],
   "risks": [
     "Fake PSA slab labels sell online for about $4, some with real cert numbers. Compare the card in hand to the photo on PSA's cert page, and check the slab for pry marks.",
     "Japan is reprinting 30th Celebration booster boxes for late January, which may weigh on 30th prices.",
@@ -92,6 +96,8 @@
     { "title": "Cardwire: Pokémon restock tracker", "url": "https://cardwire.com/article/pokemon-restock-tracker" },
     { "title": "Double Holo: 30th Celebration prices", "url": "https://doubleholo.com/pokemon/30th-celebration" },
     { "title": "TCGIndex: Delta Reign ETB", "url": "https://tcgindex.io/pokemon/card/pokemon-me06-delta-reign-delta-reign-elite-trainer-box" },
-    { "title": "Treasure Hunter: Best Flippin' Worcester", "url": "https://www.treasurehunter.show/show/best-flippin-card-show-worcester-worcester-ma-2026-12-19" }
+    { "title": "Treasure Hunter: Best Flippin' Worcester", "url": "https://www.treasurehunter.show/show/best-flippin-card-show-worcester-worcester-ma-2026-12-19" },
+    { "title": "Dittobase: Flowing Fists release and prereleases", "url": "https://www.dittobase.com/tcg/events/flowing-fists-release" },
+    { "title": "God is a Geek: Pokémon Day 2027 Collection", "url": "https://godisageek.com/2026/11/pokemon-day-2027-collection/" }
   ]
 }
