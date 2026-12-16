@@ -193,7 +193,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 </div>
 </header>
 <nav class="secs" aria-label="Sections"><div class="wrap">
-  <a href="#moves-sec">Top moves</a><a href="#updates">Major updates</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Calendar</a><a href="#you">Your setup</a><a href="#inventory">Inventory</a>
+  <a href="#moves-sec">Top moves</a><a href="#updates">Major updates</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows &amp; Events</a><a href="#you">Preferences</a><a href="#inventory">Inventory</a>
 </div></nav>
 
 <main>
@@ -248,7 +248,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 </div></section>
 
 <section class="band" id="shows-sec" style="padding-top:0"><div class="wrap">
-  <h2>Shows and events calendar</h2>
+  <h2>Shows &amp; Events</h2>
   <p class="muted small" id="area" style="margin:6px 0 0"></p>
   <div class="card cal white" id="cal" style="margin-top:12px">
     <div class="cal-h"><h3 id="cal-m">—</h3><div class="cal-nav"><button type="button" id="cal-prev" aria-label="Previous month">‹</button><button type="button" id="cal-next" aria-label="Next month">›</button></div></div>
@@ -270,7 +270,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 <section class="band" id="you" style="padding-top:0"><div class="wrap">
   <div class="steps">
     <form class="card" id="setup">
-      <h2><span class="num">1</span>Your setup</h2>
+      <h2><span class="num">1</span>Preferences</h2>
       <p class="small muted">Shapes your top moves. Saved on this device only.</p>
       <fieldset><legend>How do you invest? Pick any.</legend><div class="opts">
         <label class="opt"><input type="checkbox" name="styles" value="flip" checked>Quick flips</label>
@@ -387,7 +387,7 @@ function parseTyped(text){
     s=s.replace(/[,;\s]+$/,'').replace(/^[,;\s]+/,'').replace(/\s{2,}/g,' ');
     return{n:s,q,p}}).filter(x=>x.n);
 }
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\betb\b/g,'elite trainer box').replace(/\bupc\b/g,'ultra premium collection').replace(/\bpc\b/g,'pokemon center').replace(/ultra-premium/g,'ultra premium').replace(/[^a-z0-9 /]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\betb\b/g,'elite trainer box').replace(/\bupc\b/g,'ultra premium collection').replace(/\bpc\b/g,'pokemon center').replace(/ultra-premium/g,'ultra premium').replace(/[^a-z0-9 /]/g,' ').replace(/\s+/g,' ').trim();
 const SEALED=/(booster|elite trainer|tin|collection|bundle|blister|\bpack\b|\bbox\b|starter deck|battle deck|display|case|premium)/i;
 function enrich(it){
   const t=norm(it.n+' '+it.set);
@@ -556,7 +556,7 @@ function renderMoves(){
   if(S.styles.includes('hold'))mv.push({t:'For long holds: buy steady products, not hype',tags:['Patient money'],p:(FEED.holdIdeas||[])[0]||'',d:`<ul class="small">${(FEED.holdIdeas||[]).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`});
   if(!sell.length&&S.sells.includes('show')&&nextShow)mv.push({t:`Sell at ${nextShow.name}`,tags:[fmtDate(nextShow.date),nextShow.drive],p:`Holiday traffic makes this a good time to sell. Price your table with the Profit Analyzer: ask 90% of market, accept 80–85%.`,d:''});
   mv.push({t:'Keep the rest of your cash',tags:['Spend $0','Saves money'],p:'With no clear margin, the best move is to wait. Prices this time of year are driven by holiday hype, and preorder scams are common.',d:''});
-  $('#moves-sub').innerHTML=`Sized for a ${esc(usd0(S.budget))} weekly budget, ${esc(S.styles.map(s=>({flip:'quick flips',hold:'long holds',grade:'grading'})[s]).join(' + ')||'mixed style')}${S.margin?`, ${esc(S.margin)}% minimum margin`:''}. <a href="#you">Change your setup</a>${INV.length?'':' or <a href="#inventory">add your inventory</a> for sell and grade moves'}.`;
+  $('#moves-sub').innerHTML=`Sized for a ${esc(usd0(S.budget))} weekly budget, ${esc(S.styles.map(s=>({flip:'quick flips',hold:'long holds',grade:'grading'})[s]).join(' + ')||'mixed style')}${S.margin?`, ${esc(S.margin)}% minimum margin`:''}. <a href="#you">Change your preferences</a>${INV.length?'':' or <a href="#inventory">add your inventory</a> for sell and grade moves'}.`;
   $('#moves').innerHTML=mv.slice(0,5).map((m,i)=>`<article class="m"><div class="n">${i+1}</div><h3>${esc(m.t)}</h3><div>${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div><p>${esc(m.p)}</p>${m.d?`<details><summary>Math and notes</summary>${m.d}</details>`:''}</div></article>`).join('');
 }
 function renderInvReport(){
