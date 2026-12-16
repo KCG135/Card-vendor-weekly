@@ -84,10 +84,14 @@ details>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px
 @media(max-width:760px){.pc{grid-template-columns:minmax(0,1fr)}}
 .sbox{display:flex;gap:8px}.sbox input{flex:1}
 .results{display:grid;gap:6px;margin-top:12px;max-height:520px;overflow-y:auto}
-.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.res{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:start;text-align:left;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
 .res.sel{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
 .res b{font-weight:600}.res .p{font:700 17px Lexend,sans-serif;text-align:right;white-space:nowrap}
 .res .meta{font-size:13px;color:var(--mute)}
+.th{grid-row:span 2;width:44px;height:60px;object-fit:contain;border-radius:4px;background:light-dark(#eef1f6,#22304f)}
+.cno{font-weight:700;white-space:nowrap}
+.chead{display:flex;gap:12px;align-items:flex-start;margin-top:6px}.chead .name{margin:0 0 2px}
+#cimg{width:84px;height:117px;object-fit:contain;border-radius:6px;flex:none;background:light-dark(#eef1f6,#22304f)}
 .live{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--good);color:light-dark(#fff,#0f1626);margin-left:4px;vertical-align:1px}
 .calc{position:sticky;top:56px}
 .calc .name{font-weight:600;margin:6px 0 2px}
@@ -162,8 +166,8 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
     </div>
     <div class="card calc" id="calc">
       <h3>Selling calculator</h3>
-      <p class="calc-name name" id="cname">Pick a product from the search, or tap a card in your inventory.</p>
-      <p class="small muted" id="cmeta" style="margin:0"></p>
+      <div class="chead"><img id="cimg" alt="" hidden><div><p class="calc-name name" id="cname">Pick a product from the search, or tap a card in your inventory.</p>
+      <p class="small muted" id="cmeta" style="margin:0"></p></div></div>
       <div class="cl">
         <label for="cmk">Market price</label><output class="ro" id="cmk">—</output>
         <span class="span" style="color:var(--mute);font-size:14px" id="rlab">Desired Market Range %</span>
@@ -434,7 +438,8 @@ async function liveSingles(q,signal){
   await Promise.all(list.map(async c=>{try{const d=await (await fetch(`https://api.tcgdex.net/v2/en/cards/${encodeURIComponent(c.id)}`,{signal})).json();
     const tp=d?.pricing?.tcgplayer;if(!tp)return;
     for(const [k,v] of Object.entries(tp)){if(!v||typeof v!=='object')continue;const p=v.marketPrice??v.midPrice;if(p==null)continue;
-      out.push({name:d.name,meta:`${d.set?.name||''}${d.localId?' · #'+d.localId:''}${k!=='normal'?' · '+k:''}`,p:+p,low:v.lowPrice??null,live:true,url:`https://www.tcgplayer.com/search/all/product?q=${encodeURIComponent(d.name+' '+(d.set?.name||''))}`})}}catch(e){}}));
+      const off=d.set?.cardCount?.official,num=d.localId?(/^\d+$/.test(d.localId)&&off?`${d.localId}/${String(off).padStart(String(d.localId).length,'0')}`:d.localId):'';
+      out.push({name:d.name,num,img:d.image?d.image+'/low.webp':null,meta:`${d.set?.name||''}${k!=='normal'?' · '+k:''}`,p:+p,low:v.lowPrice??null,live:true,url:`https://www.tcgplayer.com/search/all/product?q=${encodeURIComponent(d.name+' '+(d.set?.name||''))}`})}}catch(e){}}));
   return out;
 }
 async function search(){
@@ -445,7 +450,7 @@ async function search(){
   const toks=norm(q).split(' ').filter(Boolean);
   const data=await loadPrices(g);let daily=[];
   if(data){for(let i=0;i<data.rows.length&&daily.length<400;i++){const t=data.idx[i];if(toks.every(k=>t.includes(k))){const r=data.rows[i];if(type&&r[7]!==type)continue;daily.push(r)}}
-    daily=daily.map(r=>({name:r[0],meta:`${data.sets[r[1]]}${r[2]?' · #'+r[2]:''}${r[3]?' · '+r[3]:''}${r[7]==='b'?' · Sealed':''}`,p:r[4]??r[5],low:r[5],url:`https://www.tcgplayer.com/product/${r[6]}`,score:(norm(r[0]).startsWith(toks[0])?2:0)+(r[4]!=null?1:0)}))
+    daily=daily.map(r=>({name:r[2]?r[0].replace(` - ${r[2]}`,''):r[0],num:r[2],img:`https://tcgplayer-cdn.tcgplayer.com/product/${r[6]}_200w.jpg`,meta:`${data.sets[r[1]]}${r[3]?' · '+r[3]:''}${r[7]==='b'?' · Sealed':''}`,p:r[4]??r[5],low:r[5],url:`https://www.tcgplayer.com/product/${r[6]}`,score:(norm(r[0]).startsWith(toks[0])?2:0)+(r[4]!=null?1:0)}))
       .sort((a,b)=>b.score-a.score||(b.p||0)-(a.p||0)).slice(0,40);}
   let live=[];
   if(g==='pokemon'&&type!=='b'){try{live=await liveSingles(q,sig)}catch(e){}}
@@ -454,7 +459,9 @@ async function search(){
   const upd=data?new Date(data.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'}):null;
   $('#sstat').textContent=RES.length?`${RES.length} result${RES.length>1?'s':''}.`+(upd?` Daily prices from ${upd}.`:'')+(live.length?' Live = checked just now.':''):(data?'No matches. Try fewer words, or a set name.':'The daily price list isn\'t ready yet (it builds once a day). Live lookup works for Pokémon cards only.');
   if(!data&&!RES.length)$('#sstat').className='status err';
-  $('#results').innerHTML=RES.map((r,i)=>`<button type="button" class="res" data-i="${i}"><b>${esc(r.name)}${r.live?'<span class="live">LIVE</span>':''}</b><span class="p">${r.p!=null?usd(r.p):'—'}</span><span class="meta">${esc(r.meta)}</span><span class="meta" style="text-align:right">${r.low!=null?'low '+usd(r.low):''}</span></button>`).join('');
+  $('#results').innerHTML=RES.map((r,i)=>`<button type="button" class="res" data-i="${i}">${r.img?`<img class="th" loading="lazy" src="${esc(r.img)}" alt="" onerror="this.style.visibility='hidden'">`:'<span class="th"></span>'}<b>${esc(r.name)}${cno(r)}${r.live?'<span class="live">LIVE</span>':''}</b><span class="p">${r.p!=null?usd(r.p):'—'}</span><span class="meta">${esc(r.meta)}</span><span class="meta" style="text-align:right">${r.low!=null?'low '+usd(r.low):''}</span></button>`).join('');
+}
+function cno(r){return r.num&&!String(r.name).includes(r.num)?` <span class="cno">${esc(r.num)}</span>`:''
 }
 $('#sform').addEventListener('submit',e=>{e.preventDefault();search()});
 document.querySelectorAll('input[name=sg]').forEach(i=>i.addEventListener('change',()=>{if($('#sq').value.trim())search()}));
@@ -463,7 +470,8 @@ $('#results').addEventListener('click',e=>{const b=e.target.closest('.res');if(!
 
 /* ---------- calculator ---------- */
 let CUR=null;
-function pick(r){CUR=r;$('#coffer').value='';$('#cname').textContent=r.name;
+function pick(r){CUR=r;$('#coffer').value='';$('#cname').innerHTML=esc(r.name)+cno(r);
+  const im=$('#cimg');if(r.img){im.hidden=false;im.style.visibility='';im.onerror=()=>{im.hidden=true};im.src=r.img}else{im.hidden=true;im.removeAttribute('src')}
   $('#cmeta').innerHTML=esc(r.meta||'')+(r.url&&/^https:\/\//.test(r.url)?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">See on TCGplayer</a>`:'');calc();}
 const pc=n=>(Math.round(n*10)/10).toLocaleString('en-US')+'%';
 function rng(){let a=parseFloat($('#cmin').value),b=parseFloat($('#cmax').value);
