@@ -182,11 +182,38 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 @media(min-width:700px){.rt{font-size:15px}.rt .col-d{width:12%}.rt .col-s{width:20%}.rt .col-t{width:16%}#drops-card{padding:18px 20px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}.calc{position:static}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Help sheet ---------- */
+.top .wrap{position:relative}
+.helpbtn{position:absolute;top:17px;right:max(4vw,16px,env(safe-area-inset-right,0px));display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 7px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.helpbtn i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--yel);color:var(--navy);font:700 14px Lexend,sans-serif}
+.helpbtn:focus-visible,.sheet .x:focus-visible,.faq summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:640px;max-height:86vh;max-height:86dvh;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink);box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+dialog.sheet::backdrop{background:rgba(10,15,30,.55)}
+dialog.sheet[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+.sheet .in{padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));overflow:auto;max-height:inherit}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.sheet .sh h2{font-size:20px}
+.sheet .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px Inter,sans-serif;cursor:pointer}
+.faq details{border-top:1px solid var(--line)}
+.faq details:first-of-type{border-top:0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px;padding:6px 0;font:600 16px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--red);font:700 18px/1 Lexend,sans-serif}
+.faq details[open] summary::after{content:"−"}
+.faq details p,.faq details ul{margin:0 0 14px;font-size:15px}
+.faq details ul{padding-left:20px;display:grid;gap:4px}
+.faq .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.faq .foot{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+body:has(dialog.sheet[open]){overflow:hidden}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
+  <button class="helpbtn" type="button" id="help-open" aria-haspopup="dialog" aria-controls="help"><i aria-hidden="true">?</i>Help</button>
   <div class="brand"><span class="ball" aria-hidden="true"></span>Card Vendor Weekly</div>
   <h1 id="headline">Your weekly plan: what to sell, hold, grade and buy.</h1>
   <p id="week">Loading this week's market data…</p>
@@ -688,6 +715,32 @@ fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json(
   renderFeed();renderMoves();
 }).catch(()=>{$('#week').textContent='Couldn\'t load this week\'s market data. Refresh the page, or check that market.json sits next to index.html.'});
 }
+</script>
+<dialog class="sheet faq" id="help" aria-labelledby="help-t"><div class="in">
+<div class="grab" aria-hidden="true"></div>
+<div class="sh"><h2 id="help-t">Questions</h2><button class="x" type="button" id="help-close" aria-label="Close">✕</button></div>
+<details><summary>Where do the prices come from?</summary>
+<p>TCGplayer market prices. A free service called TCGCSV copies them once a day, in the late afternoon. Pokémon singles tagged <b>LIVE</b> come straight from TCGdex in real time. Tap any result to open it on TCGplayer.</p></details>
+<details><summary>How often does the site update?</summary>
+<p>Prices refresh every day. Top moves, major updates, restocks and the calendar get a full refresh Monday morning and a weekend refresh Thursday evening. The date at the bottom of the page shows the last update.</p></details>
+<details><summary>Is my inventory private?</summary>
+<p>Yes. Your file never leaves your phone: the site reads it right in your browser and saves it only on this device, so it's still there next time. Tap <b>Start over</b> to erase it. Your Preferences are saved the same way.</p></details>
+<details><summary>How do I use the Profit Analyzer?</summary>
+<ul><li>Search a card or sealed product and tap it.</li><li>Set your range, for example 80–90% of market.</li><li>Type an offer. The marker shows where it lands: <span class="sw" style="background:#e3350d"></span>red is below your min, <span class="sw" style="background:#ffcb05"></span>yellow is inside your range, <span class="sw" style="background:#2fb36b"></span>green is at or above your max.</li></ul></details>
+<details><summary>What do the calendar colors mean?</summary>
+<p><span class="sw" style="background:#e3350d"></span>Red is card shows, <span class="sw" style="background:#2a75bb"></span>blue is events and promos, and <span class="sw" style="background:#ffcb05"></span>yellow is restocks and releases. Tap a color to hide it, and tap a day to see what's on.</p></details>
+<details><summary>Why are my top moves different from a friend's?</summary>
+<p>They're built from your Preferences (style, budget, margin, state, games) and your inventory, if you add one. It's simple rules, not AI, so the same answers always give the same moves.</p></details>
+<details><summary>Is this financial advice?</summary>
+<p>No. It's research to help you decide. Prices move daily and sources disagree, so check sold listings before you buy or set a price.</p></details>
+<p class="foot">Something look wrong? Let Ken know so it can be fixed.</p>
+</div></dialog>
+<script>
+{const d=document.getElementById('help'),o=document.getElementById('help-open');
+o.addEventListener('click',()=>{if(d.showModal)d.showModal();else d.setAttribute('open','')});
+document.getElementById('help-close').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('close',()=>o.focus());}
 </script>
 </body>
 </html>
