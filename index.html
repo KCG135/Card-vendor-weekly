@@ -94,11 +94,6 @@ details>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px
 #cimg{width:84px;height:117px;object-fit:contain;border-radius:6px;flex:none;background:light-dark(#eef1f6,#22304f)}
 .live{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:var(--good);color:light-dark(#fff,#0f1626);margin-left:4px;vertical-align:1px}
 .calc{position:sticky;top:56px}
-.gtog{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:3px 10px;border-radius:999px;border:1px solid light-dark(#b38600,var(--yel));background:none;color:light-dark(#7a5b00,var(--yel));font:600 12px Inter,sans-serif;cursor:pointer}
-.grow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.gb{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:light-dark(#f6f7fb,#22304f);color:var(--ink);font:600 12px Inter,sans-serif;text-decoration:none;white-space:nowrap}
-.gb::after{content:'↗';font-size:10px;opacity:.6}
-.gb.on{background:var(--yel);border-color:var(--yel);color:#1b2a52}
 .calc .name{font-weight:600;margin:6px 0 2px}
 .cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:center;margin-top:12px}
 .cl label{color:var(--mute);font-size:14px}
@@ -257,10 +252,9 @@ body:has(dialog.sheet[open]){overflow:hidden}
     <div class="card calc" id="calc">
       <h3>Profit Analyzer</h3>
       <div class="chead"><img id="cimg" alt="" hidden><div><p class="calc-name name" id="cname">Pick a product from the search, or tap a card in your inventory.</p>
-      <p class="small muted" id="cmeta" style="margin:0"></p>
-      <div id="cgr" hidden><button type="button" class="gtog" id="cgtog" aria-expanded="false" aria-controls="cgl">Graded prices <span aria-hidden="true">▾</span></button><div class="grow" id="cgl" hidden></div></div></div></div>
+      <p class="small muted" id="cmeta" style="margin:0"></p></div></div>
       <div class="cl">
-        <label for="cmk" id="cmklab">Market price</label><output class="ro" id="cmk">—</output>
+        <label for="cmk">Market price</label><output class="ro" id="cmk">—</output>
         <span class="span" style="color:var(--mute);font-size:14px" id="rlab">Desired Market Range %</span>
         <div class="span rng" role="group" aria-labelledby="rlab"><label>Minimum<input type="number" id="cmin" min="1" max="200" step="1" value="80" inputmode="decimal"></label><label>Maximum<input type="number" id="cmax" min="1" max="200" step="1" value="90" inputmode="decimal"></label><span class="u">%</span></div>
         <label for="coffer">Offer</label><div class="pct"><span>$</span><input type="number" id="coffer" min="0" step="0.01" inputmode="decimal" placeholder="Optional"></div>
@@ -610,7 +604,7 @@ function renderInv(){
   $('#cnt').textContent=`Showing ${list.length} of ${items.length}.`+(items.some(r=>r.est)?' * price from this week\'s market data.':'');
 }
 $('#q').addEventListener('input',renderInv);$('#ff').addEventListener('input',renderInv);
-$('#inv tbody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=(window.__items||[])[+tr.dataset.i];if(r&&r.p!=null){pick({name:r.n,meta:(r.set||'Your inventory')+(r.q>1?` · qty ${r.q}`:''),p:r.p,set:r.set||'',grade:r.graded?r.grade:'',single:r.graded||!!r.rarity||!/sealed|booster|box|bundle|pack|tin\b|collection|elite trainer|\betb\b|display|case|deck/i.test(r.n+' '+(r.cat||''))});$('#calc').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#inv tbody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=(window.__items||[])[+tr.dataset.i];if(r&&r.p!=null){pick({name:r.n,meta:(r.set||'Your inventory')+(r.q>1?` · qty ${r.q}`:''),p:r.p});$('#calc').scrollIntoView({behavior:'smooth',block:'center'})}});
 
 /* ---------- price check ---------- */
 const PRICES={},LOADING={};
@@ -624,7 +618,7 @@ async function liveSingles(q,signal){
     const tp=d?.pricing?.tcgplayer;if(!tp)return;
     for(const [k,v] of Object.entries(tp)){if(!v||typeof v!=='object')continue;const p=v.marketPrice??v.midPrice;if(p==null)continue;
       const off=d.set?.cardCount?.official,num=d.localId?(/^\d+$/.test(d.localId)&&off?`${d.localId}/${String(off).padStart(String(d.localId).length,'0')}`:d.localId):'';
-      out.push({name:d.name,num,img:d.image?d.image+'/low.webp':null,meta:`${d.set?.name||''}${k!=='normal'?' · '+k:''}`,p:+p,low:v.lowPrice??null,live:true,single:true,url:`https://www.tcgplayer.com/search/all/product?q=${encodeURIComponent(d.name+' '+(d.set?.name||''))}`})}}catch(e){}}));
+      out.push({name:d.name,num,img:d.image?d.image+'/low.webp':null,meta:`${d.set?.name||''}${k!=='normal'?' · '+k:''}`,p:+p,low:v.lowPrice??null,live:true,url:`https://www.tcgplayer.com/search/all/product?q=${encodeURIComponent(d.name+' '+(d.set?.name||''))}`})}}catch(e){}}));
   return out;
 }
 async function search(){
@@ -635,7 +629,7 @@ async function search(){
   const toks=norm(q).split(' ').filter(Boolean);
   const data=await loadPrices(g);let daily=[];
   if(data){for(let i=0;i<data.rows.length&&daily.length<400;i++){const t=data.idx[i];if(toks.every(k=>t.includes(k))){const r=data.rows[i];if(type&&r[7]!==type)continue;daily.push(r)}}
-    daily=daily.map(r=>({name:r[2]?r[0].replace(` - ${r[2]}`,''):r[0],num:r[2],img:`https://tcgplayer-cdn.tcgplayer.com/product/${r[6]}_200w.jpg`,meta:`${data.sets[r[1]]}${r[3]?' · '+r[3]:''}${r[7]==='b'?' · Sealed':''}`,p:r[4]??r[5],low:r[5],url:`https://www.tcgplayer.com/product/${r[6]}`,single:r[7]==='s',score:(norm(r[0]).startsWith(toks[0])?2:0)+(r[4]!=null?1:0)}))
+    daily=daily.map(r=>({name:r[2]?r[0].replace(` - ${r[2]}`,''):r[0],num:r[2],img:`https://tcgplayer-cdn.tcgplayer.com/product/${r[6]}_200w.jpg`,meta:`${data.sets[r[1]]}${r[3]?' · '+r[3]:''}${r[7]==='b'?' · Sealed':''}`,p:r[4]??r[5],low:r[5],url:`https://www.tcgplayer.com/product/${r[6]}`,score:(norm(r[0]).startsWith(toks[0])?2:0)+(r[4]!=null?1:0)}))
       .sort((a,b)=>b.score-a.score||(b.p||0)-(a.p||0)).slice(0,40);}
   let live=[];
   if(g==='pokemon'&&type!=='b'){try{live=await liveSingles(q,sig)}catch(e){}}
@@ -656,19 +650,8 @@ $('#results').addEventListener('click',e=>{const b=e.target.closest('.res');if(!
 /* ---------- calculator ---------- */
 let CUR=null;
 function pick(r){CUR=r;$('#coffer').value='';$('#cname').innerHTML=esc(r.name)+cno(r);
-  const im=$('#cimg');if(r.img){im.hidden=false;im.style.visibility='hidden';im.onload=()=>{im.style.visibility=''};im.onerror=()=>{im.hidden=true};im.src=r.img}else{im.hidden=true;im.removeAttribute('src')}
-  $('#cmeta').innerHTML=esc(r.meta||'')+(r.url&&/^https:\/\//.test(r.url)?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">See on TCGplayer</a>`:'');
-  $('#cmklab').innerHTML='Market price'+(r.grade?`<br><small>${esc(r.grade)} · your file</small>`:'');graded(r);calc();}
-/* graded-price links: free searches, no prices shown */
-function graded(r){const box=$('#cgr');box.hidden=!r.single;if(!r.single)return;
-  const nm=String(r.name).replace(/\s*\([^)]*\)/g,'').trim(),num=r.num&&!String(r.name).includes(r.num)?String(r.num):'',
-    psaQ=(nm+' '+num.split('/')[0]).trim(),eb=g=>'https://www.ebay.com/sch/i.html?_nkw='+encodeURIComponent((nm+' '+(num||r.set||'')+' '+g).replace(/\s+/g,' ').trim())+'&LH_Sold=1&LH_Complete=1',
-    L=[['PSA','https://www.psacard.com/auctionprices/search?q='+encodeURIComponent(psaQ),'PSA sales by grade'],['BGS',eb('BGS'),'eBay sold BGS slabs'],['CGC',eb('CGC'),'eBay sold CGC slabs']],
-    on=(r.grade||'').toUpperCase();
-  $('#cgl').innerHTML=L.map(([k,u,t])=>`<a class="gb${on.includes(k)||(k==='BGS'&&on.includes('BECKETT'))?' on':''}" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(t)}" aria-label="${esc(t)} for ${esc(nm)}">${k}</a>`).join('');
-  setG(!!r.grade||store.get('cvw-graded-open')===true,false);}
-function setG(open,save){$('#cgl').hidden=!open;$('#cgtog').setAttribute('aria-expanded',open);$('#cgtog span').textContent=open?'▴':'▾';if(save)store.set('cvw-graded-open',open);}
-$('#cgtog').addEventListener('click',()=>setG($('#cgl').hidden,true));
+  const im=$('#cimg');if(r.img){im.hidden=false;im.style.visibility='';im.onerror=()=>{im.hidden=true};im.src=r.img}else{im.hidden=true;im.removeAttribute('src')}
+  $('#cmeta').innerHTML=esc(r.meta||'')+(r.url&&/^https:\/\//.test(r.url)?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">See on TCGplayer</a>`:'');calc();}
 const pc=n=>(Math.round(n*10)/10).toLocaleString('en-US')+'%';
 function rng(){let a=parseFloat($('#cmin').value),b=parseFloat($('#cmax').value);
   const okA=isFinite(a)&&a>0,okB=isFinite(b)&&b>0;if(!okA&&!okB)return null;if(!okA)a=b;if(!okB)b=a;if(a>b)[a,b]=[b,a];return{min:a,max:b};}
@@ -743,7 +726,7 @@ fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json(
 <details><summary>Is my inventory private?</summary>
 <p>Yes. Your file never leaves your phone: the site reads it right in your browser and saves it only on this device, so it's still there next time. Tap <b>Start over</b> to erase it. Your Preferences are saved the same way.</p></details>
 <details><summary>How do I use the Profit Analyzer?</summary>
-<ul><li>Search a card or sealed product and tap it.</li><li>Set your range, for example 80–90% of market.</li><li>Type an offer. The marker shows where it lands: <span class="sw" style="background:#e3350d"></span>red is below your min, <span class="sw" style="background:#ffcb05"></span>yellow is inside your range, <span class="sw" style="background:#2fb36b"></span>green is at or above your max.</li><li>For a single card, tap <b>Graded prices</b> to check PSA, BGS and CGC sold prices.</li></ul></details>
+<ul><li>Search a card or sealed product and tap it.</li><li>Set your range, for example 80–90% of market.</li><li>Type an offer. The marker shows where it lands: <span class="sw" style="background:#e3350d"></span>red is below your min, <span class="sw" style="background:#ffcb05"></span>yellow is inside your range, <span class="sw" style="background:#2fb36b"></span>green is at or above your max.</li></ul></details>
 <details><summary>What do the calendar colors mean?</summary>
 <p><span class="sw" style="background:#e3350d"></span>Red is card shows, <span class="sw" style="background:#2a75bb"></span>blue is events and promos, and <span class="sw" style="background:#ffcb05"></span>yellow is restocks and releases. Tap a color to hide it, and tap a day to see what's on.</p></details>
 <details><summary>Why are my top moves different from a friend's?</summary>
