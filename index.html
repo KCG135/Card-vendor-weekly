@@ -171,7 +171,7 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 .ty.New{background:light-dark(#eef3fb,#22304f);color:var(--blue)}
 .ty.Raffle{background:light-dark(#fff4d6,#3a3010);color:var(--warn)}
 .ty.Preorder{background:light-dark(#efeafd,#2c2450);color:light-dark(#5b3fc4,#b9a6ff)}
-.rt .pr{display:block}.rt .pr+.pr{margin-top:6px}.rt .pr i{font-style:normal;font-weight:700;white-space:nowrap}
+.rt .pr{display:block}.rt .pr+.pr{margin-top:6px}.rt .pr i{font-style:normal;font-weight:700;white-space:nowrap}.bl ul{margin:2px 0 4px;padding-left:18px}.bl li{margin:2px 0}.bl .bh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);margin-top:8px}.bl>div{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.bl .bp{white-space:nowrap;font-weight:700;color:#1a7f37}.rt .pr small{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .tipb{display:inline-flex;align-items:center;gap:4px;margin-top:8px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--blue);font:600 12px Inter,sans-serif;cursor:pointer}
 .tipb[aria-expanded=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .rt .tiprow td{padding:0 6px 12px}
@@ -271,7 +271,7 @@ body:has(dialog.sheet[open]){overflow:hidden}
   <h2>Restocks and releases</h2>
   <p class="small muted" style="margin:6px 0 0">Physical products only. Tap 💡 Tip for flip advice.</p>
   <div class="card" id="drops-card" style="margin-top:10px">
-    <table class="rt" id="drops"><colgroup><col class="col-d"><col class="col-s"><col class="col-t"><col></colgroup><thead><tr><th>Date</th><th>Store</th><th>Type</th><th>Products (MSRP)</th></tr></thead><tbody></tbody></table></div>
+    <table class="rt" id="drops"><colgroup><col class="col-d"><col class="col-s"><col class="col-t"><col></colgroup><thead><tr><th>Date</th><th>Store</th><th>Type</th><th>Products (store price)</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band" id="shows-sec" style="padding-top:0"><div class="wrap">
@@ -290,7 +290,7 @@ body:has(dialog.sheet[open]){overflow:hidden}
     <p class="small muted" style="margin:14px 0 0">Vendor table fees are rarely posted. Ask the organizer before you plan to vend.</p></div>
   <div class="grid2">
     <div class="card"><h3>Risk watch</h3><ul class="small" id="risks"></ul></div>
-    <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if its profit after sales tax is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
+    <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if, at the price major stores actually charge today (not MSRP), its profit after sales tax is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
   </div>
 </div></section>
 
@@ -456,8 +456,14 @@ function net(p,S){const R=FEED.rules,o={};
   return Object.entries(o).sort((a,b)=>b[1]-a[1])[0]||['in person',p*R.showAccept];}
 
 /* ---------- report ---------- */
-/* restock rows: Date | Store | Type | Products (MSRP), tip opens under the row.
-   Reads the new format (type, stores, moreStores, products[{name,msrp}], tip) and still reads the old one (name, msrp, where, flip). */
+/* restock rows: Date | Store | Type | Products (store price), tip opens under the row.
+   Reads the new format (type, stores, moreStores, products[{name,retail,msrp}], tip) and still reads the old one (name, msrp, where, flip).
+   retail = realistic price range at major retailers (e.g. "$55–$62"); MSRP shows only as a small label, or as the price when no store price was found. */
+function prodPrice(p){
+  const r=(p.retail||'').trim(),m=(p.msrp||'').trim();
+  if(r&&!/^not found$/i.test(r))return `<i>${esc(r)}</i>${m?`<small>MSRP ${esc(m)}</small>`:''}`;
+  if(m)return `<i>MSRP ${esc(m)}</i><small>Store price not found</small>`;
+  return `<i>Price TBA</i>`;}
 const DROP_TYPES=['Restock','New release','Raffle','Preorder'];
 function dropRow(d,i){
   const dt=parseDate(d.date),type=DROP_TYPES.includes(d.type)?d.type:'New release';
@@ -468,7 +474,7 @@ function dropRow(d,i){
   return `<tr><td class="dt"><b>${esc(dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</b><span>${esc(dt.toLocaleDateString('en-US',{weekday:'short'}))}</span></td>`+
     `<td class="st">${stores.length?stores.map(x=>`<span>${esc(x)}</span>`).join('')+(more?'<span class="more">and most retailers</span>':''):`<span>${more?'Most retailers':'Stores TBA'}</span>`}</td>`+
     `<td><span class="ty ${type.split(' ')[0]}">${esc(type)}</span></td>`+
-    `<td>${prods.map(p=>`<span class="pr">${esc(p.name)} <i>${esc(p.msrp||'MSRP TBA')}</i></span>`).join('')}`+
+    `<td>${prods.map(p=>`<span class="pr">${esc(p.name)} ${prodPrice(p)}</span>`).join('')}`+
     (tip?`<button type="button" class="tipb" aria-expanded="false" data-tip="${esc(tip)}">💡 Tip</button>`:'')+`</td></tr>`;
 }
 function toggleTip(btn){
@@ -521,7 +527,7 @@ function evCard(x,showDate){
   else if(x.k==='event'){kind=d.type||'Event';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',d.where],['Promo',d.promo],['Notes',d.notes]];}
   else{const type=DROP_TYPES.includes(d.type)?d.type:'New release',st=Array.isArray(d.stores)?d.stores.filter(Boolean).slice(0,3):[];
     kind=type;const prods=Array.isArray(d.products)&&d.products.length?d.products:[{name:d.name,msrp:d.msrp}];
-    title=prods.map(p=>p.name).join(' + ');rows=[['When',showDate?when:''],['Stores',st.length?st.join(', ')+(d.moreStores?' and most retailers':''):(d.moreStores?'Most retailers':'Stores TBA')],['MSRP',prods.map(p=>p.msrp||'TBA').join(' / ')]];tip=d.tip||d.flip||'';}
+    title=prods.map(p=>p.name).join(' + ');rows=[['When',showDate?when:''],['Stores',st.length?st.join(', ')+(d.moreStores?' and most retailers':''):(d.moreStores?'Most retailers':'Stores TBA')],['Store price',prods.map(p=>p.retail&&!/^not found$/i.test(p.retail)?p.retail:'not found').join(' / ')],['MSRP',prods.map(p=>p.msrp||'TBA').join(' / ')]];tip=d.tip||d.flip||'';}
   const game=(x.k!=='show'&&d.game==='onepiece')?' · One Piece':'';
   return `<div class="ev ${x.k}"><div class="k"><span class="dot ${x.k}"></span>${esc(kind)}${game}${d.example?'<span class="ex">EXAMPLE</span>':''}</div><b class="t">${esc(title)}</b>`+
     `<dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`+
@@ -557,8 +563,20 @@ $('#cal-prev').addEventListener('click',()=>{CAL.m--;if(CAL.m<0){CAL.m=11;CAL.y-
 $('#cal-next').addEventListener('click',()=>{CAL.m++;if(CAL.m>11){CAL.m=0;CAL.y++}CAL.sel=null;CAL.all=false;renderCal()});
 $('#cal-leg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;CAL.hide.has(k)?CAL.hide.delete(k):CAL.hide.add(k);store.set('cvw-cal-hide',[...CAL.hide]);renderCal()});
 function invItems(S){return INV.map(it=>{const [f,w]=decide(it,S);return{...it,f,w,v:(it.p||0)*it.q}})}
+/* one buy in Top moves: store prices as bullets, then the math as bullets.
+   retailStores = [{store, price (number|null), seller, stock}], retailChecked = "YYYY-MM-DD". Falls back to retailNote text. */
+function buyBlock(b){
+  const st=Array.isArray(b.retailStores)?b.retailStores.filter(x=>x&&x.store):[];
+  const chk=b.retailChecked?` <span class="muted">(checked ${esc(fmtDate(b.retailChecked))})</span>`:'';
+  const stores=st.length?`<div class="bh">Store prices${chk}</div><ul>${st.map(x=>`<li><b>${esc(x.store)}:</b> ${x.price!=null&&x.price!==''?usd(+x.price):'not found'}${x.price!=null&&x.price!==''&&x.seller?` <span class="muted">sold by ${esc(x.seller)}</span>`:''}${x.stock?` <span class="muted">· ${esc(x.stock)}</span>`:''}</li>`).join('')}</ul>`
+    :(b.retailNote?`<div class="bh">Store prices</div><ul><li>${esc(b.retailNote)}</li></ul>`:'');
+  const buy=b.byMsrp?`MSRP ${usd(b.base)} <span class="muted">(no store price found)</span>`:`${usd(b.base)}${b.retailRange?` <span class="muted">(stores: ${esc(b.retailRange)})</span>`:''}`;
+  return `<div><b>${esc(b.name)}</b> <span class="bp">≈ ${usd(b.pr)} profit each</span>${stores}<div class="bh">The math</div><ul>`+
+    `<li><b>Buy price used:</b> ${buy}</li><li><b>With ${+(R_TAX*100).toFixed(2)}% tax:</b> ${usd(b.c)}</li><li><b>Resale:</b> ${usd(b.resale)} <span class="muted">(${Math.round(b.mg*100)}% margin)</span></li>`+
+    `${b.where?`<li><b>Where:</b> ${esc(b.where)}</li>`:''}${b.note?`<li>${esc(b.note)}</li>`:''}</ul></div>`;}
+let R_TAX=0.07;
 function renderMoves(){
-  const S=settings(),R=FEED.rules,tax=R.tax[S.state]??R.tax.Other,games=S.games.length?S.games:['pokemon'];
+  const S=settings(),R=FEED.rules,tax=R.tax[S.state]??R.tax.Other,games=S.games.length?S.games:['pokemon'];R_TAX=tax;
   const items=invItems(S),mv=[];
   const nextShow=FEED.shows.find(d=>parseDate(d.date)>=today);
   const sell=items.filter(r=>r.f==='Sell');
@@ -568,13 +586,13 @@ function renderMoves(){
       p:`Start with ${top.map(r=>r.n).slice(0,3).join(', ')}. Of the places you sell, ${chan} keeps the most after fees.${showTxt}`,
       d:`<table class="t">${top.map(r=>`<tr><td>${esc(r.n)}${r.q>1?' ×'+r.q:''}</td><td class="r">${usd(r.v)}</td></tr>`).join('')}</table><p class="small muted">At a show, ask 90% of market and accept 80–85%. On Facebook/Instagram, list near market and take offers down to about 85%.</p>`});}
   if(S.styles.includes('flip')&&S.budget>0){
-    const all=FEED.buys.filter(b=>games.includes(b.game)).map(b=>{const c=b.msrp*(1+tax),pr=b.resale-c;return{...b,c,pr,mg:pr/c}});
+    const all=FEED.buys.filter(b=>games.includes(b.game)&&+(b.retail||b.msrp)>0).map(b=>{const base=+(b.retail||b.msrp),c=base*(1+tax),pr=b.resale-c;return{...b,base,byMsrp:!b.retail,c,pr,mg:pr/c}});
     const ok=all.filter(b=>b.pr>=R.minFlipProfit&&(!S.margin||b.mg*100>=S.margin)).sort((a,b)=>b.pr-a.pr);
     if(ok.length){let left=S.budget*.6;const plan=[];for(const b of ok){const n=Math.min(4,Math.floor(left/b.c));if(n>0){plan.push({...b,n});left-=n*b.c}}
       if(plan.length){const spend=plan.reduce((a,b)=>a+b.n*b.c,0),prof=plan.reduce((a,b)=>a+b.n*b.pr,0);
         mv.push({t:`Buy at retail only: ${plan.map(b=>`${b.n}× ${b.name}`).join(', ')}`,tags:[`Spend ≈ ${usd0(spend)}`,'Medium risk',`≈ ${usd0(prof)} profit`],
           p:`Sized to about 60% of your ${usd0(S.budget)} budget so you keep cash on hand.${S.margin?` Only buys that clear your ${S.margin}% margin.`:''} Sell within the week.`,
-          d:`<table class="t">${plan.map(b=>`<tr><td>${esc(b.name)}: ${usd(b.msrp)} + tax = ${usd(b.c)}, resale ${usd(b.resale)} (${Math.round(b.mg*100)}% margin). ${esc(b.where)}. ${esc(b.note)}</td><td class="r">≈ ${usd(b.pr)} each</td></tr>`).join('')}</table>`});}}
+          d:`<div class="bl">${plan.map(buyBlock).join('')}</div><p class="small muted">Costs use what major New England stores actually list today, not MSRP. If you find it cheaper, your profit is higher.</p>`});}}
     else if(all.length)mv.push({t:'No retail buys clear your margin this week',tags:['Spend $0'],p:S.margin?`Nothing on the watch list makes ${S.margin}% after tax. Best this week: ${all.sort((a,b)=>b.mg-a.mg)[0].name} at about ${Math.round(all[0].mg*100)}%.`:'Nothing on the watch list clears the minimum profit after tax.',d:''});
   }
   const gr=items.filter(r=>r.f==='Grade?').sort((a,b)=>b.p-a.p).slice(0,3);
