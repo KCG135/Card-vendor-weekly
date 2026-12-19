@@ -157,6 +157,17 @@ details>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px
 .ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:14px}
 .ev dt{color:var(--mute)}.ev dd{margin:0}
 .ev .tipbox{margin-top:8px}
+.ev .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.ev .chip{font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.ev .chip.g{background:#eef3fb;border-color:#cfdcf0;color:#1b2a52}
+.ev .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ev .links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:#1b2a52;color:#fff;font:600 13px Inter,sans-serif;text-decoration:none}
+.ev .links a.alt{background:transparent;color:#1b2a52;border:1px solid #c9d0e0}
+.ev .chk{font-size:12px;color:var(--mute);margin-top:8px}
+.ev .unc{font:700 10px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:#fff3cd;color:#7a5200;border:1px solid #f0d27a;margin-left:4px;letter-spacing:.02em}
+.ev .new{font:700 10px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:#e3350d;color:#fff;margin-left:4px}
+.cal-tell{margin:14px 0 0;font-size:14px}
+.cal-tell a{color:var(--blue);font-weight:600}
 .ex{font:700 10px Inter,sans-serif;padding:1px 6px;border-radius:999px;background:var(--yel);color:#1b2a52;margin-left:4px}
 footer{padding-block:30px;font-size:14px;color:var(--mute)}
 /* RESTOCKS table: stays a real table on phones; tip opens a row below */
@@ -287,7 +298,8 @@ body:has(dialog.sheet[open]){overflow:hidden}
     </div>
     <div class="cal-g" id="cal-g" role="grid" aria-label="Calendar"></div>
     <div class="cal-list" id="cal-list" aria-live="polite"></div>
-    <p class="small muted" style="margin:14px 0 0">Vendor table fees are rarely posted. Ask the organizer before you plan to vend.</p></div>
+    <p class="small muted" style="margin:14px 0 0">Vendor table fees are rarely posted. Ask the organizer before you plan to vend.</p>
+    <p class="cal-tell" id="cal-tell" hidden>Know a show we're missing? <a id="cal-tell-a" href="#" rel="noopener">Tell us</a></p></div>
   <div class="grid2">
     <div class="card"><h3>Risk watch</h3><ul class="small" id="risks"></ul></div>
     <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if, at the price major stores actually charge today (not MSRP), its profit after sales tax is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
@@ -510,7 +522,8 @@ const CAL={y:today.getFullYear(),m:today.getMonth(),sel:null,all:false,hide:new 
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function calItems(){
   const g=(()=>{const x=settings().games;return x.length?x:['pokemon']})(),out=[];
-  (FEED.shows||[]).forEach(d=>out.push({k:'show',date:d.date,d}));
+  (FEED.shows||[]).forEach(d=>{const a=parseDate(d.date),b=d.endDate?parseDate(d.endDate):a;
+    for(let t=new Date(a);t<=b&&out.length<2000;t.setDate(t.getDate()+1))out.push({k:'show',date:iso(t),d});});
   (FEED.drops||[]).filter(d=>g.includes(d.game||'pokemon')).forEach(d=>out.push({k:'rs',date:d.date,d}));
   (FEED.events||[]).filter(d=>g.includes(d.game||'pokemon')).forEach(d=>{
     const a=parseDate(d.date),b=d.endDate?parseDate(d.endDate):a;
@@ -523,18 +536,32 @@ function calRange(){const all=[...(FEED.shows||[]),...(FEED.drops||[]),...(FEED.
 function evCard(x,showDate){
   const d=x.d,dt=parseDate(x.date),when=esc(dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}));
   let kind,title,rows=[],tip='';
-  if(x.k==='show'){kind='Card show';title=d.name;rows=[['When',`${showDate?when+', ':''}${d.time||''}`],['Where',d.where],['Drive',d.drive?d.drive+' from North Providence':''],['Notes',d.notes]];}
-  else if(x.k==='event'){kind=d.type||'Event';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',d.where],['Promo',d.promo],['Notes',d.notes]];}
+  if(x.k==='show'){kind='Card show';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';
+    const addr=d.address||'',where=[d.venue,addr||d.where].filter(Boolean).join(', ')||d.where;
+    rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',where],['Drive',d.drive?d.drive+' from North Providence':''],['Host',d.organizer],['Notes',d.notes]];}
+  else if(x.k==='event'){kind=d.type||'Event';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',d.where],['Promo',d.promo],['Host',d.organizer],['Notes',d.notes]];}
   else{const type=DROP_TYPES.includes(d.type)?d.type:'New release',st=Array.isArray(d.stores)?d.stores.filter(Boolean).slice(0,3):[];
     kind=type;const prods=Array.isArray(d.products)&&d.products.length?d.products:[{name:d.name,msrp:d.msrp}];
     title=prods.map(p=>p.name).join(' + ');rows=[['When',showDate?when:''],['Stores',st.length?st.join(', ')+(d.moreStores?' and most retailers':''):(d.moreStores?'Most retailers':'Stores TBA')],['Store price',prods.map(p=>p.retail&&!/^not found$/i.test(p.retail)?p.retail:'not found').join(' / ')],['MSRP',prods.map(p=>p.msrp||'TBA').join(' / ')]];tip=d.tip||d.flip||'';}
   const game=(x.k!=='show'&&d.game==='onepiece')?' · One Piece':'';
-  return `<div class="ev ${x.k}"><div class="k"><span class="dot ${x.k}"></span>${esc(kind)}${game}${d.example?'<span class="ex">EXAMPLE</span>':''}</div><b class="t">${esc(title)}</b>`+
-    `<dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`+
+  /* shows and events: optional games[], tables, admission, link, source{title,url}, verified (YYYY-MM-DD), status ('unconfirmed'), isNew */
+  const ok=u=>typeof u==='string'&&/^https:\/\//.test(u);
+  let chips='',links='',chk='';
+  if(x.k!=='rs'){
+    const c=[...(Array.isArray(d.games)?d.games.map(g=>[g,'g']):[]),...(d.tables?[[/table/i.test(d.tables)?d.tables:d.tables+' tables','']]:[]),...(d.admission?[[d.admission,'']]:[])];
+    chips=c.length?`<div class="chips">${c.map(([t,cl])=>`<span class="chip ${cl}">${esc(t)}</span>`).join('')}</div>`:'';
+    const src=d.source&&ok(d.source.url)&&d.source.url!==d.link?d.source:null;
+    links=(ok(d.link)||src)?`<div class="links">${ok(d.link)?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Event page ↗</a>`:''}${src?`<a class="alt" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title||'Source')} ↗</a>`:''}</div>`:'';
+    chk=d.verified?`<div class="chk">${d.status==='unconfirmed'?'Last seen':'Checked'} ${esc(fmtDate(d.verified))}${d.status==='unconfirmed'?' · call ahead before you go':''}</div>`:'';
+  }
+  const tags=(d.status==='unconfirmed'?'<span class="unc">UNCONFIRMED</span>':'')+(d.isNew?'<span class="new">NEW</span>':'');
+  return `<div class="ev ${x.k}"><div class="k"><span class="dot ${x.k}"></span>${esc(kind)}${game}${tags}${d.example?'<span class="ex">EXAMPLE</span>':''}</div><b class="t">${esc(title)}</b>`+chips+
+    `<dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`+links+chk+
     (tip?`<div class="tipbox"><b>Flip tip:</b> ${esc(tip)}</div>`:'')+`</div>`;
 }
 function renderCal(){
   if(!FEED)return;
+  const tu=FEED.tellUs&&FEED.tellUs.url;if(typeof tu==='string'&&/^(https:\/\/|mailto:)/.test(tu)){$('#cal-tell-a').href=tu;$('#cal-tell-a').textContent=FEED.tellUs.label||'Tell us';$('#cal-tell').hidden=false}
   const R=calRange(),m=byDay(calItems()),first=new Date(CAL.y,CAL.m,1),days=new Date(CAL.y,CAL.m+1,0).getDate();
   const mName=first.toLocaleDateString('en-US',{month:'long'});
   $('#cal-m').textContent=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
