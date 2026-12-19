@@ -538,7 +538,7 @@ function evCard(x,showDate){
   let kind,title,rows=[],tip='';
   if(x.k==='show'){kind='Card show';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';
     const addr=d.address||'',where=[d.venue,addr||d.where].filter(Boolean).join(', ')||d.where;
-    rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',where],['Drive',d.drive?d.drive+' from North Providence':''],['Host',d.organizer],['Notes',d.notes]];}
+    rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',where],['Drive',d.drive?d.drive+' from '+(FEED.origin||'Providence'):''],['Host',d.organizer],['Notes',d.notes]];}
   else if(x.k==='event'){kind=d.type||'Event';title=d.name;const span=d.endDate?`${fmtDate(d.date)} – ${fmtDate(d.endDate)}`:'';rows=[['When',[span||(showDate?when:''),d.time].filter(Boolean).join(', ')],['Where',d.where],['Promo',d.promo],['Host',d.organizer],['Notes',d.notes]];}
   else{const type=DROP_TYPES.includes(d.type)?d.type:'New release',st=Array.isArray(d.stores)?d.stores.filter(Boolean).slice(0,3):[];
     kind=type;const prods=Array.isArray(d.products)&&d.products.length?d.products:[{name:d.name,msrp:d.msrp}];
