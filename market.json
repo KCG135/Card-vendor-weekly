@@ -1,11 +1,11 @@
 {
   "updated": "2026-12-17",
   "week": "Week of Dec 14–20, 2026",
-  "area": "Drive times are from North Providence, RI",
+  "area": "Drive times are from Providence, RI",
   "headline": "Tins are down to about $12–15 profit each. Sell into holiday traffic, and only buy at retail.",
   "keyPoints": [
     "Weekend (Dec 18–20): 30th Celebration Ultra-Premium Collections are reaching more stores. Costco sold a 2-pack for $287.99 (about $144 each) and Walmart's Dec 16 drawing had them at $224.97. The Day UPC slipped to about $290 (from about $302 Monday) and Night is about $329, so it's a good weekend to sell one in person.",
-    "Saturday Dec 19: On The Level Card Show in West Greenwich (9 am, ~30 min) is the weekend's only general card show. Five Below's Saturday-opening restock of $25 Sylveon ex and Greninja ex Boxes (resale about $44–47) is a pattern, not confirmed.",
+    "Saturday Dec 19: On The Level Card Show in West Greenwich (9 am, ~25 min) is the weekend's only general card show. Five Below's Saturday-opening restock of $25 Sylveon ex and Greninja ex Boxes (resale about $44–47) is a pattern, not confirmed.",
     "Delta Reign ETBs are now about $72, down 8% in a week. At $49.99 plus tax that's only about $8 profit at a show, and Walmart's roughly $62 queue price and Target's $60 drawing price aren't flips.",
     "The overall card market is flat this week (TCGIndex +0.1%, PokemonWizard +0.9%, CardTrack −0.7%). Older cards are still the ones rising.",
     "30th Celebration ex Tins have steadied at about $45.50 (−2.4% in 7 days). Bought near retail, that's still a quick profit selling in person for cash.",
@@ -365,7 +365,7 @@
       "time": "9 am",
       "name": "On The Level Card Show",
       "where": "Coventry-WG Elks, West Greenwich, RI",
-      "drive": "~30 min",
+      "drive": "~25 min",
       "notes": "General card show; the weekend's best bet for Pokémon. Unconfirmed (listing site no longer updated), call ahead"
     },
     {
@@ -381,7 +381,7 @@
       "time": "9 am",
       "name": "East Bay Sports Cards & Comics",
       "where": "VFW Post 237, Bristol, RI",
-      "drive": "~30 min",
+      "drive": "~25 min",
       "notes": "Sports and comics, $3 admission"
     },
     {
@@ -389,7 +389,7 @@
       "time": "9:30 am",
       "name": "Sports Card Collectors Show",
       "where": "Phenix Sportsmens Club, West Warwick, RI",
-      "drive": "~20 min",
+      "drive": "~15 min",
       "notes": "Sports-focused. Unconfirmed"
     },
     {
@@ -397,7 +397,7 @@
       "time": "9 am",
       "name": "On The Level Card Show",
       "where": "Elks Lodge #2285, West Greenwich, RI",
-      "drive": "~30 min",
+      "drive": "~25 min",
       "notes": "30+ tables"
     },
     {
@@ -405,7 +405,7 @@
       "time": "9 am",
       "name": "Allsport Collectibles Sports Card & Collectibles Show",
       "where": "Ramada Inn, Seekonk, MA",
-      "drive": "~20 min",
+      "drive": "~10 min",
       "notes": "Sports-focused, $3 admission. Unconfirmed"
     },
     {
@@ -413,7 +413,7 @@
       "time": "10 am",
       "name": "Cards & Collectibles Show",
       "where": "American Legion, Charlestown, RI",
-      "drive": "~45 min",
+      "drive": "~40 min",
       "notes": "General card show"
     },
     {
@@ -423,7 +423,7 @@
       "venue": "Teamworks Warwick",
       "address": "170 Jefferson Blvd, Warwick, RI",
       "where": "Teamworks Warwick, Warwick, RI",
-      "drive": "~20 min",
+      "drive": "~15 min",
       "organizer": "Pokémart Expo",
       "notes": "Billed as \"the biggest TCG show in the smallest state.\" Tickets on Treasure.",
       "link": "https://www.pokemartexpo.com/events/the-trading-card-market-expo-new-years-party",
@@ -441,7 +441,7 @@
       "venue": "",
       "address": "66 State Rd, Westport, MA",
       "where": "66 State Rd, Westport, MA",
-      "drive": "~35 min",
+      "drive": "~30 min",
       "organizer": "Cards After Dark",
       "games": [
         "Pokémon",
@@ -461,7 +461,7 @@
       "time": "10 am",
       "name": "New England For The Hobby Card Show",
       "where": "Elk's Lodge, Smithfield, RI",
-      "drive": "~15 min",
+      "drive": "~20 min",
       "notes": "General card show"
     }
   ],
