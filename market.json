@@ -361,14 +361,6 @@
   ],
   "shows": [
     {
-      "date": "2026-12-17",
-      "time": "5 pm",
-      "name": "Sports Card Show",
-      "where": "Elks Hall, Woonsocket, RI",
-      "drive": "~20 min",
-      "notes": "Mostly sports"
-    },
-    {
       "date": "2026-12-19",
       "time": "9 am",
       "name": "On The Level Card Show",
@@ -425,6 +417,46 @@
       "notes": "General card show"
     },
     {
+      "date": "2026-12-31",
+      "time": "6 – 11 pm",
+      "name": "Pokémart Expo: New Year’s Party",
+      "venue": "Teamworks Warwick",
+      "address": "170 Jefferson Blvd, Warwick, RI",
+      "where": "Teamworks Warwick, Warwick, RI",
+      "drive": "~20 min",
+      "organizer": "Pokémart Expo",
+      "notes": "Billed as \"the biggest TCG show in the smallest state.\" Tickets on Treasure.",
+      "link": "https://www.pokemartexpo.com/events/the-trading-card-market-expo-new-years-party",
+      "source": {
+        "title": "Treasure tickets",
+        "url": "https://www.ontreasure.com/events/pokemart-expo-12312026"
+      },
+      "verified": "2026-12-19",
+      "isNew": true
+    },
+    {
+      "date": "2027-01-02",
+      "time": "5 – 9:30 pm",
+      "name": "Cards After Dark: New Year’s Edition",
+      "venue": "",
+      "address": "66 State Rd, Westport, MA",
+      "where": "66 State Rd, Westport, MA",
+      "drive": "~35 min",
+      "organizer": "Cards After Dark",
+      "games": [
+        "Pokémon",
+        "One Piece",
+        "Sports",
+        "Magic",
+        "Riftbound"
+      ],
+      "admission": "$5 · kids 5 and under free",
+      "notes": "Evening show. Free parking.",
+      "link": "https://allevents.in/fall-river/cards-after-dark-new-years-edition/200031256067214",
+      "verified": "2026-12-19",
+      "isNew": true
+    },
+    {
       "date": "2027-01-24",
       "time": "10 am",
       "name": "New England For The Hobby Card Show",
@@ -464,6 +496,10 @@
       "notes": "Buy a few at MSRP only."
     }
   ],
+  "tellUs": {
+    "url": "https://www.instagram.com/kennyg135th/",
+    "label": "DM us on Instagram"
+  },
   "risks": [
     "Fake PSA slab labels sell online for about $4, some with real cert numbers. Compare the card in hand to the photo on PSA's cert page, and check the slab for pry marks.",
     "Japan is reprinting 30th Celebration booster boxes for late January, which may weigh on 30th prices.",
@@ -553,6 +589,14 @@
     {
       "title": "NerdSnack: One Piece EB-06 East Blue",
       "url": "https://nerdsnack.com/one-piece-eb06-east-blue/"
+    },
+    {
+      "title": "Pokémart Expo events",
+      "url": "https://www.pokemartexpo.com/events/the-trading-card-market-expo-new-years-party"
+    },
+    {
+      "title": "Cards After Dark: New Year’s Edition (allevents)",
+      "url": "https://allevents.in/fall-river/cards-after-dark-new-years-edition/200031256067214"
     }
   ]
 }
