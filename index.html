@@ -229,6 +229,26 @@ nav.secs::before,nav.secs::after{position:absolute;top:0;bottom:1px;width:44px;d
 nav.secs::before{content:"‹";left:0;padding-left:6px;justify-items:start;background:linear-gradient(90deg,var(--card) 45%,transparent)}
 nav.secs::after{content:"›";right:0;padding-right:6px;justify-items:end;background:linear-gradient(270deg,var(--card) 45%,transparent)}
 nav.secs.more-l::before,nav.secs.more-r::after{opacity:1}
+nav.secs{display:flex;align-items:stretch}
+nav.secs .wrap{flex:1;min-width:0}
+nav.secs::before{left:50px}
+nav.secs::before,nav.secs::after{z-index:2}
+.mbtn{flex:none;width:50px;border:0;border-right:1px solid var(--line);background:var(--card);color:var(--red);display:grid;place-items:center;cursor:pointer;padding:0}
+.mbtn svg{width:22px;height:22px}
+.mbtn[aria-expanded=true]{background:var(--red);color:#fff}
+.mbtn:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}
+.mdrop{position:absolute;left:0;right:0;top:100%;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.28);padding:6px 0 10px;z-index:6;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow:auto}
+.mdrop[hidden]{display:none}
+.mdrop .in{max-width:640px;margin:0 auto}
+nav.secs .mdrop a{display:flex;align-items:center;gap:14px;padding:10px 20px;text-decoration:none;color:var(--ink);font:600 16px Inter,sans-serif}
+nav.secs .mdrop a.on{color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card));box-shadow:inset 4px 0 0 var(--red)}
+nav.secs .mdrop a.on::after{display:none}
+.mdrop .here{margin-left:auto;font:600 11px Inter,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.mdrop small{display:block;font:400 13px Inter,sans-serif;color:var(--mute);margin-top:1px}
+.mdrop .ic{width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--yel) 22%,var(--card));display:grid;place-items:center;font-size:17px;flex:none}
+.mdrop a.on .ic{background:color-mix(in srgb,var(--red) 22%,var(--card))}
+.mshade{position:fixed;inset:0;background:rgba(10,15,30,.5);z-index:4}
+.mshade[hidden]{display:none}
 /* Top Movers bar charts */
 .cvm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .cvm-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -262,9 +282,10 @@ nav.secs.more-l::before,nav.secs.more-r::after{opacity:1}
   <p id="week">Loading this week's market data…</p>
 </div>
 </header>
-<nav class="secs" aria-label="Sections"><div class="wrap">
+<nav class="secs" aria-label="Sections"><button class="mbtn" type="button" id="menu-open" aria-expanded="false" aria-controls="secmenu" aria-label="All sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="wrap">
   <a href="#moves-sec">This Week's Plays</a><a href="#updates">Major updates</a><a href="#movers-sec" id="nav-movers">Top Movers</a><a href="#creators-sec" id="nav-creators">Creator Takes</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows &amp; Events</a><a href="#you">Preferences</a><a href="#inventory">Inventory</a>
-</div></nav>
+</div><div class="mdrop" id="secmenu" hidden><div class="in" id="secmenu-list"></div></div></nav>
+<div class="mshade" id="mshade" hidden></div>
 
 <main>
 <section class="band moves" id="moves-sec"><div class="wrap">
@@ -858,7 +879,7 @@ function renderCreators(){
  bar.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);edges();
  let cur=null;
  const setOn=a=>{if(a===cur)return;cur=a;links.forEach(l=>l.classList.toggle('on',l===a));if(a){a.setAttribute('aria-current','true');links.forEach(l=>{if(l!==a)l.removeAttribute('aria-current')});
-   const x=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,x),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+   const x=a.offsetLeft-bar.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,x),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
  const spy=()=>{const y=nav.getBoundingClientRect().bottom+12;let best=null;
    for(const a of links){if(a.hidden)continue;const t=document.querySelector(a.getAttribute('href'));if(!t||t.closest('[hidden]'))continue;if(t.getBoundingClientRect().top<=y+40)best=a}
    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const vis=links.filter(a=>!a.hidden);best=vis[vis.length-1]}
@@ -866,6 +887,20 @@ function renderCreators(){
  let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
  links.forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{cur=null;spy()},600)));
  spy();}
+
+/* ---------- all-sections menu (button left of the bar) ---------- */
+{const btn=$('#menu-open'),box=$('#secmenu'),list=$('#secmenu-list'),shade=$('#mshade'),bar=document.querySelector('nav.secs .wrap');
+ const info={'#moves-sec':['🎯','What to buy, sell or skip'],'#updates':['📰',"The week's big news"],'#movers-sec':['📈','Biggest 7-day price changes'],'#creators-sec':['🎥','What YouTubers are saying'],'#price':['🔍','Look up any card or box'],'#drops-sec':['🛒','Store drops and new releases'],'#shows-sec':['📅','Calendar of shows and promos'],'#you':['⚙️','Your setup answers'],'#inventory':['📦','Upload your list for flags']};
+ const close=(focus)=>{box.hidden=true;shade.hidden=true;btn.setAttribute('aria-expanded','false');if(focus)btn.focus()};
+ const open=()=>{const links=[...bar.querySelectorAll('a')].filter(a=>{if(a.hidden)return false;const t=document.querySelector(a.getAttribute('href'));return t&&!t.closest('[hidden]')});
+   const cur=bar.querySelector('a.on');
+   list.innerHTML=links.map(a=>{const h=a.getAttribute('href'),[ic,d]=info[h]||['•',''],on=a===cur;
+     return `<a href="${h}" class="${on?'on':''}"${on?' aria-current="true"':''}><span class="ic" aria-hidden="true">${ic}</span><span>${esc(a.textContent)}${d?`<small>${esc(d)}</small>`:''}</span>${on?'<span class="here">You are here</span>':''}</a>`}).join('');
+   box.hidden=false;shade.hidden=false;btn.setAttribute('aria-expanded','true');(list.querySelector('a.on')||list.querySelector('a'))?.focus({preventScroll:true})};
+ btn.addEventListener('click',()=>box.hidden?open():close(true));
+ shade.addEventListener('click',()=>close(false));
+ list.addEventListener('click',e=>{if(e.target.closest('a'))close(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close(true)});}
 
 /* ---------- boot ---------- */
 loadSettings();
