@@ -1,18 +1,14 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-20",
   "week": "Week of Dec 14–20, 2026",
   "area": "Drive times are from Providence, RI",
   "headline": "Tins are down to about $12–15 profit each. Sell into holiday traffic, and only buy at retail.",
   "keyPoints": [
-    "Weekend (Dec 18–20): 30th Celebration Ultra-Premium Collections are reaching more stores. Costco sold a 2-pack for $287.99 (about $144 each) and Walmart's Dec 16 drawing had them at $224.97. The Day UPC slipped to about $290 (from about $302 Monday) and Night is about $329, so it's a good weekend to sell one in person.",
-    "Saturday Dec 19: On The Level Card Show in West Greenwich (9 am, ~25 min) is the weekend's only general card show. Five Below's Saturday-opening restock of $25 Sylveon ex and Greninja ex Boxes (resale about $44–47) is a pattern, not confirmed.",
-    "Delta Reign ETBs are now about $72, down 8% in a week. At $49.99 plus tax that's only about $8 profit at a show, and Walmart's roughly $62 queue price and Target's $60 drawing price aren't flips.",
-    "The overall card market is flat this week (TCGIndex +0.1%, PokemonWizard +0.9%, CardTrack −0.7%). Older cards are still the ones rising.",
-    "30th Celebration ex Tins have steadied at about $45.50 (−2.4% in 7 days). Bought near retail, that's still a quick profit selling in person for cash.",
-    "PSA (Nov 25), TAG (Nov 30) and CGC (Dec 3) no longer give number grades to English gold Mega Hyper Rares because the gold foil can fade. Sell those raw.",
-    "The Mega Greninja ex League Battle Deck is selling around $20 vs its $29.99 MSRP. Not a flip.",
-    "Modern cards barely moved this year: Scarlet & Violet / Mega Evolution singles up about 5% vs about 119% for EX-era cards (NerdSnack, Dec 5).",
-    "Holiday shoppers make the next two weeks a good time to sell at shows and on Facebook."
+    "Mon Dec 21, 5–6 pm ET: Walmart online drawing. Best entries: Unova Heavy Hitters Premium Collection at $79.97 (market about $142–180), Destined Rivals ETB at $69.97 (market about $113, up 17% in a week) and the 30th Celebration Binder Collection at $39.97 (market about $64–94). The $69 30th Celebration 2-tin bundle is close to break-even. Skip it.",
+    "Shows coming up: On The Level, West Greenwich, Sat Dec 26 (~25 min from Providence). Sun Dec 27 has the Pokémon-focused Better Card Show in Quincy (~50 min). The Pokémart Expo New Year's Party is in Warwick on Dec 31 (~15 min), and New England's Card Con at Dartmouth Mall runs Jan 2–3 (~35 min, up to 100 tables, unconfirmed).",
+    "Delta Reign was the weakest set this week (Tallgrass, −6.2%). Its ETB is about $72, so it's only a small flip at $49.99 and none at the $60+ store prices.",
+    "The overall market is roughly flat (Tallgrass +0.8% for the week of Dec 19). Older cards are still the ones rising.",
+    "PSA, TAG and CGC no longer give number grades to English gold Mega Hyper Rares because the gold foil can fade. Sell those raw."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -150,68 +146,140 @@
   ],
   "buys": [
     {
+      "name": "Unova Heavy Hitters Premium Collection",
+      "game": "pokemon",
+      "retail": 79.97,
+      "retailRange": "$79.97",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 79.97,
+          "seller": "Walmart",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-20",
+      "msrp": 59.99,
+      "resale": 180.55,
+      "where": "Walmart online drawing, Mon Dec 21, entries 5–6 pm ET",
+      "note": "At $79.97 plus tax (about $86) it's a strong flip. Market sources disagree ($142–180), but even at $142 it clears about $35 sold at a show. Enter the drawing."
+    },
+    {
+      "name": "Destined Rivals Elite Trainer Box",
+      "game": "pokemon",
+      "retail": 69.97,
+      "retailRange": "$69.97",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 69.97,
+          "seller": "Walmart",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-20",
+      "msrp": 49.99,
+      "resale": 112.99,
+      "where": "Walmart online drawing, Mon Dec 21, entries 5–6 pm ET",
+      "note": "About $75 after tax against about $113 market (up 17% in 7 days). That's roughly $20 profit sold at a show. Enter the drawing."
+    },
+    {
+      "name": "30th Celebration Binder Collection",
+      "game": "pokemon",
+      "retail": 39.97,
+      "retailRange": "$39.97",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 39.97,
+          "seller": "Walmart",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-20",
+      "msrp": 31.99,
+      "resale": 89.2,
+      "where": "Walmart online drawing, Mon Dec 21, entries 5–6 pm ET",
+      "note": "About $43 after tax. Market sources range from about $64 to $94, so it's at least about $12 profit at a show. Worth entering."
+    },
+    {
+      "name": "30th Celebration 4-Pack Tin, 2-Count Bundle",
+      "game": "pokemon",
+      "retail": 69.0,
+      "retailRange": "$69.00",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 69.0,
+          "seller": "Walmart",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-20",
+      "msrp": null,
+      "resale": 91.1,
+      "where": "Walmart online drawing, Mon Dec 21",
+      "note": "About $74 after tax for two tins worth about $45.50 each. That's only about $3 profit after a show discount. Skip."
+    },
+    {
       "name": "30th Celebration Ultra-Premium Collection (Day)",
       "game": "pokemon",
-      "msrp": 224.97,
+      "retail": null,
+      "retailRange": "",
+      "retailStores": [],
+      "retailChecked": "2026-12-20",
+      "msrp": 179.99,
       "resale": 290.03,
       "where": "Walmart online drawing (Dec 16); Target drawing at $250",
-      "note": "At Walmart's $224.97 it's about $40 profit selling locally for cash near $280. At Target's $250 it's a loss after tax."
+      "note": "No store price verified today. Walmart's Dec 16 drawing had it at $224.97, which is about $40 profit selling locally near $280. Target's $250 drawing price is a loss after tax."
     },
     {
       "name": "30th Celebration Sylveon ex Box / Greninja ex Box",
       "game": "pokemon",
+      "retail": null,
+      "retailRange": "",
+      "retailStores": [],
+      "retailChecked": "2026-12-20",
       "msrp": 25,
       "resale": 45.4,
       "where": "Five Below in-store (restocked Sat Dec 12, limit 1 each)",
-      "note": "About $11–13 profit each at a show. Another Saturday restock is a pattern, not confirmed."
+      "note": "No major-chain price verified today. At Five Below's $25 it's about $11–13 profit each at a show."
     },
     {
       "name": "30th Celebration Ditto Premium Collection",
       "game": "pokemon",
+      "retail": null,
+      "retailRange": "",
+      "retailStores": [],
+      "retailChecked": "2026-12-20",
       "msrp": 49.99,
       "resale": 80.23,
       "where": "Target app drawing ($50); Walmart drawing ($49.97)",
-      "note": "About $15 profit at a show. Worth entering."
-    },
-    {
-      "name": "30th Celebration ex Tin",
-      "game": "pokemon",
-      "msrp": 29.99,
-      "resale": 45.4,
-      "where": "Walmart, Target, Five Below restocks",
-      "note": "Buy only at retail and sell the same week. The price drop has slowed."
+      "note": "No store price verified today. Drawing prices around $50 (Dec 16) were about $15 profit at a show."
     },
     {
       "name": "Delta Reign Elite Trainer Box",
       "game": "pokemon",
+      "retail": null,
+      "retailRange": "",
+      "retailStores": [],
+      "retailChecked": "2026-12-20",
       "msrp": 49.99,
       "resale": 72.02,
       "where": "Target, retail at $49.99 only",
-      "note": "Down about 8% in a week. Only about $8 profit at a show at $49.99; skip at Walmart (~$62) or Target's $60 drawing."
-    },
-    {
-      "name": "Delta Reign Booster Bundle",
-      "game": "pokemon",
-      "msrp": 26.94,
-      "resale": 42.1,
-      "where": "Target, Walmart",
-      "note": "Resale price is from Nov 16. Check sold listings first."
-    },
-    {
-      "name": "30th Celebration Mini Tin",
-      "game": "pokemon",
-      "msrp": 15,
-      "resale": 22,
-      "where": "Five Below",
-      "note": "Only about $3 profit after tax. Skip."
+      "note": "No store price verified today. Market is about $72 and falling, so it's only about $8 profit at $49.99 and a loss at Walmart's ~$62."
     },
     {
       "name": "Mega Greninja ex League Battle Deck",
       "game": "pokemon",
+      "retail": null,
+      "retailRange": "",
+      "retailStores": [],
+      "retailChecked": "2026-12-20",
       "msrp": 29.99,
       "resale": 19.79,
       "where": "Retail",
-      "note": "Selling under MSRP. Skip."
+      "note": "Sells for about $20, below MSRP. Skip."
     }
   ],
   "holdIdeas": [
@@ -221,7 +289,7 @@
   ],
   "drops": [
     {
-      "date": "2026-12-17",
+      "date": "2026-12-21",
       "game": "pokemon",
       "type": "Raffle",
       "stores": [
@@ -230,75 +298,32 @@
       "moreStores": false,
       "products": [
         {
-          "name": "Delta Reign Elite Trainer Box",
+          "name": "Unova Heavy Hitters Premium Collection",
+          "retail": "$79.97",
+          "msrp": "$59.99"
+        },
+        {
+          "name": "Destined Rivals Elite Trainer Box",
+          "retail": "$69.97",
           "msrp": "$49.99"
         },
         {
-          "name": "Delta Reign Booster Display Box",
+          "name": "30th Celebration Binder Collection",
+          "retail": "$39.97",
+          "msrp": "$31.99"
+        },
+        {
+          "name": "30th Celebration 4-Pack Tin, 2-Count Bundle",
+          "retail": "$69.00",
           "msrp": ""
         },
         {
-          "name": "Chaos Rising Booster Display Box",
-          "msrp": ""
-        },
-        {
-          "name": "Charizard ex Special Collection",
+          "name": "Mystery Power Box (Vault Edition)",
+          "retail": "$99.97",
           "msrp": ""
         }
       ],
-      "tip": "Online queue at 9 pm ET. Mostly skip: Walmart lists the ETB at about $62 vs about $72 resale, and the Delta Reign box at about $165 vs about $183."
-    },
-    {
-      "date": "2026-12-18",
-      "game": "onepiece",
-      "type": "New release",
-      "stores": [
-        "Local game stores"
-      ],
-      "moreStores": false,
-      "products": [
-        {
-          "name": "One Piece starter decks ST-37 and ST-38",
-          "msrp": "$16.99"
-        }
-      ],
-      "tip": "Not a flip. Good for players."
-    },
-    {
-      "date": "2026-12-18",
-      "game": "pokemon",
-      "type": "New release",
-      "stores": [
-        "Pokémon Center"
-      ],
-      "moreStores": true,
-      "products": [
-        {
-          "name": "Mega Greninja ex League Battle Deck",
-          "msrp": "$29.99"
-        }
-      ],
-      "tip": "Not a flip: it sells for about $20, below MSRP. This is the street date at the remaining retailers."
-    },
-    {
-      "date": "2026-12-19",
-      "game": "pokemon",
-      "type": "Restock",
-      "stores": [
-        "Five Below"
-      ],
-      "moreStores": false,
-      "products": [
-        {
-          "name": "30th Sylveon ex / Greninja ex Box",
-          "msrp": "$25"
-        },
-        {
-          "name": "30th Mini Tins",
-          "msrp": "$15"
-        }
-      ],
-      "tip": "Boxes yes (about $44–47 resale). Mini Tins no (about $22). A Saturday-opening restock is a pattern, not confirmed."
+      "tip": "Online drawing, entries 5–6 pm ET. Enter for Unova Heavy Hitters, the Destined Rivals ETB and the Binder. Skip the 2-tin bundle (about break-even) and the Mystery Power Box (no market data)."
     },
     {
       "date": "2027-01-08",
@@ -311,7 +336,8 @@
       "products": [
         {
           "name": "30th Celebration Tin",
-          "msrp": "$21.99"
+          "msrp": "$21.99",
+          "retail": "not found"
         }
       ],
       "tip": "Date from GameStop's product page. More supply may push tin prices down."
@@ -325,10 +351,11 @@
       "products": [
         {
           "name": "Pokémon Day 2027 Collection",
-          "msrp": "$14.99"
+          "msrp": "$14.99",
+          "retail": "not found"
         }
       ],
-      "tip": "Preorders are open now; it releases Jan 29. Buy a few at MSRP only."
+      "tip": "No store price verified yet. Preorder market is about $42 (down 15% this week), so it's a clear flip at a normal store price. Buy a few."
     },
     {
       "date": "2027-01-29",
@@ -339,7 +366,8 @@
       "products": [
         {
           "name": "One Piece East Blue extra booster (EB-06), per pack",
-          "msrp": "$4.99"
+          "msrp": "$4.99",
+          "retail": "not found"
         }
       ],
       "tip": "Too early to tell. Watch early sealed prices before buying boxes."
@@ -353,7 +381,8 @@
       "products": [
         {
           "name": "Mega Evolution: Flowing Fists",
-          "msrp": ""
+          "msrp": "",
+          "retail": "not found"
         }
       ],
       "tip": "Prereleases run Jan 23–31. Pokémon Center preorders sold out Dec 14. Wait for prerelease results before buying."
@@ -361,60 +390,212 @@
   ],
   "shows": [
     {
-      "date": "2026-12-19",
-      "time": "9 am",
-      "name": "On The Level Card Show",
-      "where": "Coventry-WG Elks, West Greenwich, RI",
-      "drive": "~25 min",
-      "notes": "General card show; the weekend's best bet for Pokémon. Unconfirmed (listing site no longer updated), call ahead"
-    },
-    {
-      "date": "2026-12-19",
-      "time": "9 am",
-      "name": "Best Flippin' Card Show",
-      "where": "Hogan Campus Center, College of the Holy Cross, Worcester, MA",
-      "drive": "~50 min",
-      "notes": "Sports and TCG, 9 am–3 pm. Unconfirmed (last confirmed Nov 3)"
-    },
-    {
       "date": "2026-12-20",
-      "time": "9 am",
-      "name": "East Bay Sports Cards & Comics",
+      "time": "9 am – 2 pm",
+      "name": "East Bay Sports Cards & Comics Show",
+      "venue": "VFW Post 237",
+      "address": "",
       "where": "VFW Post 237, Bristol, RI",
       "drive": "~25 min",
-      "notes": "Sports and comics, $3 admission"
+      "organizer": "",
+      "admission": "$3",
+      "link": "https://cardshowhub.com/card-shows/rhode-island",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "notes": "Sports and comics. Listed on CardShowHub but missing from cardshows.gg, so call ahead."
     },
     {
       "date": "2026-12-20",
-      "time": "9:30 am",
+      "time": "9:30 am – 2 pm",
       "name": "Sports Card Collectors Show",
-      "where": "Phenix Sportsmens Club, West Warwick, RI",
+      "venue": "Phenix Sportsmen's Club",
+      "address": "715 Main St, West Warwick, RI",
+      "where": "Phenix Sportsmen's Club, West Warwick, RI",
       "drive": "~15 min",
-      "notes": "Sports-focused. Unconfirmed"
+      "organizer": "",
+      "admission": "$2",
+      "link": "https://cardshows.gg/events/sports-card-collectors-show-west-warwick-2026-12-20",
+      "source": {
+        "title": "TCDB card shows",
+        "url": "https://www.tcdb.com/CardShows.cfm?MODE=Location&State=RI&Country=United+States"
+      },
+      "verified": "2026-12-20",
+      "notes": "Sports-focused."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "9 am – 5 pm",
+      "name": "Glitch Collectibles TCG Show",
+      "venue": "Southeast Sportsplex",
+      "address": "",
+      "where": "Southeast Sportsplex, New Bedford, MA",
+      "drive": "~40 min",
+      "organizer": "Glitch Collectibles",
+      "games": [
+        "TCG"
+      ],
+      "admission": "$5 · kids under 6 free",
+      "link": "https://cardatlas.app/blog/shows/glitch-collectibles-new-bedford-december-2026/",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "TCG show today. Only one listing found, so check before driving."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "10 am – 5 pm",
+      "name": "Gone Broke Card Show",
+      "venue": "Kingston Collection Mall",
+      "address": "",
+      "where": "Kingston Collection Mall, Kingston, MA",
+      "drive": "~50 min",
+      "organizer": "",
+      "games": [
+        "Sports",
+        "TCG"
+      ],
+      "tables": "90",
+      "admission": "Free",
+      "link": "https://cardatlas.app/blog/shows/gone-broke-card-show-kingston-december-2026/",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Big mall show today with sports and TCG tables. Only one listing found."
     },
     {
       "date": "2026-12-26",
-      "time": "9 am",
+      "time": "9 am – 2 pm",
       "name": "On The Level Card Show",
-      "where": "Elks Lodge #2285, West Greenwich, RI",
+      "venue": "Coventry-West Greenwich Elks Lodge #2285",
+      "address": "42 Nooseneck Hill Rd, West Greenwich, RI",
+      "where": "Coventry-WG Elks, West Greenwich, RI",
       "drive": "~25 min",
-      "notes": "30+ tables"
+      "organizer": "On The Level Card Show",
+      "tables": "30+",
+      "admission": "Free",
+      "link": "https://cardshows.gg/events/on-the-level-card-show-west-greenwich-2026-12-26",
+      "source": {
+        "title": "Card Atlas",
+        "url": "https://cardatlas.app/blog/shows/on-the-level-card-show-december-2026/"
+      },
+      "verified": "2026-12-20",
+      "notes": "General card show with sports and TCG. Giveaway listed."
     },
     {
       "date": "2026-12-27",
-      "time": "9 am",
+      "time": "9 am – 2 pm",
       "name": "Allsport Collectibles Sports Card & Collectibles Show",
+      "venue": "Ramada Inn",
+      "address": "",
       "where": "Ramada Inn, Seekonk, MA",
       "drive": "~10 min",
-      "notes": "Sports-focused, $3 admission. Unconfirmed"
+      "organizer": "Allsport Collectibles",
+      "admission": "$3",
+      "link": "https://cardshowhub.com/card-shows/massachusetts",
+      "source": {
+        "title": "Card Show Directory",
+        "url": "https://www.cardshowdirectory.com/this-month"
+      },
+      "verified": "2026-12-20",
+      "notes": "Sports-focused. Seen on two directories."
     },
     {
       "date": "2026-12-27",
-      "time": "10 am",
+      "time": "10 am – 2 pm",
       "name": "Cards & Collectibles Show",
-      "where": "American Legion, Charlestown, RI",
+      "venue": "American Legion Post 34",
+      "address": "22 Whipple Dr, Charlestown, RI",
+      "where": "American Legion Post 34, Charlestown, RI",
       "drive": "~40 min",
-      "notes": "General card show"
+      "organizer": "",
+      "admission": "$1 · kids free",
+      "link": "https://cardshows.gg/events/cards-collectibles-show-charlestown-2026-12-27",
+      "verified": "2026-12-20",
+      "notes": "General card show."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "10 am – 4 pm",
+      "name": "The Better Card Show",
+      "venue": "Boston Marriott Quincy",
+      "address": "1000 Marriott Dr, Quincy, MA",
+      "where": "Boston Marriott Quincy, Quincy, MA",
+      "drive": "~50 min",
+      "organizer": "The Better Card Show",
+      "games": [
+        "Pokémon",
+        "One Piece",
+        "Magic"
+      ],
+      "admission": "$10 · kids under 10 free",
+      "link": "https://cardshows.io/events/the-better-card-show-quincy-12-27-2026",
+      "source": {
+        "title": "Card Atlas",
+        "url": "https://cardatlas.app/blog/shows/the-better-card-show-quincy-december-2026/"
+      },
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "Pokémon-focused show, the best TCG pick for Dec 27."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "10 am – 4 pm",
+      "name": "South Shore Card Show",
+      "venue": "Maria Weston Chapman Middle School",
+      "address": "",
+      "where": "Chapman Middle School, Weymouth, MA",
+      "drive": "~50 min",
+      "organizer": "",
+      "games": [
+        "Sports",
+        "TCG"
+      ],
+      "admission": "$5–$10 · kids under 12 free",
+      "link": "https://cardatlas.app/blog/shows/south-shore-card-show-weymouth-december-2026/",
+      "source": {
+        "title": "CardShowHub",
+        "url": "https://cardshowhub.com/card-shows/massachusetts"
+      },
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "Early-bird entry at 9 am."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "10 am – 4 pm",
+      "name": "New England Card House Pokémon Card Show",
+      "venue": "Boston Marriott Burlington",
+      "address": "1 Burlington Mall Rd, Burlington, MA",
+      "where": "Boston Marriott Burlington, Burlington, MA",
+      "drive": "~1 hr 10 min",
+      "organizer": "New England Card House",
+      "games": [
+        "Pokémon"
+      ],
+      "tables": "110+",
+      "link": "https://cardshows.io/events/new-england-card-house-pokemon-card-show-12-27-2026",
+      "source": {
+        "title": "TCDB card shows",
+        "url": "https://www.tcdb.com/CardShows.cfm"
+      },
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "Large Pokémon show, worth the longer drive."
+    },
+    {
+      "date": "2026-12-27",
+      "time": "10 am – 6 pm",
+      "name": "Cardboard Promotions Sports Cards & Pokémon Show",
+      "venue": "Solomon Pond Mall",
+      "address": "601 Donald Lynch Blvd, Marlborough, MA",
+      "where": "Solomon Pond Mall, Marlborough, MA",
+      "drive": "~1 hr",
+      "organizer": "Cardboard Promotions",
+      "link": "https://www.cardshopatlas.com/card-shows/2026",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "This promoter's mall shows are large (175+ tables in October). Only one listing found for this date."
     },
     {
       "date": "2026-12-31",
@@ -425,14 +606,34 @@
       "where": "Teamworks Warwick, Warwick, RI",
       "drive": "~15 min",
       "organizer": "Pokémart Expo",
-      "notes": "Billed as \"the biggest TCG show in the smallest state.\" Tickets on Treasure.",
       "link": "https://www.pokemartexpo.com/events/the-trading-card-market-expo-new-years-party",
       "source": {
         "title": "Treasure tickets",
         "url": "https://www.ontreasure.com/events/pokemart-expo-12312026"
       },
-      "verified": "2026-12-19",
-      "isNew": true
+      "verified": "2026-12-20",
+      "notes": "Billed as \"the biggest TCG show in the smallest state.\" Tickets on Treasure."
+    },
+    {
+      "date": "2027-01-01",
+      "time": "4:15 – 9:15 pm",
+      "name": "Cardboard Promotions New Year’s Day Pokémon & TCG Show",
+      "venue": "Holiday Inn Boston-Dedham",
+      "address": "55 Ariadne Rd, Dedham, MA",
+      "where": "Holiday Inn, Dedham, MA",
+      "drive": "~35 min",
+      "organizer": "Cardboard Promotions",
+      "games": [
+        "Pokémon",
+        "One Piece",
+        "Magic"
+      ],
+      "admission": "$3 · under 16 free",
+      "link": "https://cardshows.io/events/new-years-day-pokemon-and-tcg-show-01-01-2027",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Evening TCG show. This promoter's Dedham shows usually have 85+ tables."
     },
     {
       "date": "2027-01-02",
@@ -451,18 +652,163 @@
         "Riftbound"
       ],
       "admission": "$5 · kids 5 and under free",
-      "notes": "Evening show. Free parking.",
       "link": "https://allevents.in/fall-river/cards-after-dark-new-years-edition/200031256067214",
       "verified": "2026-12-19",
-      "isNew": true
+      "notes": "Evening show. Free parking."
+    },
+    {
+      "date": "2027-01-02",
+      "endDate": "2027-01-03",
+      "time": "",
+      "name": "New England's Card Con",
+      "venue": "Dartmouth Mall",
+      "address": "",
+      "where": "Dartmouth Mall, Dartmouth, MA",
+      "drive": "~35 min",
+      "organizer": "New England's Card Con",
+      "games": [
+        "Sports",
+        "Pokémon",
+        "TCG"
+      ],
+      "tables": "Up to 100",
+      "admission": "Free",
+      "link": "https://cardatlas.app/blog/shows/new-englands-card-con-dartmouth-january-2027/",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Two-day mall show. Hours aren't published yet."
+    },
+    {
+      "date": "2027-01-03",
+      "time": "9:30 am – 2:30 pm",
+      "name": "Sports Card Collectors Show",
+      "venue": "Phenix Sportsmen's Club",
+      "address": "715 Main St, West Warwick, RI",
+      "where": "Phenix Sportsmen's Club, West Warwick, RI",
+      "drive": "~15 min",
+      "organizer": "",
+      "admission": "$2",
+      "link": "https://cardshows.gg/events/sports-card-collectors-show-west-warwick-2027-01-03",
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "Sports-focused."
+    },
+    {
+      "date": "2027-01-09",
+      "time": "9 am – 2 pm",
+      "name": "Pawtucket Card Show",
+      "venue": "Fallon Elementary School",
+      "address": "62 Lincoln Ave, Pawtucket, RI",
+      "where": "Fallon Elementary, Pawtucket, RI",
+      "drive": "~10 min",
+      "organizer": "Fallon PTA",
+      "tables": "40+",
+      "admission": "Free",
+      "link": "https://cardshows.gg/events/pawtucket-card-show-pawtucket-2027-01-09",
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "School fundraiser show with a prize draw."
+    },
+    {
+      "date": "2027-01-09",
+      "time": "1 – 6:30 pm",
+      "name": "The Best Flippin' Card Show @ Harvard Athletics",
+      "venue": "Gordon Indoor Track, Harvard Athletics",
+      "address": "",
+      "where": "Harvard Gordon Indoor Track, Boston, MA",
+      "drive": "~1 hr",
+      "organizer": "Best Flippin' Card Promotions",
+      "games": [
+        "Sports",
+        "TCG"
+      ],
+      "tables": "160",
+      "admission": "$10 · kids 12 and under free",
+      "link": "https://thecardshopfinder.com/events/?state=MA",
+      "source": {
+        "title": "Card Atlas",
+        "url": "https://cardatlas.app/blog/shows/best-flippin-card-show-boston-january-2027/"
+      },
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "Large show. $20 ticket includes a men's hockey game."
+    },
+    {
+      "date": "2027-01-16",
+      "time": "9 am – 4 pm",
+      "name": "Kanto Card Show",
+      "venue": "DoubleTree Hotel Andover",
+      "address": "",
+      "where": "DoubleTree Hotel, Andover, MA",
+      "drive": "~1 hr 20 min",
+      "organizer": "",
+      "games": [
+        "TCG"
+      ],
+      "tables": "90+",
+      "admission": "$5 · 12 and under free",
+      "link": "https://cardatlas.app/blog/shows/kanto-card-show-andover-january-2027/",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Large TCG-only show north of Boston."
+    },
+    {
+      "date": "2027-01-17",
+      "time": "",
+      "name": "East Coast Collectibles Convention (EC3CON)",
+      "venue": "Earth Expo & Convention Center, Mohegan Sun",
+      "address": "",
+      "where": "Mohegan Sun, Uncasville, CT",
+      "drive": "~1 hr",
+      "organizer": "East Coast Collectibles",
+      "games": [
+        "Sports",
+        "TCG"
+      ],
+      "admission": "$20 · $30 early bird · under 12 free",
+      "link": "https://cardatlas.app/blog/shows/ec3con-uncasville-january-2027/",
+      "verified": "2026-12-20",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Big convention. Hours aren't published yet."
+    },
+    {
+      "date": "2027-01-18",
+      "time": "4:15 – 9:15 pm",
+      "name": "Big MLK Day Pokémon & TCG Show",
+      "venue": "enVision Hotel & Conference Center Mansfield-Foxboro",
+      "address": "31 Hampshire St, Mansfield, MA",
+      "where": "enVision Hotel, Mansfield, MA",
+      "drive": "~30 min",
+      "organizer": "Cardboard Promotions",
+      "games": [
+        "Pokémon",
+        "One Piece",
+        "Magic"
+      ],
+      "link": "https://cardshows.io/events/big-m-luther-king-day-pokemon-and-tcg-show-01-18-2027",
+      "source": {
+        "title": "Card Atlas",
+        "url": "https://cardatlas.app/blog/shows/cardboard-promotions-mansfield-january-2027/"
+      },
+      "verified": "2026-12-20",
+      "isNew": true,
+      "notes": "Evening TCG show after the daytime sports show. Hourly door prizes."
     },
     {
       "date": "2027-01-24",
-      "time": "10 am",
+      "time": "10 am – 3 pm",
       "name": "New England For The Hobby Card Show",
-      "where": "Elk's Lodge, Smithfield, RI",
+      "venue": "Elks Lodge",
+      "address": "326 Farnum Pike, Smithfield, RI",
+      "where": "Elks Lodge, Smithfield, RI",
       "drive": "~20 min",
-      "notes": "General card show"
+      "organizer": "New England For The Hobby",
+      "link": "https://cardshows.gg/events/new-england-for-the-hobby-card-show-smithfield-2027-01-24",
+      "verified": "2026-12-20",
+      "notes": "General card show."
     }
   ],
   "events": [
@@ -597,6 +943,104 @@
     {
       "title": "Cards After Dark: New Year’s Edition (allevents)",
       "url": "https://allevents.in/fall-river/cards-after-dark-new-years-edition/200031256067214"
+    },
+    {
+      "title": "Parlae: upcoming restocks",
+      "url": "https://parlae.io/restocks/upcoming"
+    },
+    {
+      "title": "PokemonWizard: Unova Heavy Hitters",
+      "url": "https://www.pokemonwizard.com/products/668632/unova-heavy-hitters-premium-collection"
+    },
+    {
+      "title": "PokemonWizard: 30th Binder Collection",
+      "url": "https://www.pokemonwizard.com/products/704169/30th-celebration-binder-collection-704169"
+    },
+    {
+      "title": "Tallgrass weekly reports",
+      "url": "https://tallgrass.io/en/market/reports"
+    },
+    {
+      "title": "Card Vendor Weekly 7-day movers (TCGCSV)",
+      "url": "https://kcg135.github.io/Card-vendor-weekly/movers.json"
+    },
+    {
+      "title": "Card Atlas show directory",
+      "url": "https://cardatlas.app/blog/shows/"
+    },
+    {
+      "title": "cardshows.gg: Rhode Island",
+      "url": "https://cardshows.gg/events/pillar/usa/rhode-island"
+    },
+    {
+      "title": "cardshows.io: Cardboard Promotions shows",
+      "url": "https://cardshows.io/events/new-years-day-pokemon-and-tcg-show-01-01-2027"
+    },
+    {
+      "title": "CardShowHub: Massachusetts",
+      "url": "https://cardshowhub.com/card-shows/massachusetts"
     }
-  ]
+  ],
+  "creators": [
+    {
+      "name": "PokeNE",
+      "game": "pokemon",
+      "date": "2026-12-19",
+      "call": "",
+      "tags": [
+        "Business",
+        "2027"
+      ],
+      "take": "PokeNE says most Pokémon card businesses will struggle or close in 2027. This comes from the title only, because the description has no details.",
+      "url": "https://www.youtube.com/watch?v=0ceHW6tx_Rk"
+    },
+    {
+      "name": "Danny Phantump",
+      "game": "pokemon",
+      "date": "2026-12-18",
+      "call": "",
+      "tags": [
+        "Allocations",
+        "Flowing Fists"
+      ],
+      "take": "Danny Phantump covers another change to how stores are allocated Pokémon product, tied to the Flowing Fists release.",
+      "url": "https://www.youtube.com/watch?v=mFYq__N1eFM"
+    },
+    {
+      "name": "Danny Phantump",
+      "game": "pokemon",
+      "date": "2026-12-15",
+      "call": "",
+      "tags": [
+        "151",
+        "Sealed"
+      ],
+      "take": "Danny Phantump argues that opening Scarlet & Violet 151 packs is a bad deal at today's pack prices, given the pull rates.",
+      "url": "https://www.youtube.com/watch?v=VmPU-IyQ6IA"
+    },
+    {
+      "name": "Danny Phantump",
+      "game": "pokemon",
+      "date": "2026-12-14",
+      "call": "",
+      "tags": [
+        "Singles",
+        "Alt arts"
+      ],
+      "take": "Danny Phantump looks at falling prices for alternate art cards.",
+      "url": "https://www.youtube.com/watch?v=oRxbUrwnip8"
+    },
+    {
+      "name": "One Piece of Insight",
+      "game": "onepiece",
+      "date": "2026-12-14",
+      "call": "",
+      "tags": [
+        "2027 outlook"
+      ],
+      "take": "One Piece of Insight answers viewer questions about One Piece demand in 2027 and buying TCGs.",
+      "url": "https://www.youtube.com/watch?v=KMo8f5t_ihM"
+    }
+  ],
+  "creatorsDisagree": ""
 }
