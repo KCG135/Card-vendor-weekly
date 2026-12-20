@@ -27,12 +27,16 @@ jobs:
       - name: Download today's TCGplayer prices
         run: node update-prices.mjs
         continue-on-error: true
+      - name: Build 7-day movers and creator feeds
+        run: node build-research.mjs
+        continue-on-error: true
       - name: Collect site files
         run: |
           mkdir -p _site
           cp index.html market.json _site/
           cp sample-inventory.csv _site/ 2>/dev/null || true
           cp prices-*.json _site/ 2>/dev/null || true
+          cp movers.json feeds.json _site/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
