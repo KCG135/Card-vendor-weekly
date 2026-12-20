@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Card Vendor Weekly</title>
-<meta name="description" content="Weekly Pokémon and One Piece plan for local vendors: top moves, restocks and releases, card shows, a TCGplayer price search, a Profit Analyzer and inventory flags.">
+<meta name="description" content="Weekly Pokémon and One Piece plan for local vendors: this week's plays, 7-day top movers, creator takes, restocks and releases, card shows, a TCGplayer price search, a Profit Analyzer and inventory flags.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -219,6 +219,38 @@ dialog.sheet[open]{animation:up .22s ease-out}
 .faq .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 .faq .foot{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 body:has(dialog.sheet[open]){overflow:hidden}
+/* section menu: shows where you are and that it scrolls */
+main section[id],#inventory{scroll-margin-top:52px}
+nav.secs a{position:relative}
+nav.secs a.on{color:var(--red)}
+nav.secs a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--red)}
+nav.secs .wrap{scrollbar-width:none}nav.secs .wrap::-webkit-scrollbar{display:none}
+nav.secs::before,nav.secs::after{position:absolute;top:0;bottom:1px;width:44px;display:grid;align-items:center;font:700 22px/1 Lexend,sans-serif;color:var(--red);pointer-events:none;opacity:0;transition:opacity .2s}
+nav.secs::before{content:"‹";left:0;padding-left:6px;justify-items:start;background:linear-gradient(90deg,var(--card) 45%,transparent)}
+nav.secs::after{content:"›";right:0;padding-right:6px;justify-items:end;background:linear-gradient(270deg,var(--card) 45%,transparent)}
+nav.secs.more-l::before,nav.secs.more-r::after{opacity:1}
+/* Top Movers bar charts */
+.cvm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cvm-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.cvm-r{display:grid;grid-template-columns:26px 1fr;gap:0 8px;padding:6px 4px 8px;margin:0 -4px;border-radius:8px;cursor:pointer}
+.cvm-r:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.cvm-k{grid-row:span 2;align-self:start;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--yel);color:#1b2a52;font:700 12px Lexend,sans-serif;margin-top:1px}
+.cvm-n{font:600 14px Inter,sans-serif;line-height:1.3}
+.cvm-r.on .cvm-n{color:var(--blue)}
+.cvm-t{display:flex;align-items:center;gap:8px;margin-top:4px}
+.cvm-f{height:14px;border-radius:0 4px 4px 0;min-width:6px}
+.cvm-f.up{background:var(--good)}.cvm-f.dn{background:var(--red)}
+.cvm-r.on .cvm-f{outline:2px solid var(--ink);outline-offset:2px}
+.cvm-v{font:700 14px Lexend,sans-serif;white-space:nowrap}
+.cvm-d{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;margin:4px 0 10px 34px}
+.cvm-d .btn{min-height:40px}
+/* Creator Takes */
+.ct + .ct{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ct-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ct p{margin:6px 0}
+.call{font:700 12px Inter,sans-serif;padding:3px 10px;border-radius:999px;color:#fff;margin-right:4px}
+.call.buy{background:#1d7a46}.call.hold{background:#2a75bb}.call.sell{background:#a35a00}.call.avoid{background:#c42b0a}.call.watch{background:#566079}
+.opn{font:600 11px Inter,sans-serif;letter-spacing:.04em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -231,12 +263,12 @@ body:has(dialog.sheet[open]){overflow:hidden}
 </div>
 </header>
 <nav class="secs" aria-label="Sections"><div class="wrap">
-  <a href="#moves-sec">Top moves</a><a href="#updates">Major updates</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows &amp; Events</a><a href="#you">Preferences</a><a href="#inventory">Inventory</a>
+  <a href="#moves-sec">This Week's Plays</a><a href="#updates">Major updates</a><a href="#movers-sec" id="nav-movers">Top Movers</a><a href="#creators-sec" id="nav-creators">Creator Takes</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows &amp; Events</a><a href="#you">Preferences</a><a href="#inventory">Inventory</a>
 </div></nav>
 
 <main>
 <section class="band moves" id="moves-sec"><div class="wrap">
-  <h2>Top moves this week</h2>
+  <h2>This Week's Plays</h2>
   <p class="sub" id="moves-sub"></p>
   <div class="mv" id="moves"></div>
 </div></section>
@@ -244,6 +276,29 @@ body:has(dialog.sheet[open]){overflow:hidden}
 <section class="band brief" id="updates"><div class="wrap">
   <h2>Major updates</h2>
   <div class="card" style="margin-top:12px"><ul id="points" style="margin-top:0"></ul></div>
+</div></section>
+
+<section class="band" id="movers-sec" hidden style="padding-top:0"><div class="wrap">
+  <h2>Top Movers</h2>
+  <p class="muted small" style="margin:6px 0 0" id="cvm-sub"></p>
+  <div class="cvm-tabs" role="group" aria-label="Choose which movers to show">
+    <label class="opt"><input type="radio" name="cvm-g" value="pokemon" checked>Pokémon</label>
+    <label class="opt"><input type="radio" name="cvm-g" value="onepiece">One Piece</label>
+    <label class="opt"><input type="radio" name="cvm-t" value="singles" checked>Cards</label>
+    <label class="opt"><input type="radio" name="cvm-t" value="sealed">Sealed</label>
+  </div>
+  <div class="cvm-grid">
+    <div class="card"><h3 style="margin-bottom:6px">Top gainers</h3><div id="cvm-up"></div></div>
+    <div class="card"><h3 style="margin-bottom:6px">Top losers</h3><div id="cvm-dn"></div></div>
+  </div>
+  <p class="muted small">Market price is TCGplayer's estimate from recent sales, not a guaranteed sale price.</p>
+</div></section>
+
+<section class="band" id="creators-sec" hidden style="padding-top:0"><div class="wrap">
+  <h2>Creator Takes</h2>
+  <p class="muted small" style="margin:6px 0 0">What Pokémon and One Piece market YouTubers said recently. These are opinions, not facts: check the prices before you act.</p>
+  <div class="card" style="margin-top:12px" id="ct-list"></div>
+  <div class="card" style="margin-top:12px" id="ct-dis" hidden><b>Where they disagree</b><p style="margin:4px 0 0" id="ct-dis-t"></p></div>
 </div></section>
 
 <section class="band" id="price" style="padding-top:0"><div class="wrap">
@@ -310,7 +365,7 @@ body:has(dialog.sheet[open]){overflow:hidden}
   <div class="steps">
     <form class="card" id="setup">
       <h2><span class="num">1</span>Preferences</h2>
-      <p class="small muted">Shapes your top moves. Saved on this device only.</p>
+      <p class="small muted">Shapes this week's plays. Saved on this device only.</p>
       <fieldset><legend>How do you invest? Pick any.</legend><div class="opts">
         <label class="opt"><input type="checkbox" name="styles" value="flip" checked>Quick flips</label>
         <label class="opt"><input type="checkbox" name="styles" value="hold">Long-term holds</label>
@@ -387,7 +442,7 @@ function settings(){const mg=parseFloat($('#margin').value);return{styles:checks
 function loadSettings(){const s=store.get('cvw-settings');if(!s)return;
   for(const n of ['styles','sells','games'])document.querySelectorAll(`input[name=${n}]`).forEach(i=>i.checked=(s[n]||[]).includes(i.value));
   if(s.budget!=null)$('#budget').value=s.budget;if(s.margin)$('#margin').value=s.margin;if(s.state)$('#state').value=s.state;}
-$('#setup').addEventListener('input',()=>{store.set('cvw-settings',settings());if(FEED){renderFeed();renderMoves()}if(FEED)renderInvReport();});
+$('#setup').addEventListener('input',()=>{store.set('cvw-settings',settings());if(FEED){renderFeed();renderMoves();renderCreators()}if(FEED)renderInvReport();});
 $('#setup').addEventListener('submit',e=>e.preventDefault());
 
 /* ---------- inventory parsing ---------- */
@@ -730,7 +785,7 @@ function useRows(rows,label){
   const mapped=mapRows(rows);
   if(!mapped||!mapped.length){st('Couldn\'t find a name column. Make sure the first row has headers like "Product Name", "Quantity" and "Market Price", or paste a list instead.',true);return}
   INV=mapped.map(enrich);store.set('cvw-inv',{rows,label});
-  st(`Read ${INV.length} lines from ${label}. Your top moves are updated.`);$('#clear').hidden=false;renderInvReport();renderMoves();
+  st(`Read ${INV.length} lines from ${label}. This week's plays are updated.`);$('#clear').hidden=false;renderInvReport();renderMoves();
   $('#invrep').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function loadXLSX(){return new Promise((ok,no)=>{if(window.XLSX)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
@@ -752,12 +807,72 @@ $('#go').addEventListener('click',()=>{const t=$('#paste').value.trim();
   useRows([['Name','Quantity','Price'],...parseTyped(t).map(x=>[x.n,x.q,x.p??''])],'your list');});
 $('#clear').addEventListener('click',()=>{INV=[];store.del('cvw-inv');$('#q').value='';$('#ff').value='';renderInvReport();$('#clear').hidden=true;$('#paste').value='';$('#file').value='';st('Cleared from this device.');renderMoves()});
 
+
+/* ---------- Top Movers (movers.json, built daily by build-research.mjs) ---------- */
+let MOV=null,MOVSEL=null;
+const md=s=>parseDate(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function renderMovers(){
+  if(!MOV)return;
+  const g=document.querySelector('input[name=cvm-g]:checked').value,t=document.querySelector('input[name=cvm-t]:checked').value;
+  const L=(MOV[g]||{})[t]||{gainers:[],losers:[]};
+  $('#cvm-sub').textContent=`Biggest 7-day price changes, ${md(MOV.from)} → ${md(MOV.to)} (TCGplayer market price). A card must be $${t==='sealed'?MOV.rules.minSealed:MOV.rules.minSingle}+ and moving the same way all week. Tap a bar for prices.`;
+  const one=(list,up,id)=>{
+    if(!list.length){$(id).innerHTML='<p class="muted small" style="margin:0">No steady movers this week.</p>';return}
+    const mx=Math.max(...list.map(x=>Math.abs(x.change)));
+    $(id).innerHTML=list.map((x,i)=>{const key=`${g}|${t}|${up?'u':'d'}|${i}`,on=MOVSEL===key;
+      const sub=[x.set,x.printing].filter(Boolean).join(' · ');
+      return `<div class="cvm-r${on?' on':''}" role="button" tabindex="0" aria-expanded="${on}" data-k="${key}"><span class="cvm-k">${i+1}</span><div class="cvm-n">${esc(x.name)}</div><div class="cvm-t"><div class="cvm-f ${up?'up':'dn'}" style="width:calc(${(Math.abs(x.change)/mx*100).toFixed(1)}% - 64px)"></div><span class="cvm-v">${up?'+':'−'}${Math.abs(x.change).toLocaleString('en-US',{maximumFractionDigits:0})}%</span></div></div>`+
+        (on?`<div class="cvm-d"><b>${esc(x.name)}</b><div class="muted small">${esc(sub)}</div><div class="small" style="margin-top:6px">${usd(x.old)} <span class="muted">${md(MOV.from)}</span> → ${usd(x.mid)} <span class="muted">${md(MOV.mid)}</span> → <b>${usd(x.now)}</b> <span class="muted">${md(MOV.to)}</span></div><div class="row" style="margin-top:8px"><button class="btn" type="button" data-calc="${key}">Open in calculator</button><a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">TCGplayer ↗</a></div></div>`:'');
+    }).join('');
+  };
+  one(L.gainers||[],true,'#cvm-up');one(L.losers||[],false,'#cvm-dn');
+}
+function moverAt(k){const [g,t,d,i]=k.split('|');return ((MOV[g]||{})[t]||{})[d==='u'?'gainers':'losers'][+i]}
+for(const id of ['#cvm-up','#cvm-dn'])$(id).addEventListener('click',e=>{
+  const c=e.target.closest('[data-calc]');
+  if(c){const x=moverAt(c.dataset.calc);pick({name:x.name,num:x.number,meta:[x.set,x.printing].filter(Boolean).join(' · '),p:x.now,url:x.url});$('#calc').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const r=e.target.closest('.cvm-r');if(!r)return;MOVSEL=MOVSEL===r.dataset.k?null:r.dataset.k;renderMovers();
+});
+for(const id of ['#cvm-up','#cvm-dn'])$(id).addEventListener('keydown',e=>{const r=e.target.closest('.cvm-r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
+document.querySelectorAll('input[name=cvm-g],input[name=cvm-t]').forEach(i=>i.addEventListener('change',()=>{MOVSEL=null;renderMovers()}));
+fetch('movers.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{MOV=m;
+  const gs=settings().games;if(gs.length===1)document.querySelector(`input[name=cvm-g][value=${gs[0]}]`).checked=true;
+  $('#movers-sec').hidden=false;renderMovers();}).catch(()=>{$('#nav-movers').hidden=true});
+
+/* ---------- Creator Takes (market.json "creators") ---------- */
+function renderCreators(){
+  const S=settings(),g=S.games.length?S.games:['pokemon'];
+  const list=(FEED.creators||[]).filter(c=>g.includes(c.game||'pokemon'));
+  $('#creators-sec').hidden=!list.length;$('#nav-creators').hidden=!list.length;
+  const calls=['buy','hold','sell','avoid','watch'];
+  $('#ct-list').innerHTML=list.map(c=>{const call=String(c.call||'').toLowerCase();
+    return `<div class="ct"><div class="ct-h"><b>${esc(c.name)}</b><span class="muted small">${c.date?md(c.date)+' · ':''}<span class="opn">OPINION</span></span></div>
+    <div style="margin-top:6px">${calls.includes(call)?`<span class="call ${call}">${call.toUpperCase()}</span>`:''}${(c.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <p>${esc(c.take)}</p>${/^https:\/\//.test(c.url||'')?`<a class="small" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.linkLabel||'Watch the video')} ↗</a>`:''}</div>`}).join('');
+  const dis=FEED.creatorsDisagree;$('#ct-dis').hidden=!(dis&&list.length);$('#ct-dis-t').textContent=dis||'';
+}
+
+/* ---------- section menu: highlight where you are, show that it scrolls ---------- */
+{const nav=document.querySelector('nav.secs'),bar=nav.querySelector('.wrap'),links=[...bar.querySelectorAll('a')];
+ const edges=()=>{nav.classList.toggle('more-l',bar.scrollLeft>4);nav.classList.toggle('more-r',bar.scrollLeft+bar.clientWidth<bar.scrollWidth-4)};
+ bar.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);edges();
+ let cur=null;
+ const setOn=a=>{if(a===cur)return;cur=a;links.forEach(l=>l.classList.toggle('on',l===a));if(a){a.setAttribute('aria-current','true');links.forEach(l=>{if(l!==a)l.removeAttribute('aria-current')});
+   const x=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,x),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+ const spy=()=>{const y=nav.getBoundingClientRect().bottom+12;let best=null;
+   for(const a of links){if(a.hidden)continue;const t=document.querySelector(a.getAttribute('href'));if(!t||t.closest('[hidden]'))continue;if(t.getBoundingClientRect().top<=y+40)best=a}
+   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4){const vis=links.filter(a=>!a.hidden);best=vis[vis.length-1]}
+   setOn(best||links[0])};
+ let raf=0;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(spy)},{passive:true});
+ links.forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{cur=null;spy()},600)));
+ spy();}
+
 /* ---------- boot ---------- */
 loadSettings();
 fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>{FEED=f;
   const saved=store.get('cvw-inv');if(saved&&saved.sample)store.del('cvw-inv');else if(saved&&saved.rows){INV=(mapRows(saved.rows)||[]).map(enrich);if(INV.length){$('#clear').hidden=false;st(`Showing your last upload (${saved.label}).`)}}
   renderInvReport();
-  renderFeed();renderMoves();
+  renderFeed();renderMoves();renderCreators();
 }).catch(()=>{$('#week').textContent='Couldn\'t load this week\'s market data. Refresh the page, or check that market.json sits next to index.html.'});
 }
 </script>
@@ -767,14 +882,14 @@ fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json(
 <details><summary>Where do the prices come from?</summary>
 <p>TCGplayer market prices. A free service called TCGCSV copies them once a day, in the late afternoon. Pokémon singles tagged <b>LIVE</b> come straight from TCGdex in real time. Tap any result to open it on TCGplayer.</p></details>
 <details><summary>How often does the site update?</summary>
-<p>Prices refresh every day. Top moves, major updates, restocks and the calendar get a full refresh Monday morning and a weekend refresh Thursday evening. The date at the bottom of the page shows the last update.</p></details>
+<p>Prices and Top Movers refresh every afternoon. This week's plays, major updates, creator takes, restocks and the calendar refresh every morning, with a full weekly update on Mondays. The date at the bottom of the page shows the last update.</p></details>
 <details><summary>Is my inventory private?</summary>
 <p>Yes. Your file never leaves your phone: the site reads it right in your browser and saves it only on this device, so it's still there next time. Tap <b>Start over</b> to erase it. Your Preferences are saved the same way.</p></details>
 <details><summary>How do I use the Profit Analyzer?</summary>
 <ul><li>Search a card or sealed product and tap it.</li><li>Set your range, for example 80–90% of market.</li><li>Type an offer. The marker shows where it lands: <span class="sw" style="background:#e3350d"></span>red is below your min, <span class="sw" style="background:#ffcb05"></span>yellow is inside your range, <span class="sw" style="background:#2fb36b"></span>green is at or above your max.</li></ul></details>
 <details><summary>What do the calendar colors mean?</summary>
 <p><span class="sw" style="background:#e3350d"></span>Red is card shows, <span class="sw" style="background:#2a75bb"></span>blue is events and promos, and <span class="sw" style="background:#ffcb05"></span>yellow is restocks and releases. Tap a color to hide it, and tap a day to see what's on.</p></details>
-<details><summary>Why are my top moves different from a friend's?</summary>
+<details><summary>Why are my plays different from a friend's?</summary>
 <p>They're built from your Preferences (style, budget, margin, state, games) and your inventory, if you add one. It's simple rules, not AI, so the same answers always give the same moves.</p></details>
 <details><summary>Is this financial advice?</summary>
 <p>No. It's research to help you decide. Prices move daily and sources disagree, so check sold listings before you buy or set a price.</p></details>

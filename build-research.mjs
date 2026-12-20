@@ -6,7 +6,8 @@
 //              with TCGCSV's free daily price archive from 7 days ago, and checks
 //              a day in between so one odd sale doesn't count as a trend.
 // feeds.json   Latest videos from the tracked YouTube creators (public channel
-//              feeds) and top weekly Reddit posts, for the Claude research tasks.
+//              feeds), for the Claude research tasks. (Reddit blocks GitHub, so
+//              it isn't read.)
 //              Titles, dates, links and descriptions only.
 //
 // Needs the 7z command (preinstalled on GitHub's ubuntu runners).
@@ -33,12 +34,11 @@ const RULES = {
 };
 
 const CREATORS = [
-  { name: 'Alpha Investments (Rudy)', game: 'pokemon', handle: 'AlphaInvestments' },
+  { name: 'Alpha Investments (Rudy)', game: 'pokemon', handle: 'AlphaInvestments69', id: 'UCTp-iVOtTrKau0skmfZlo5Q' },
   { name: 'Danny Phantump', game: 'pokemon', handle: 'DannyPhantump', id: 'UCcWWKSAKzPkwGCr7B7QJ1hA' },
   { name: 'PokeNE', game: 'pokemon', handle: 'PokeNE_Pokemon', id: 'UCmsaaIoiGBvvt22HELiqlfA' },
   { name: 'One Piece of Insight', game: 'onepiece', handle: 'OnePieceofInsight', id: 'UCkBxtWqLvEoyHtCw-y44UpA' },
 ];
-const SUBREDDITS = ['PokemonTCG', 'PokeInvesting', 'OnePieceTCG'];
 
 async function get(url, { asText = false, tries = 3, quiet = false } = {}) {
   for (let i = 0; i < tries; i++) {
@@ -145,7 +145,7 @@ async function buildMovers() {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
-// ---------- creator and Reddit feeds ----------
+// ---------- creator feeds ----------
 
 const decode = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
   .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -173,29 +173,12 @@ async function creatorFeed(c, since) {
   return { ...base, status: 'ok', videos };
 }
 
-async function redditFeed(sub) {
-  const j = await get(`https://www.reddit.com/r/${sub}/top.json?t=week&limit=10`, { tries: 1, quiet: true });
-  if (!j || !j.data) return { subreddit: sub, status: 'not reachable', posts: [] };
-  return {
-    subreddit: sub, status: 'ok',
-    posts: j.data.children.map(({ data: d }) => ({
-      title: d.title, score: d.score, comments: d.num_comments,
-      date: iso(new Date(d.created_utc * 1000)),
-      url: `https://www.reddit.com${d.permalink}`,
-      flair: d.link_flair_text || undefined,
-    })),
-  };
-}
-
 async function buildFeeds() {
   const since = iso(new Date(Date.now() - 30 * DAY));
   const creators = [];
   for (const c of CREATORS) { creators.push(await creatorFeed(c, since)); await sleep(500); }
-  const reddit = [];
-  for (const s of SUBREDDITS) { reddit.push(await redditFeed(s)); await sleep(1000); }
-  fs.writeFileSync('feeds.json', JSON.stringify({ updated: new Date().toISOString(), creators, reddit }, null, 1));
-  console.log('feeds.json:', creators.map(c => `${c.name} ${c.status} (${c.videos.length})`).join(', '),
-    '|', reddit.map(r => `r/${r.subreddit} ${r.status}`).join(', '));
+  fs.writeFileSync('feeds.json', JSON.stringify({ updated: new Date().toISOString(), creators }, null, 1));
+  console.log('feeds.json:', creators.map(c => `${c.name} ${c.status} (${c.videos.length})`).join(', '));
 }
 
 await buildMovers().catch(e => console.warn('movers failed:', e.message));
