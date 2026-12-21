@@ -362,9 +362,10 @@
           "retail": "$69.00",
           "msrp": "",
           "photos": [
-            735958
+            718673,
+            718674
           ],
-          "photoNote": "Photo shows one 30th Celebration Mini Tin 4-Pack. This bundle has two, and the tins inside may differ."
+          "photoNote": "This bundle has both tins: Greninja ex and Sylveon ex."
         },
         {
           "name": "Mystery Power Box (Vault Edition)",
@@ -429,7 +430,8 @@
           "name": "One Piece East Blue extra booster (EB-06), per pack",
           "retail": "not found",
           "msrp": "$4.99",
-          "tcgId": 733410
+          "tcgId": 733410,
+          "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/12/16/SkqmPOrJlbvlf1CU/img_item01.webp"
         }
       ],
       "tip": "Too early to tell. Boxes have asking prices but no market price yet."
