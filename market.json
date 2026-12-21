@@ -305,56 +305,6 @@
       "note": "At $79.97 it’s only about $2–7 profit at a show, or about $19 for local cash near $105. At Best Buy’s $60 in-store price it’s about $23–29. Skip it at $110 or more."
     },
     {
-      "name": "Pokémon Valentine’s Day Box (2027)",
-      "game": "pokemon",
-      "retail": 39.99,
-      "retailRange": "$39.99",
-      "retailStores": [
-        {
-          "store": "GameStop",
-          "price": 39.99,
-          "seller": "GameStop",
-          "stock": "Not on sale yet"
-        }
-      ],
-      "retailChecked": "2026-12-21",
-      "msrp": null,
-      "resale": 98.94,
-      "where": "GameStop page is up with no sale date",
-      "note": "At $39.99 it’s about $41 profit at the current presale market. Presale prices often drop at release, so buy only at store price and sell early."
-    },
-    {
-      "name": "30th Celebration Ultra-Premium Collection (Day)",
-      "game": "pokemon",
-      "retail": 225.0,
-      "retailRange": "$225–$250",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 225.0,
-          "seller": "Walmart",
-          "stock": "Drawing"
-        },
-        {
-          "store": "Target",
-          "price": 250.0,
-          "seller": "Target",
-          "stock": "Drawing"
-        },
-        {
-          "store": "Pokémon Center",
-          "price": null,
-          "seller": "",
-          "stock": ""
-        }
-      ],
-      "retailChecked": "2026-12-21",
-      "msrp": 179.99,
-      "resale": 310.83,
-      "where": "Drawings only; Walmart’s Dec 16 drawing has closed",
-      "note": "At $225 it’s about $8–23 profit at a show. At Target’s $250 it’s about break-even. Costco members had a Day + Night pair for $288 on Dec 15, which is the one to grab if it returns."
-    },
-    {
       "name": "30th Celebration Binder Collection",
       "game": "pokemon",
       "retail": 39.97,
