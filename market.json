@@ -342,17 +342,20 @@
         {
           "name": "Destined Rivals Elite Trainer Box",
           "retail": "$69.97",
-          "msrp": "$49.99"
+          "msrp": "$49.99",
+          "tcgId": 624676
         },
         {
           "name": "Unova Heavy Hitters Premium Collection",
           "retail": "$79.97",
-          "msrp": "$59.99"
+          "msrp": "$59.99",
+          "tcgId": 668632
         },
         {
           "name": "30th Celebration Binder Collection",
           "retail": "$39.97",
-          "msrp": "$31.99"
+          "msrp": "$31.99",
+          "tcgId": 704169
         },
         {
           "name": "30th Celebration 4-Pack Tin, 2-Count Bundle",
@@ -365,7 +368,13 @@
           "msrp": ""
         }
       ],
-      "tip": "Online drawing, 5–6 pm ET. Enter for the Destined Rivals ETB. Unova is a thin flip; skip the Binder, tins and Mystery Box."
+      "tip": "Online drawing, 5–6 pm ET. Enter for the Destined Rivals ETB. Unova is a thin flip; skip the Binder, tins and Mystery Box.",
+      "links": [
+        {
+          "store": "Walmart",
+          "url": "https://www.walmart.com/shop/collectibles/draw"
+        }
+      ]
     },
     {
       "date": "2027-01-08",
@@ -394,7 +403,8 @@
         {
           "name": "Pokémon Day 2027 Collection",
           "retail": "not found",
-          "msrp": "$14.99"
+          "msrp": "$14.99",
+          "tcgId": 736404
         }
       ],
       "tip": "No store price verified yet. Preorder market is about $42 (down 15% this week), so it’s a clear flip near $15–20."
@@ -409,7 +419,8 @@
         {
           "name": "One Piece East Blue extra booster (EB-06), per pack",
           "retail": "not found",
-          "msrp": "$4.99"
+          "msrp": "$4.99",
+          "tcgId": 733410
         }
       ],
       "tip": "Too early to tell. Boxes have asking prices but no market price yet."
@@ -426,12 +437,14 @@
         {
           "name": "Mega Evolution: Flowing Fists Elite Trainer Box",
           "retail": "not found",
-          "msrp": ""
+          "msrp": "",
+          "tcgId": 735050
         },
         {
           "name": "Mega Evolution: Flowing Fists Booster Box",
           "retail": "not found",
-          "msrp": ""
+          "msrp": "",
+          "tcgId": 735045
         }
       ],
       "tip": "Preorder market is about $77 for the ETB and $168 for the box. No MSRP is published. Wait for prerelease results."
@@ -446,7 +459,8 @@
         {
           "name": "One Piece Come In, World (OP-19) Booster Box",
           "retail": "not found",
-          "msrp": ""
+          "msrp": "",
+          "tcgId": 736730
         }
       ],
       "tip": "Too early to tell. Preorder boxes are about $219."
