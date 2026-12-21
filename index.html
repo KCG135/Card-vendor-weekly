@@ -575,7 +575,7 @@ function net(p,S){const R=FEED.rules,o={};
    Reads the new format (type, stores, moreStores, links[{store,url}] for raffle drawing pages,
    products[{name,retail,msrp,tcgId,links[{store,url}]}], tip) and still reads the old one (name, msrp, where, flip).
    retail = realistic price range at major retailers (e.g. "$55–$62"); MSRP shows only as a small label, or as the price when no store price was found.
-   tcgId = TCGplayer product ID (photos[] + photoNote when there's no exact match): the photo comes from TCGplayer's image server; tap it for a big photo with store buttons
+   img = the store's or publisher's own photo URL of this exact product (tried first); tcgId = TCGplayer product ID (photos[] + photoNote when there's no exact match): the photo comes from TCGplayer's image server; tap it for a big photo with store buttons
    (or "Search on TCGplayer" when no store page is known). Only https links are shown. */
 function prodPrice(p){
   const r=(p.retail||'').trim(),m=(p.msrp||'').trim();
@@ -589,11 +589,19 @@ function okLinks(a){return (Array.isArray(a)?a:[]).filter(l=>l&&/^https:\/\//i.t
 function cdn(id,size){id=String(id??'').trim();return /^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_${size}.jpg`:'';}
 function photoIds(p){const ex=String(p.tcgId??'').trim();if(/^\d+$/.test(ex))return {ids:[ex],exact:true};
   return {ids:(Array.isArray(p.photos)?p.photos:[]).map(x=>String(x).trim()).filter(x=>/^\d+$/.test(x)).slice(0,4),exact:false};}
+function okImg(u){u=String(u??'').trim();return /^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';}
+/* one exact picture: img (the store's or publisher's own photo of this exact product) first, then the TCGplayer photo; each falls back to the next */
+function exactChain(p,big){const c=[],u=okImg(p.img),ex=String(p.tcgId??'').trim();if(u)c.push(u);
+  if(/^\d+$/.test(ex)){c.push(cdn(ex,big?'in_1000x1000':'200w'));if(big)c.push(cdn(ex,'400w'));}return c;}
+function imgTag(chain,alt,fail,extra){if(!chain.length)return fail;
+  return `<img src="${esc(chain[0])}" alt="${esc(alt)}" ${extra||''} data-alt="${esc(chain.slice(1).join(' '))}" data-fail="${esc(fail)}" onerror="imgNext(this)">`;}
+function imgNext(el){const a=(el.dataset.alt||'').split(' ').filter(Boolean);if(a.length){el.dataset.alt=a.slice(1).join(' ');el.src=a[0];}else el.replaceWith(el.dataset.fail||'📦');}
 function tcgImg(p,size){return cdn(photoIds(p).ids[0],size);}
 function prodCell(p,d,gi,pi){
-  const img=tcgImg(p,'200w'),links=okLinks(p.links),n=photoIds(p).ids.length;
-  return `<span class="pr ph"><button type="button" class="thumb" data-z="${gi}.${pi}" aria-label="${img?'Bigger photo of ':'Details for '}${esc(p.name)}">`+
-    (img?`<img src="${img}" alt="" loading="lazy" onerror="this.replaceWith('📦')">`:'📦')+(n>1?`<span class="pc">+${n-1}</span>`:'')+`</button>`+
+  const ec=exactChain(p,false),ph=photoIds(p),links=okLinks(p.links);
+  const chain=ec.length?ec:ph.ids.slice(0,1).map(id=>cdn(id,'200w')),n=ec.length?1:ph.ids.length;
+  return `<span class="pr ph"><button type="button" class="thumb" data-z="${gi}.${pi}" aria-label="${chain.length?'Bigger photo of ':'Details for '}${esc(p.name)}">`+
+    imgTag(chain,'','📦','loading="lazy"')+(n>1?`<span class="pc">+${n-1}</span>`:'')+`</button>`+
     `<span>${esc(p.name)} ${prodPrice(p)}`+
     (links.length?`<span class="slinks">${links.map(l=>`<a class="slink" href="${esc(l.url)}" target="_blank" rel="noopener">${LINK_SVG}${esc(l.store)}</a>`).join('')}</span>`:'')+
     `</span></span>`;
@@ -615,9 +623,10 @@ function dropRow(d,i){
 }
 function openZoom(btn){
   const [gi,pi]=btn.dataset.z.split('.').map(Number),row=DROPS_SHOWN[gi];if(!row)return;
-  const p=row.prods[pi]||{},z=$('#zoom'),ph=photoIds(p),zi=z.querySelector('.zi');
+  const p=row.prods[pi]||{},z=$('#zoom'),zi=z.querySelector('.zi'),ec=exactChain(p,true),NA='Photo not available yet';
+  const ph=ec.length?{ids:[],exact:true}:photoIds(p);
   zi.classList.toggle('multi',ph.ids.length>1);
-  zi.innerHTML=ph.ids.length?ph.ids.map(id=>`<img src="${cdn(id,'in_1000x1000')}" alt="${esc(p.name)}" onerror="if(this.dataset.f){this.replaceWith('Photo not available yet')}else{this.dataset.f=1;this.src='${cdn(id,'400w')}'}">`).join(''):'Photo not available yet';
+  zi.innerHTML=ec.length?imgTag(ec,p.name,NA):ph.ids.length?ph.ids.map(id=>imgTag([cdn(id,'in_1000x1000'),cdn(id,'400w')],p.name,NA)).join(''):NA;
   const note=z.querySelector('.zn');note.hidden=ph.exact||!ph.ids.length;
   note.textContent=p.photoNote?String(p.photoNote):'Photo shows what’s inside, not the exact package.';
   z.querySelector('h3').textContent=p.name||'';
