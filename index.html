@@ -204,6 +204,9 @@ footer{padding-block:30px;font-size:14px;color:var(--mute)}
 #zoom::backdrop{background:rgba(10,15,30,.7)}
 #zoom .zi{width:100%;aspect-ratio:1;border-radius:10px;background:#f4f6fb;display:grid;place-items:center;font-size:15px;color:#5a6478;overflow:hidden}
 #zoom .zi img{width:100%;height:100%;object-fit:contain}
+#zoom .zi.multi{aspect-ratio:auto;grid-template-columns:1fr 1fr;gap:6px;background:none}#zoom .zi.multi img{aspect-ratio:1;background:#f4f6fb;border-radius:8px}
+#zoom .zn{font-size:12px;color:#5a6478;margin-top:6px;font-style:italic}
+.thumb{position:relative}.thumb .pc{position:absolute;right:1px;bottom:1px;font:700 10px Inter,sans-serif;background:#1b2a52;color:#fff;border-radius:6px;padding:0 4px;line-height:15px}
 #zoom h3{font:600 16px Lexend,sans-serif;margin:10px 0 2px}
 #zoom p i{font-style:normal;font-weight:700;color:#141b2d}
 #zoom .zb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -572,7 +575,7 @@ function net(p,S){const R=FEED.rules,o={};
    Reads the new format (type, stores, moreStores, links[{store,url}] for raffle drawing pages,
    products[{name,retail,msrp,tcgId,links[{store,url}]}], tip) and still reads the old one (name, msrp, where, flip).
    retail = realistic price range at major retailers (e.g. "$55–$62"); MSRP shows only as a small label, or as the price when no store price was found.
-   tcgId = TCGplayer product ID: the photo comes from TCGplayer's image server; tap it for a big photo with store buttons
+   tcgId = TCGplayer product ID (photos[] + photoNote when there's no exact match): the photo comes from TCGplayer's image server; tap it for a big photo with store buttons
    (or "Search on TCGplayer" when no store page is known). Only https links are shown. */
 function prodPrice(p){
   const r=(p.retail||'').trim(),m=(p.msrp||'').trim();
@@ -582,11 +585,15 @@ function prodPrice(p){
 const DROP_TYPES=['Restock','New release','Raffle','Preorder'];
 const LINK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/><path d="M14 4h6v6"/><path d="M20 4l-9 9"/></svg>';
 function okLinks(a){return (Array.isArray(a)?a:[]).filter(l=>l&&/^https:\/\//i.test(String(l.url||'').trim())).map(l=>({store:String(l.store||'Store').trim(),url:String(l.url).trim()}));}
-function tcgImg(p,size){const id=String(p.tcgId??'').trim();return /^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_${size}.jpg`:'';}
+/* photo IDs: tcgId = this exact product; photos = TCGplayer IDs of what's inside (multi-packs, bundles) or the closest match, shown with photoNote */
+function cdn(id,size){id=String(id??'').trim();return /^\d+$/.test(id)?`https://tcgplayer-cdn.tcgplayer.com/product/${id}_${size}.jpg`:'';}
+function photoIds(p){const ex=String(p.tcgId??'').trim();if(/^\d+$/.test(ex))return {ids:[ex],exact:true};
+  return {ids:(Array.isArray(p.photos)?p.photos:[]).map(x=>String(x).trim()).filter(x=>/^\d+$/.test(x)).slice(0,4),exact:false};}
+function tcgImg(p,size){return cdn(photoIds(p).ids[0],size);}
 function prodCell(p,d,gi,pi){
-  const img=tcgImg(p,'200w'),links=okLinks(p.links);
+  const img=tcgImg(p,'200w'),links=okLinks(p.links),n=photoIds(p).ids.length;
   return `<span class="pr ph"><button type="button" class="thumb" data-z="${gi}.${pi}" aria-label="${img?'Bigger photo of ':'Details for '}${esc(p.name)}">`+
-    (img?`<img src="${img}" alt="" loading="lazy" onerror="this.replaceWith('📦')">`:'📦')+`</button>`+
+    (img?`<img src="${img}" alt="" loading="lazy" onerror="this.replaceWith('📦')">`:'📦')+(n>1?`<span class="pc">+${n-1}</span>`:'')+`</button>`+
     `<span>${esc(p.name)} ${prodPrice(p)}`+
     (links.length?`<span class="slinks">${links.map(l=>`<a class="slink" href="${esc(l.url)}" target="_blank" rel="noopener">${LINK_SVG}${esc(l.store)}</a>`).join('')}</span>`:'')+
     `</span></span>`;
@@ -608,8 +615,11 @@ function dropRow(d,i){
 }
 function openZoom(btn){
   const [gi,pi]=btn.dataset.z.split('.').map(Number),row=DROPS_SHOWN[gi];if(!row)return;
-  const p=row.prods[pi]||{},z=$('#zoom'),big=tcgImg(p,'in_1000x1000'),small=tcgImg(p,'400w');
-  z.querySelector('.zi').innerHTML=big?`<img src="${big}" alt="${esc(p.name)}" onerror="if(this.dataset.f){this.replaceWith('Photo not available yet')}else{this.dataset.f=1;this.src='${small}'}">`:'Photo not available yet';
+  const p=row.prods[pi]||{},z=$('#zoom'),ph=photoIds(p),zi=z.querySelector('.zi');
+  zi.classList.toggle('multi',ph.ids.length>1);
+  zi.innerHTML=ph.ids.length?ph.ids.map(id=>`<img src="${cdn(id,'in_1000x1000')}" alt="${esc(p.name)}" onerror="if(this.dataset.f){this.replaceWith('Photo not available yet')}else{this.dataset.f=1;this.src='${cdn(id,'400w')}'}">`).join(''):'Photo not available yet';
+  const note=z.querySelector('.zn');note.hidden=ph.exact||!ph.ids.length;
+  note.textContent=p.photoNote?String(p.photoNote):'Photo shows what’s inside, not the exact package.';
   z.querySelector('h3').textContent=p.name||'';
   z.querySelector('p').innerHTML=prodPrice(p).replace(/<small>/g,' · ').replace(/<\/small>/g,'');
   let btns=okLinks(p.links).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.store)} ›</a>`);
@@ -973,7 +983,7 @@ fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json(
 }).catch(()=>{$('#week').textContent='Couldn\'t load this week\'s market data. Refresh the page, or check that market.json sits next to index.html.'});
 }
 </script>
-<dialog id="zoom" aria-label="Product photo"><div class="zi"></div><h3></h3><p class="muted" style="margin:0;font-size:13px"></p><div class="zb"></div></dialog>
+<dialog id="zoom" aria-label="Product photo"><div class="zi"></div><div class="zn" hidden></div><h3></h3><p class="muted" style="margin:0;font-size:13px"></p><div class="zb"></div></dialog>
 <dialog class="sheet faq" id="help" aria-labelledby="help-t"><div class="in">
 <div class="grab" aria-hidden="true"></div>
 <div class="sh"><h2 id="help-t">Questions</h2><button class="x" type="button" id="help-close" aria-label="Close">✕</button></div>
