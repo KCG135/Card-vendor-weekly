@@ -365,12 +365,14 @@
             718673,
             718674
           ],
-          "photoNote": "This bundle has both tins: Greninja ex and Sylveon ex."
+          "photoNote": "This bundle has both tins: Greninja ex and Sylveon ex.",
+          "img": "https://kcg135.github.io/Card-vendor-weekly/photo-30th-tin-2-count.jpg"
         },
         {
           "name": "Mystery Power Box (Vault Edition)",
           "retail": "$99.97",
-          "msrp": ""
+          "msrp": "",
+          "img": "https://kcg135.github.io/Card-vendor-weekly/photo-mystery-gems-vault.jpg"
         }
       ],
       "tip": "Online drawing, 5–6 pm ET. Enter for the Destined Rivals ETB. Unova is a thin flip; skip the Binder, tins and Mystery Box.",
@@ -431,7 +433,7 @@
           "retail": "not found",
           "msrp": "$4.99",
           "tcgId": 733410,
-          "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/product/2026/12/16/SkqmPOrJlbvlf1CU/img_item01.webp"
+          "img": "https://kcg135.github.io/Card-vendor-weekly/photo-eb06-display.jpg"
         }
       ],
       "tip": "Too early to tell. Boxes have asking prices but no market price yet."
@@ -471,7 +473,8 @@
           "name": "One Piece Come In, World (OP-19) Booster Box",
           "retail": "not found",
           "msrp": "",
-          "tcgId": 736730
+          "tcgId": 736730,
+          "img": "https://kcg135.github.io/Card-vendor-weekly/photo-op19-booster-box.jpg"
         }
       ],
       "tip": "Too early to tell. Preorder boxes are about $219."
