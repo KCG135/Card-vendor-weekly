@@ -283,7 +283,7 @@ nav.secs .mdrop a.on::after{display:none}
 </div>
 </header>
 <nav class="secs" aria-label="Sections"><button class="mbtn" type="button" id="menu-open" aria-expanded="false" aria-controls="secmenu" aria-label="All sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="wrap">
-  <a href="#moves-sec">This Week's Plays</a><a href="#updates">Major updates</a><a href="#movers-sec" id="nav-movers">Top Movers</a><a href="#creators-sec" id="nav-creators">Creator Takes</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows &amp; Events</a><a href="#you">Preferences</a><a href="#inventory">Inventory</a>
+  <a href="#moves-sec">This Week's Plays</a><a href="#updates">Major updates</a><a href="#movers-sec" id="nav-movers">Top Movers</a><a href="#creators-sec" id="nav-creators">Creator Takes</a><a href="#price">Price check</a><a href="#drops-sec">Restocks</a><a href="#shows-sec">Shows &amp; Events</a><a href="#month-sec" id="nav-month" hidden>Month in Review</a><a href="#you">Preferences</a><a href="#inventory">Inventory</a>
 </div><div class="mdrop" id="secmenu" hidden><div class="in" id="secmenu-list"></div></div></nav>
 <div class="mshade" id="mshade" hidden></div>
 
@@ -380,6 +380,12 @@ nav.secs .mdrop a.on::after{display:none}
     <div class="card"><h3>Risk watch</h3><ul class="small" id="risks"></ul></div>
     <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if, at the price major stores actually charge today (not MSRP), its profit after sales tax is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
   </div>
+</div></section>
+
+<section class="band" id="month-sec" hidden style="padding-top:0"><div class="wrap">
+  <h2>Month in Review</h2>
+  <p class="muted small" id="mr-sub" style="margin:6px 0 0"></p>
+  <div class="grid2" id="mr-list"></div>
 </div></section>
 
 <section class="band" id="you" style="padding-top:0"><div class="wrap">
@@ -873,6 +879,14 @@ function renderCreators(){
   const dis=FEED.creatorsDisagree;$('#ct-dis').hidden=!(dis&&list.length);$('#ct-dis-t').textContent=dis||'';
 }
 
+/* ---------- Month in Review (market.json "monthReview", written on the last Monday of the month) ---------- */
+function renderMonth(){
+  const m=FEED.monthReview,secs=((m&&m.sections)||[]).filter(s=>s&&s.title&&(s.items||[]).length);
+  $('#month-sec').hidden=!secs.length;$('#nav-month').hidden=!secs.length;if(!secs.length)return;
+  $('#mr-sub').textContent=`${m.month}${m.updated?' · Written '+md(m.updated):''}. A look back at the whole month.`;
+  $('#mr-list').innerHTML=secs.map(s=>`<div class="card brief"><h3>${esc(s.title)}</h3><ul class="small">${s.items.map(i=>`<li>${esc(i.text)}${/^https:\/\//.test(i.url||'')?` <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source||'Source')} ↗</a>`:''}</li>`).join('')}</ul></div>`).join('');
+}
+
 /* ---------- section menu: highlight where you are, show that it scrolls ---------- */
 {const nav=document.querySelector('nav.secs'),bar=nav.querySelector('.wrap'),links=[...bar.querySelectorAll('a')];
  const edges=()=>{nav.classList.toggle('more-l',bar.scrollLeft>4);nav.classList.toggle('more-r',bar.scrollLeft+bar.clientWidth<bar.scrollWidth-4)};
@@ -890,7 +904,7 @@ function renderCreators(){
 
 /* ---------- all-sections menu (button left of the bar) ---------- */
 {const btn=$('#menu-open'),box=$('#secmenu'),list=$('#secmenu-list'),shade=$('#mshade'),bar=document.querySelector('nav.secs .wrap');
- const info={'#moves-sec':['🎯','What to buy, sell or skip'],'#updates':['📰',"The week's big news"],'#movers-sec':['📈','Biggest 7-day price changes'],'#creators-sec':['🎥','What YouTubers are saying'],'#price':['🔍','Look up any card or box'],'#drops-sec':['🛒','Store drops and new releases'],'#shows-sec':['📅','Calendar of shows and promos'],'#you':['⚙️','Your setup answers'],'#inventory':['📦','Upload your list for flags']};
+ const info={'#moves-sec':['🎯','What to buy, sell or skip'],'#updates':['📰',"The week's big news"],'#movers-sec':['📈','Biggest 7-day price changes'],'#creators-sec':['🎥','What YouTubers are saying'],'#price':['🔍','Look up any card or box'],'#drops-sec':['🛒','Store drops and new releases'],'#shows-sec':['📅','Calendar of shows and promos'],'#month-sec':['🗓️','How the whole month went'],'#you':['⚙️','Your setup answers'],'#inventory':['📦','Upload your list for flags']};
  const close=(focus)=>{box.hidden=true;shade.hidden=true;btn.setAttribute('aria-expanded','false');if(focus)btn.focus()};
  const open=()=>{const links=[...bar.querySelectorAll('a')].filter(a=>{if(a.hidden)return false;const t=document.querySelector(a.getAttribute('href'));return t&&!t.closest('[hidden]')});
    const cur=bar.querySelector('a.on');
@@ -907,7 +921,7 @@ loadSettings();
 fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(f=>{FEED=f;
   const saved=store.get('cvw-inv');if(saved&&saved.sample)store.del('cvw-inv');else if(saved&&saved.rows){INV=(mapRows(saved.rows)||[]).map(enrich);if(INV.length){$('#clear').hidden=false;st(`Showing your last upload (${saved.label}).`)}}
   renderInvReport();
-  renderFeed();renderMoves();renderCreators();
+  renderFeed();renderMoves();renderCreators();renderMonth();
 }).catch(()=>{$('#week').textContent='Couldn\'t load this week\'s market data. Refresh the page, or check that market.json sits next to index.html.'});
 }
 </script>
