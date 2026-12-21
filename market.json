@@ -360,7 +360,11 @@
         {
           "name": "30th Celebration 4-Pack Tin, 2-Count Bundle",
           "retail": "$69.00",
-          "msrp": ""
+          "msrp": "",
+          "photos": [
+            735958
+          ],
+          "photoNote": "Photo shows one 30th Celebration Mini Tin 4-Pack. This bundle has two, and the tins inside may differ."
         },
         {
           "name": "Mystery Power Box (Vault Edition)",
@@ -388,7 +392,12 @@
         {
           "name": "30th Celebration Tin",
           "retail": "not found",
-          "msrp": "$21.99"
+          "msrp": "$21.99",
+          "photos": [
+            718673,
+            718674
+          ],
+          "photoNote": "Styles may vary: you get either the Greninja ex or the Sylveon ex tin."
         }
       ],
       "tip": "Date from GameStop’s product page. More supply may push tin prices down."
