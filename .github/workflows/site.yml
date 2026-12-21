@@ -37,6 +37,7 @@ jobs:
           cp sample-inventory.csv _site/ 2>/dev/null || true
           cp prices-*.json _site/ 2>/dev/null || true
           cp movers.json feeds.json _site/ 2>/dev/null || true
+          cp photo-* _site/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
