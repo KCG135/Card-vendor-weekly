@@ -116,7 +116,7 @@
     <p class="cal-tell" id="cal-tell" hidden>Know a show we're missing? <a id="cal-tell-a" href="#" rel="noopener">Tell us</a></p></div>
   <div class="grid2">
     <div class="card"><h3>Risk watch</h3><ul class="small" id="risks"></ul></div>
-    <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if, at the price major stores actually charge today (not MSRP), what's left after sales tax when you sell at a card show for 80% of market is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
+    <div class="card"><h3>How the advice works</h3><p class="small">Simple rules: suggest a retail buy only if, at the price major stores actually charge today (not MSRP), what's left after sales tax when you sell at a card show for <span id="rule-sell">80%</span> of market is at least <span id="rule-flip">$10</span> and meets your margin, if you set one; grade only if the PSA 10 price beats raw by at least 3× the <span id="rule-fee">$39.99</span> fee; at shows, ask 90% of market and accept 80–85%; local shops usually pay 75–80%.</p></div>
   </div>
 </div></section>
 
@@ -138,6 +138,10 @@
       </div></fieldset>
       <fieldset><legend>Weekly buying budget</legend>
         <div class="row" style="margin-top:0"><span>$</span><input type="number" id="budget" min="0" step="50" value="300" inputmode="numeric" aria-label="Weekly budget in dollars"></div>
+      </fieldset>
+      <fieldset><legend>What percent of market do you usually sell at?</legend>
+        <div class="row" style="margin-top:0"><input type="number" id="sellpct" min="1" max="150" step="5" value="80" placeholder="80" inputmode="numeric" aria-label="Percent of market price you usually sell at"><span>%</span></div>
+        <p class="small muted" style="margin:6px 0 0">Sets the card show price used for profit. At 80%, a $100 item sells for $80. Leave blank to use 80%.</p>
       </fieldset>
       <fieldset><legend>Minimum profit margin <span class="muted small">(optional)</span></legend>
         <div class="row" style="margin-top:0"><input type="number" id="margin" min="0" max="500" step="5" placeholder="e.g. 30" inputmode="numeric" aria-label="Minimum profit margin percent"><span>%</span></div>
@@ -202,7 +206,7 @@
 <details><summary>Does the site track me?</summary>
 <p>It only counts visits, using a free tool called GoatCounter. No cookies, no names, and nothing about your inventory or searches.</p></details>
 <details><summary>How is the profit on a play worked out?</summary>
-<p>Card show price (80% of TCGplayer market) minus what a store charges today plus sales tax. If you sell on Facebook or Instagram, you also see that profit after PayPal fees. Plays disappear when a drawing ends, or 7 days after their store price was last checked.</p></details>
+<p>Card show price (80% of TCGplayer market, or the percent you set in Preferences) minus what a store charges today plus sales tax. If you sell on Facebook or Instagram, you also see that profit after PayPal fees. Plays disappear when a drawing ends, or 7 days after their store price was last checked.</p></details>
 <details><summary>How do I use the Profit Analyzer?</summary>
 <ul><li>Search a card or sealed product and tap it.</li><li>Set your range, for example 80–90% of market.</li><li>Type an offer. The marker shows where it lands: <span class="sw" style="background:#e3350d"></span>red is below your min, <span class="sw" style="background:#ffcb05"></span>yellow is inside your range, <span class="sw" style="background:#2fb36b"></span>green is at or above your max.</li></ul></details>
 <details><summary>What do the calendar colors mean?</summary>

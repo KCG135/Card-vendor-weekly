@@ -12,10 +12,12 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 
 /* ---------- settings ---------- */
 const checks=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
-function settings(){const mg=parseFloat($('#margin').value);return{styles:checks('styles'),sells:checks('sells'),games:checks('games'),budget:Math.max(0,+$('#budget').value||0),margin:isFinite(mg)&&mg>0?mg:null,state:$('#state').value}}
+/* percent of market this visitor usually sells at; null when blank or not usable */
+function sellPct(){const v=parseFloat($('#sellpct').value);return isFinite(v)&&v>=1&&v<=150?v:null}
+function settings(){const mg=parseFloat($('#margin').value);return{styles:checks('styles'),sells:checks('sells'),games:checks('games'),budget:Math.max(0,+$('#budget').value||0),margin:isFinite(mg)&&mg>0?mg:null,sellPct:sellPct(),state:$('#state').value}}
 function loadSettings(){const s=store.get('cvw-settings');if(!s)return;
   for(const n of ['styles','sells','games'])document.querySelectorAll(`input[name=${n}]`).forEach(i=>i.checked=(s[n]||[]).includes(i.value));
-  if(s.budget!=null)$('#budget').value=s.budget;if(s.margin)$('#margin').value=s.margin;if(s.state)$('#state').value=s.state;}
+  if(s.budget!=null)$('#budget').value=s.budget;if(s.margin)$('#margin').value=s.margin;if('sellPct' in s)$('#sellpct').value=s.sellPct??'';if(s.state)$('#state').value=s.state;}
 $('#setup').addEventListener('input',()=>{store.set('cvw-settings',settings());if(FEED){renderFeed();renderMoves();renderCreators()}if(FEED)renderInvReport();});
 $('#setup').addEventListener('submit',e=>e.preventDefault());
 
@@ -89,8 +91,10 @@ function decide(it,S){
   if(gain!=null&&gain>=.5&&flip)return['Sell',`Up ${Math.round(gain*100)}% on what you paid.`];
   return hold?['Hold','Sealed product usually holds up. Check again next week.']:['Sell','Quick-flip style: sell sealed you don\'t plan to open.'];
 }
-/* what a card show really pays: 80% of market (market.json rules.showPlay can change it) */
-const showPct=()=>+(FEED.rules.showPlay)||.8;
+/* card show price as a share of market: the visitor's own percent from Preferences, or 80% */
+const BASE_PCT=()=>+(FEED.rules.showPlay)||.8;
+const showPct=()=>{const v=sellPct();return v?v/100:BASE_PCT()};
+const pctTxt=v=>(+(v*100).toFixed(1))+'%';
 const STALE_DAYS=4,BUY_DAYS=7;
 /* a play ends at b.ends ("2026-12-21T18:00:00-05:00", or a plain date = end of that day), or 7 days after its store price was checked */
 function buyOver(b){
@@ -286,10 +290,11 @@ function buyBlock(b){
     :(b.retailNote?`<div class="bh">Store prices</div><ul><li>${esc(b.retailNote)}</li></ul>`:'');
   const buy=b.byMsrp?`MSRP ${usd(b.base)} <span class="muted">(no store price found)</span>`:`${usd(b.base)}${b.retailRange?` <span class="muted">(stores: ${esc(b.retailRange)})</span>`:''}`;
   return `<div><b>${esc(b.name)}</b> <span class="bp">≈ ${usd(b.pr)} profit each at ${b.chan==='show'?'a show':esc(b.chanName)}</span>${b.fb!=null?`<div class="small muted">Facebook/Instagram: ${b.fb<0?'about '+usd(-b.fb)+' loss':'≈ '+usd(b.fb)+' profit'} at full market price, after PayPal fees</div>`:''}${stores}<div class="bh">The math</div><ul>`+
-    `<li><b>Buy price used:</b> ${buy}</li><li><b>With ${+(R_TAX*100).toFixed(2)}% tax:</b> ${usd(b.c)}</li><li><b>TCGplayer market:</b> ${usd(b.resale)}</li><li><b>${b.chan==='show'?`Show price (${Math.round(showPct()*100)}% of market)`:'What you keep'}:</b> ${usd(b.sale)} <span class="muted">(${Math.round(b.mg*100)}% margin)</span></li>`+
-    `${b.where?`<li><b>Where:</b> ${esc(b.where)}</li>`:''}${b.note?`<li>${esc(b.note)}</li>`:''}</ul></div>`;}
+    `<li><b>Buy price used:</b> ${buy}</li><li><b>With ${+(R_TAX*100).toFixed(2)}% tax:</b> ${usd(b.c)}</li><li><b>TCGplayer market:</b> ${usd(b.resale)}</li><li><b>${b.chan==='show'?`Show price (${pctTxt(showPct())} of market)`:'What you keep'}:</b> ${usd(b.sale)} <span class="muted">(${Math.round(b.mg*100)}% margin)</span></li>`+
+    `${b.where?`<li><b>Where:</b> ${esc(b.where)}</li>`:''}${b.note?`<li>${esc(b.note)}${b.chan==='show'&&showPct()!==BASE_PCT()?` <span class="muted">(This note assumes selling at ${pctTxt(BASE_PCT())} of market.)</span>`:''}</li>`:''}</ul></div>`;}
 let R_TAX=0.07;
 function renderMoves(){
+  $('#rule-sell').textContent=pctTxt(showPct());
   const S=settings(),R=FEED.rules,tax=R.tax[S.state]??R.tax.Other,games=S.games.length?S.games:['pokemon'];R_TAX=tax;
   const items=invItems(S),mv=[];
   const nextShow=FEED.shows.find(d=>parseDate(d.date)>=today);
@@ -315,7 +320,7 @@ function renderMoves(){
       if(plan.length){const spend=plan.reduce((a,b)=>a+b.n*b.c,0),prof=plan.reduce((a,b)=>a+b.n*b.pr,0);
         mv.push({t:`Buy at retail only: ${plan.map(b=>`${b.n}× ${b.name}`).join(', ')}`,tags:[`Spend ≈ ${usd0(spend)}`,'Medium risk',`≈ ${usd0(prof)} profit ${at}`],
           p:`Sized to about 60% of your ${usd0(S.budget)} budget so you keep cash on hand.${S.margin?` Only buys that clear your ${S.margin}% margin.`:''} Sell within the week.`,
-          d:`<div class="bl">${plan.map(buyBlock).join('')}</div><p class="small muted">Costs use what major New England stores actually list today, not MSRP.${atShow?` Profit assumes you sell at a show for ${Math.round(showPct()*100)}% of market.`:''}</p>`});}
+          d:`<div class="bl">${plan.map(buyBlock).join('')}</div><p class="small muted">Costs use what major New England stores actually list today, not MSRP.${atShow?` Profit assumes you sell at a show for ${pctTxt(showPct())} of market.`:''}</p>`});}
       else mv.push({t:`Worth buying, but over your budget: ${ok[0].name}`,tags:[`≈ ${usd0(ok[0].c)} each`],p:`One costs more than 60% of your ${usd0(S.budget)} budget. It makes about ${usd0(ok[0].pr)} ${at}.`,d:`<div class="bl">${buyBlock(ok[0])}</div>`});}
     else{const best=[...all].filter(b=>!b.skip).sort((a,b)=>b.mg-a.mg)[0];
       mv.push({t:'No retail buys clear a profit right now',tags:['Spend $0'],p:S.margin&&best?`Nothing on the list makes ${S.margin}% ${at} after tax. The closest is ${best.name} at about ${Math.round(best.mg*100)}%.`:`Nothing on the list makes at least ${usd0(R.minFlipProfit)} ${at} after tax.`,d:''});}
@@ -326,7 +331,7 @@ function renderMoves(){
   if(S.styles.includes('hold'))mv.push({t:'For long holds: buy steady products, not hype',tags:['Patient money'],p:(FEED.holdIdeas||[])[0]||'',d:`<ul class="small">${(FEED.holdIdeas||[]).map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`});
   if(!sell.length&&S.sells.includes('show')&&nextShow)mv.push({t:`Sell at ${nextShow.name}`,tags:[fmtDate(nextShow.date),nextShow.drive],p:`Price your table with the Profit Analyzer: ask about 90% of market, and expect most sales at 80–85%.`,d:''});
   mv.push({t:'Keep the rest of your cash',tags:['Spend $0','Saves money'],p:'If nothing else here clears a profit, waiting is the best move. Watch out for preorder scams and prices driven by hype.',d:''});
-  $('#moves-sub').innerHTML=`Sized for a ${esc(usd0(S.budget))} weekly budget, ${esc(S.styles.map(s=>({flip:'quick flips',hold:'long holds',grade:'grading'})[s]).join(' + ')||'mixed style')}${S.margin?`, ${esc(S.margin)}% minimum margin`:''}. <a href="#you">Change your preferences</a>${INV.length?'':' or <a href="#inventory">add your inventory</a> for sell and grade moves'}.`;
+  $('#moves-sub').innerHTML=`Sized for a ${esc(usd0(S.budget))} weekly budget, ${esc(S.styles.map(s=>({flip:'quick flips',hold:'long holds',grade:'grading'})[s]).join(' + ')||'mixed style')}${S.margin?`, ${esc(S.margin)}% minimum margin`:''}${S.sells.includes('show')||!S.sells.length?`, selling at ${pctTxt(showPct())} of market`:''}. <a href="#you">Change your preferences</a>${INV.length?'':' or <a href="#inventory">add your inventory</a> for sell and grade moves'}.`;
   /* Skip this week: up to 3 products that don't clear a profit, with one line on why (b.skipWhy from market.json, or worked out here) */
   const why=b=>{const price=`About ${usd0(b.c)} after tax`,m=Math.abs(b.pr),where=b.chan==='show'?'at a show':'after fees';
     if(b.pr<-.5)return`${price}, so you'd lose about ${usd0(m)} ${where}.`;
