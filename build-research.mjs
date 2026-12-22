@@ -1,14 +1,20 @@
-// Builds two public research files for Card Vendor Weekly. Run daily by
-// GitHub Actions right after update-prices.mjs (see .github/workflows/site.yml).
+// Builds three public research files for Card Vendor Weekly. Run by GitHub
+// Actions right after update-prices.mjs (see .github/workflows/site.yml).
 //
 // movers.json  7-day top gainers and losers (Pokémon and One Piece, singles and
 //              sealed). Compares today's TCGplayer market prices (prices-*.json)
-//              with TCGCSV's free daily price archive from 7 days ago, and checks
-//              a day in between so one odd sale doesn't count as a trend.
+//              with the prices from 7 days ago, and checks a day in between so
+//              one odd sale doesn't count as a trend.
+// prices-sealed.json
+//              A small list of sealed products for the Claude research tasks,
+//              so they don't have to open the big price files.
 // feeds.json   Latest videos from the tracked YouTube creators (public channel
 //              feeds), for the Claude research tasks. (Reddit blocks GitHub, so
 //              it isn't read.)
 //              Titles, dates, links and descriptions only.
+//
+// Past prices: each day's prices are kept in price-cache/ for 10 days. TCGCSV's
+// price archive is only downloaded for a day that isn't saved yet, and never twice.
 //
 // Needs the 7z command (preinstalled on GitHub's ubuntu runners).
 import fs from 'node:fs';
@@ -16,7 +22,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const UA = 'CardVendorWeekly/1.0 (GitHub Pages research feed, once daily)';
+const HOST = process.env.TCGCSV_HOST || 'https://tcgcsv.com';
+const CACHE = 'price-cache';
+const KEEP_DAYS = 10;
+const UA = 'CardVendorWeekly/1.1 (GitHub Pages research feed, once daily)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const GAMES = [{ key: 'pokemon', cat: 3 }, { key: 'onepiece', cat: 68 }];
 const DAY = 86400000;
@@ -27,11 +36,15 @@ const RULES = {
   days: 7,             // compare with 7 days ago
   midDays: 3,          // and check the day 3 days ago
   top: 5,              // top 5 gainers and 5 losers per list
-  minSingle: 5,        // singles must be worth $5+ (old or new price)
+  minSingle: 15,       // singles must be worth $15+ (old or new price, whichever is higher)
   minSealed: 20,       // sealed must be worth $20+
   minChange: 1,        // and move at least $1
   lowBand: [0.5, 2],   // today's lowest listing must be 50%–200% of market
 };
+
+// The sealed list leaves out older products, to stay small. TCGplayer product IDs
+// go up over time, so this keeps roughly 2024 and newer.
+const SEALED_FROM_ID = 530000;
 
 const CREATORS = [
   { name: 'Alpha Investments (Rudy)', game: 'pokemon', handle: 'AlphaInvestments69', id: 'UCTp-iVOtTrKau0skmfZlo5Q' },
@@ -62,13 +75,38 @@ async function download(url, file) {
   return true;
 }
 
-// Finds the archive for `target` (or up to 2 days earlier) and returns
+// One saved day: price-cache/day-YYYY-MM-DD.json = { pokemon: {"id|sub": price}, onepiece: {...} }
+const dayFile = date => path.join(CACHE, `day-${date}.json`);
+function readDay(date) {
+  try {
+    const j = JSON.parse(fs.readFileSync(dayFile(date), 'utf8'));
+    const prices = new Map(GAMES.map(g => [g.key, new Map(Object.entries(j[g.key]))]));
+    return [...prices.values()].every(m => m.size) ? { date, prices } : null;
+  } catch { return null; }
+}
+function saveDay(date, prices) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  fs.writeFileSync(dayFile(date), JSON.stringify(Object.fromEntries([...prices].map(([k, m]) => [k, Object.fromEntries(m)]))));
+}
+function pruneDays(today) {
+  for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : []) {
+    const m = f.match(/^day-(\d{4}-\d{2}-\d{2})\.json$/);
+    if (m && today - new Date(m[1]) > KEEP_DAYS * DAY) fs.rmSync(path.join(CACHE, f));
+  }
+}
+
+// Finds the prices for `target` (or up to 2 days earlier) and returns
 // { date, prices: Map(game -> Map("productId|subType" -> marketPrice)) }.
+// Saved days are used first, so an archive is downloaded once at most.
 async function loadArchive(target, tmp) {
+  for (let back = 0; back <= 2; back++) {
+    const saved = readDay(iso(new Date(target.getTime() - back * DAY)));
+    if (saved) return saved;
+  }
   for (let back = 0; back <= 2; back++) {
     const date = iso(new Date(target.getTime() - back * DAY));
     const file = path.join(tmp, `prices-${date}.7z`);
-    if (!(await download(`https://tcgcsv.com/archive/tcgplayer/prices-${date}.ppmd.7z`, file))) continue;
+    if (!(await download(`${HOST}/archive/tcgplayer/prices-${date}.ppmd.7z`, file))) continue;
     const out = path.join(tmp, date);
     execFileSync('7z', ['x', '-y', `-o${out}`, file], { stdio: 'ignore' });
     const prices = new Map();
@@ -87,6 +125,9 @@ async function loadArchive(target, tmp) {
       }
       prices.set(g.key, m);
     }
+    if ([...prices.values()].some(m => !m.size)) continue;
+    saveDay(date, prices);
+    console.log(`Downloaded the ${date} price archive and saved it.`);
     return { date, prices };
   }
   return null;
@@ -123,15 +164,41 @@ function buildLists(game, todayFile, old, mid) {
   return { singles: pick(lists.singles), sealed: pick(lists.sealed) };
 }
 
+// Small sealed list for the research tasks: current market price, lowest listing and
+// 7-day change. Leaves out cases, displays, older
+// Pokémon products and anything under $15.
+function buildSealed(updated, old) {
+  const out = {
+    updated, note: 'Recent sealed products worth $15+ on TCGplayer (via TCGCSV). change7 = % change in 7 days, null if unknown.',
+    columns: ['name', 'set', 'market', 'low', 'productId', 'change7'],
+  };
+  for (const g of GAMES) {
+    const j = JSON.parse(fs.readFileSync(`prices-${g.key}.json`, 'utf8'));
+    out[g.key] = j.rows.filter(r => r[7] === 'b' && r[4] >= 15 && !/\b(case|display)\b/i.test(r[0]) && (g.key === 'onepiece' || r[6] >= SEALED_FROM_ID))
+      .map(([name, si, , sub, mk, lo, pid]) => {
+        const was = old?.get(g.key)?.get(`${pid}|${sub || 'Normal'}`);
+        return [name, j.sets[si], mk, lo, pid, was > 0 ? +(((mk - was) / was) * 100).toFixed(1) : null];
+      });
+  }
+  // One product per line, so it can be searched line by line.
+  const list = k => `"${k}": [\n${out[k].map(r => JSON.stringify(r)).join(',\n')}\n]`;
+  fs.writeFileSync('prices-sealed.json', `{\n${['updated', 'note', 'columns'].map(k => `"${k}": ${JSON.stringify(out[k])}`).join(',\n')},\n${GAMES.map(g => list(g.key)).join(',\n')}\n}\n`);
+  console.log(`prices-sealed.json: ${GAMES.map(g => `${out[g.key].length} ${g.key}`).join(', ')}`);
+}
+
 async function buildMovers() {
   const files = GAMES.map(g => `prices-${g.key}.json`);
   if (!files.every(f => fs.existsSync(f))) { console.warn('movers: no prices files, skipped'); return; }
   const updated = JSON.parse(fs.readFileSync(files[0], 'utf8')).updated;
   const today = new Date(updated || Date.now());
+  saveDay(iso(today), new Map(GAMES.map(g => [g.key, new Map(
+    JSON.parse(fs.readFileSync(`prices-${g.key}.json`, 'utf8')).rows.filter(r => r[4] != null).map(r => [`${r[6]}|${r[3] || 'Normal'}`, r[4]]))])));
+  pruneDays(today);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tcgcsv-'));
   try {
     const old = await loadArchive(new Date(today.getTime() - RULES.days * DAY), tmp);
     const mid = await loadArchive(new Date(today.getTime() - RULES.midDays * DAY), tmp);
+    buildSealed(updated, old?.prices);
     if (!old || !mid) { console.warn('movers: archive not available, skipped'); return; }
     const out = {
       updated: iso(today), from: old.date, mid: mid.date, to: iso(today),

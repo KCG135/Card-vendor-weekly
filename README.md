@@ -1,28 +1,21 @@
 # Card Vendor Weekly
 
-A free website for local Pokémon and One Piece card vendors. Upload an inventory spreadsheet (or type a list), answer a few questions, and get a weekly plan: what to sell, hold or grade, what's worth buying at retail, plus upcoming drops and card shows around Rhode Island and nearby MA/CT.
+A free website for local Pokémon and One Piece card vendors around Rhode Island and nearby MA/CT: this week's retail plays and skips, 7-day price movers, a price search, restocks, card shows, and optional sell/hold/grade flags for an inventory you load yourself.
 
 Everything runs in the visitor's browser. Inventories are never uploaded anywhere.
 
 ## Files
 
-- `index.html`: the website
-- `market.json`: this week's market data (prices, drops, shows, risks). Updated automatically every Monday and Thursday.
-
-## Put it online (one time)
-
-1. Create a free account at https://github.com/signup and verify your email.
-2. Click **+** (top right), then **New repository**. Name it `card-vendor-weekly`, choose **Public**, and click **Create repository**.
-3. On the new page, click **uploading an existing file**. Drag in all the files from this folder, then click **Commit changes**.
-4. Go to **Settings**, then **Pages** (left menu). Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
-5. After 1–2 minutes, refresh that page. Your link appears at the top: `https://YOUR-USERNAME.github.io/card-vendor-weekly/`
-
-## Weekly updates
-
-Scheduled Claude tasks save a new `market.json` here every Monday morning and Thursday evening, and card prices refresh daily through the GitHub Action. Nothing needs to be uploaded by hand.
+- `index.html`: the page. `styles.css`: how it looks. `app.js`: how it works. All three are needed.
+- `market.json`: this week's market data (plays, drops, shows, risks). Scheduled Claude tasks update it: in full on Mondays, Thursdays and Sundays, with light checks on other days.
+- `update-prices.mjs`: gets TCGplayer prices from [TCGCSV](https://tcgcsv.com) once a day and keeps a saved copy.
+- `build-research.mjs`: builds the 7-day movers, a small sealed price list and the creator video list.
+- `photo-*.svg`: product photos.
+- `.github/workflows/site.yml`: runs the two scripts and publishes the site, daily and after every change.
 
 ## Good to know
 
-- A public repository means anyone can see these files. They hold only public market data, never anyone's inventory.
-- The advice comes from simple rules, not AI. The rule numbers (flip profit, grading fee, sales tax) live in the `rules` section of `market.json`.
+- This is a public repository. It holds only public market data, never anyone's inventory.
+- The advice comes from simple rules, not AI. Profit assumes selling at a card show for 80% of TCGplayer market.
+- Visits are counted with GoatCounter, without cookies.
 - This is research to help people decide, not financial advice.
