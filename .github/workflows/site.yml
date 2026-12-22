@@ -24,17 +24,30 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Download today's TCGplayer prices
+      - name: Get the saved copy of the last prices
+        uses: actions/cache/restore@v5
+        continue-on-error: true
+        with:
+          path: price-cache
+          key: price-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: price-cache-
+      - name: Get today's TCGplayer prices (once a day)
         run: node update-prices.mjs
         continue-on-error: true
-      - name: Build 7-day movers and creator feeds
+      - name: Build movers, sealed list and creator feeds
         run: node build-research.mjs
         continue-on-error: true
+      - name: Keep a copy of the prices for the next build
+        uses: actions/cache/save@v5
+        continue-on-error: true
+        with:
+          path: price-cache
+          key: price-cache-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect site files
         run: |
           mkdir -p _site
           cp index.html market.json _site/
-          cp sample-inventory.csv _site/ 2>/dev/null || true
+          cp styles.css app.js _site/ 2>/dev/null || true
           cp prices-*.json _site/ 2>/dev/null || true
           cp movers.json feeds.json _site/ 2>/dev/null || true
           cp photo-* _site/ 2>/dev/null || true
