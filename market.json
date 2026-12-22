@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "week": "Week of Dec 21–27, 2026",
   "area": "Drive times are from Providence, RI",
-  "headline": "Tonight’s Walmart drawing: enter for the Destined Rivals box and skip the 30th Binder",
+  "headline": "Quiet run-up to Christmas: no big-chain Pokémon or One Piece drops are listed through Tue Dec 29, so sell into strength at the weekend shows",
   "keyPoints": [
-    "Price correction: Unova Heavy Hitters is about $109 and the 30th Celebration Binder about $48 on TCGplayer. Yesterday’s update had both far too high.",
-    "Tonight, 5–6 pm ET: Walmart’s online drawing. The Destined Rivals ETB at $69.97 is the clear pick (market about $113, up 17% in a week). Unova at $79.97 is only a thin flip.",
-    "The 30th Celebration UPC (Day, about $311) and Pokémon Center ETB (about $283) both rose about 3% this week. More supply is likely, so it’s a good time to sell.",
+    "As of Tue Dec 22, restock trackers list no Walmart, Target, Costco or Pokémon Center drops through Tue Dec 29. Walmart’s Mon Dec 21 drawing is over.",
     "Next shows: On The Level in West Greenwich on Sat Dec 26 (~25 min from Providence), the Pokémon-focused Better Card Show in Quincy on Sun Dec 27 (~50 min), and Pokémart Expo’s New Year’s Party in Warwick on Thu Dec 31 (~15 min).",
+    "The 30th Celebration UPC (Day, about $311) and Pokémon Center ETB (about $283) both rose about 3% last week. More supply is likely, so it’s a good time to sell.",
+    "Destined Rivals ETB is about $113 on TCGplayer (up 17% in a week) and sold for $91–107 on eBay Dec 20–21. Sell at shows rather than hold.",
     "Newer sets are still slipping. Delta Reign was the weakest set again (Tallgrass, −6.2%), and its ETB loses money at Walmart’s $62."
   ],
   "rules": {
@@ -205,182 +205,13 @@
       "note": "Strongest One Piece box this week."
     }
   ],
-  "buys": [
-    {
-      "name": "Destined Rivals Elite Trainer Box",
-      "game": "pokemon",
-      "retail": 69.97,
-      "retailRange": "$69.97–$99.99",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 69.97,
-          "seller": "Walmart",
-          "stock": "Drawing"
-        },
-        {
-          "store": "GameStop",
-          "price": 99.99,
-          "seller": "GameStop",
-          "stock": "Sold out"
-        },
-        {
-          "store": "Target",
-          "price": null,
-          "seller": "",
-          "stock": ""
-        },
-        {
-          "store": "Best Buy",
-          "price": null,
-          "seller": "",
-          "stock": ""
-        },
-        {
-          "store": "Amazon",
-          "price": null,
-          "seller": "",
-          "stock": ""
-        },
-        {
-          "store": "Pokémon Center",
-          "price": null,
-          "seller": "",
-          "stock": ""
-        }
-      ],
-      "retailChecked": "2026-12-21",
-      "msrp": 49.99,
-      "resale": 112.99,
-      "where": "Walmart online drawing, Mon Dec 21, 5–6 pm ET",
-      "note": "About $75 after tax. That’s roughly $16–21 profit at a show off the market price, or about $13 off recent eBay sales ($91–107). Enter the drawing."
-    },
-    {
-      "name": "Unova Heavy Hitters Premium Collection",
-      "game": "pokemon",
-      "retail": 79.97,
-      "retailRange": "$60–$150",
-      "retailStores": [
-        {
-          "store": "Best Buy",
-          "price": 60.0,
-          "seller": "Best Buy",
-          "stock": ""
-        },
-        {
-          "store": "Walmart",
-          "price": 79.97,
-          "seller": "Walmart",
-          "stock": "Drawing"
-        },
-        {
-          "store": "Target",
-          "price": 80.0,
-          "seller": "Target",
-          "stock": "Drawing"
-        },
-        {
-          "store": "Amazon",
-          "price": 110.0,
-          "seller": "Amazon",
-          "stock": ""
-        },
-        {
-          "store": "GameStop",
-          "price": 150.0,
-          "seller": "GameStop",
-          "stock": ""
-        },
-        {
-          "store": "Pokémon Center",
-          "price": null,
-          "seller": "",
-          "stock": ""
-        }
-      ],
-      "retailChecked": "2026-12-21",
-      "msrp": 59.99,
-      "resale": 109.2,
-      "where": "Walmart drawing Mon Dec 21; Best Buy stores (stock not confirmed)",
-      "note": "At $79.97 it’s only about $2–7 profit at a show, or about $19 for local cash near $105. At Best Buy’s $60 in-store price it’s about $23–29. Skip it at $110 or more."
-    },
-    {
-      "name": "30th Celebration Binder Collection",
-      "game": "pokemon",
-      "retail": 39.97,
-      "retailRange": "$39.97",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 39.97,
-          "seller": "Walmart",
-          "stock": "Drawing"
-        }
-      ],
-      "retailChecked": "2026-12-21",
-      "msrp": 31.99,
-      "resale": 48.26,
-      "where": "Walmart online drawing, Mon Dec 21",
-      "note": "About $43 after tax against a $48 market, so it loses about $2 at a show. Skip."
-    }
-  ],
+  "buys": [],
   "holdIdeas": [
     "Prismatic Evolutions ETBs climbed to about $132 this week.",
     "Older cards are still doing better than new ones: EX-era singles rose 1.9% while Mega Evolution sets fell 1.8% (Tallgrass).",
     "Skip Flowing Fists preorders until prerelease weekend starts on Jan 23. The Pokémon Center ETB preorder fell about 20% this week."
   ],
   "drops": [
-    {
-      "date": "2026-12-21",
-      "game": "pokemon",
-      "type": "Raffle",
-      "stores": [
-        "Walmart"
-      ],
-      "moreStores": false,
-      "products": [
-        {
-          "name": "Destined Rivals Elite Trainer Box",
-          "retail": "$69.97",
-          "msrp": "$49.99",
-          "tcgId": 624676
-        },
-        {
-          "name": "Unova Heavy Hitters Premium Collection",
-          "retail": "$79.97",
-          "msrp": "$59.99",
-          "tcgId": 668632
-        },
-        {
-          "name": "30th Celebration Binder Collection",
-          "retail": "$39.97",
-          "msrp": "$31.99",
-          "tcgId": 704169
-        },
-        {
-          "name": "30th Celebration 4-Pack Tin, 2-Count Bundle",
-          "retail": "$69.00",
-          "msrp": "",
-          "photos": [
-            718673,
-            718674
-          ],
-          "photoNote": "This bundle has both tins: Greninja ex and Sylveon ex."
-        },
-        {
-          "name": "Mystery Power Box (Vault Edition)",
-          "retail": "$99.97",
-          "msrp": ""
-        }
-      ],
-      "tip": "Online drawing, 5–6 pm ET. Enter for the Destined Rivals ETB. Unova is a thin flip; skip the Binder, tins and Mystery Box.",
-      "links": [
-        {
-          "store": "Walmart",
-          "url": "https://www.walmart.com/shop/collectibles/draw"
-        }
-      ]
-    },
     {
       "date": "2027-01-08",
       "game": "pokemon",
@@ -1421,6 +1252,30 @@
   ],
   "creators": [
     {
+      "name": "Danny Phantump",
+      "game": "pokemon",
+      "date": "2026-12-21",
+      "call": "",
+      "tags": [
+        "Chase cards",
+        "Prices falling"
+      ],
+      "take": "Danny Phantump looks at 15 modern chase cards that have dropped in price and asks whether it’s time to buy. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=W5S-VF-8UTo"
+    },
+    {
+      "name": "One Piece of Insight",
+      "game": "onepiece",
+      "date": "2026-12-21",
+      "call": "",
+      "tags": [
+        "SP cards",
+        "2027 tier list"
+      ],
+      "take": "One Piece of Insight reviews how SP cards did in 2026 and updates the tier list for 2027.",
+      "url": "https://www.youtube.com/watch?v=xdK3KVDN-m0"
+    },
+    {
       "name": "PokeNE",
       "game": "pokemon",
       "date": "2026-12-19",
@@ -1455,30 +1310,6 @@
       ],
       "take": "Danny Phantump says Flowing Fists is preordering below MSRP because of card burnout, and asks whether $100 booster boxes could come back.",
       "url": "https://www.youtube.com/watch?v=8JnRZ8Xb51M"
-    },
-    {
-      "name": "Danny Phantump",
-      "game": "pokemon",
-      "date": "2026-12-14",
-      "call": "",
-      "tags": [
-        "Alt arts",
-        "Graded"
-      ],
-      "take": "Danny Phantump says many alternate art cards are down 20–50% in PSA 10, leaving vendors to sell at a loss or wait.",
-      "url": "https://www.youtube.com/watch?v=oRxbUrwnip8"
-    },
-    {
-      "name": "One Piece of Insight",
-      "game": "onepiece",
-      "date": "2026-12-14",
-      "call": "",
-      "tags": [
-        "2027 outlook",
-        "OP-05"
-      ],
-      "take": "One Piece of Insight answers viewer questions about 2027 demand and whether OP-05 will hold its value.",
-      "url": "https://www.youtube.com/watch?v=KMo8f5t_ihM"
     }
   ],
   "creatorsDisagree": ""
