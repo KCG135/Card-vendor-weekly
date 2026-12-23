@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "week": "Week of Dec 21–27, 2026",
   "area": "Drive times are from Providence, RI",
   "headline": "Quiet run-up to Christmas: no big-chain Pokémon or One Piece drops are listed through Tue Dec 29, so sell into strength at the weekend shows",
   "keyPoints": [
     "As of Tue Dec 22, restock trackers list no Walmart, Target, Costco or Pokémon Center drops through Tue Dec 29. Walmart’s Mon Dec 21 drawing is over.",
     "Next shows: On The Level in West Greenwich on Sat Dec 26 (~25 min from Providence), the Pokémon-focused Better Card Show in Quincy on Sun Dec 27 (~50 min), and Pokémart Expo’s New Year’s Party in Warwick on Thu Dec 31 (~15 min).",
-    "The 30th Celebration UPC (Day, about $311) and Pokémon Center ETB (about $283) both rose about 3% last week. More supply is likely, so it’s a good time to sell.",
-    "Destined Rivals ETB is about $113 on TCGplayer (up 17% in a week) and sold for $91–107 on eBay Dec 20–21. Sell at shows rather than hold.",
-    "Newer sets are still slipping. Delta Reign was the weakest set again (Tallgrass, −6.2%), and its ETB loses money at Walmart’s $62."
+    "The 30th Celebration UPC (Day) is about $322 on TCGplayer (up 7% in a week as of Tue Dec 22) and the Pokémon Center ETB about $283. More supply is likely, so it’s a good time to sell.",
+    "Destined Rivals ETB is about $115 on TCGplayer (Tue Dec 22) and sold for $91–107 on eBay Dec 20–21. Sell at shows rather than hold.",
+    "Newer sets are still soft. Delta Reign was the weakest set in Tallgrass’s Dec 19 report (−6.2%), and its ETB (about $72) still loses money at Walmart’s $62 after tax."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -102,10 +102,10 @@
       "game": "pokemon",
       "msrp": 179.99,
       "retail": "$225–$250",
-      "market": 310.83,
-      "change": "up about 3% in a week",
+      "market": 322.18,
+      "change": "+7% in 7 days",
       "trend": "steady",
-      "note": "Completed sales on Dec 19 ran $285–323. More supply is likely, so sell into strength. The Night version is about $354."
+      "note": "Completed sales on Dec 19 ran $285–323. More supply is likely, so sell into strength. The Night version is about $350."
     },
     {
       "name": "Destined Rivals ETB",
@@ -116,8 +116,8 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$69.97–$99.99",
-      "market": 112.99,
-      "change": "+16.6% in 7 days",
+      "market": 115.46,
+      "change": "+5.3% in 7 days",
       "trend": "up",
       "note": "eBay copies sold for $91–107 on Dec 20–21. Walmart’s drawing adds more supply, so sell soon."
     },
@@ -171,10 +171,10 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$62",
-      "market": 69.41,
-      "change": "−12.4% in 30 days",
+      "market": 72.4,
+      "change": "+5.5% in 7 days, still below last month",
       "trend": "down",
-      "note": "Weakest modern set this week. Sell soon and don’t buy at $62."
+      "note": "Still loses money at Walmart’s $62 after tax. Sell into this bounce and don’t buy at $62."
     },
     {
       "name": "One Piece OP-18 The Dominance of God Booster Box",
@@ -248,7 +248,7 @@
           "tcgId": 736404
         }
       ],
-      "tip": "No store price verified yet. Preorder market is about $42 (down 15% this week), so it’s a clear flip near $15–20."
+      "tip": "No store price verified yet. As of Tue Dec 22 the preorder market is about $39 (down 20% in a week), so it flips well at MSRP ($14.99) but gets thin near $20."
     },
     {
       "date": "2027-01-29",
@@ -289,7 +289,7 @@
           "tcgId": 735045
         }
       ],
-      "tip": "Preorder market is about $77 for the ETB and $168 for the box. No MSRP is published. Wait for prerelease results."
+      "tip": "As of Tue Dec 22 the preorder market is about $74 for the ETB and $166 for the box, both slipping. No MSRP is published. Wait for prerelease results."
     },
     {
       "date": "2027-03-05",
@@ -1248,9 +1248,26 @@
     {
       "title": "PSA submission updates",
       "url": "https://www.psacard.com/info/submission-updates"
+    },
+    {
+      "title": "Card Vendor Weekly sealed price list (TCGplayer market via TCGCSV)",
+      "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
     }
   ],
   "creators": [
+    {
+      "name": "Alpha Investments (Rudy)",
+      "game": "pokemon",
+      "date": "2026-12-22",
+      "call": "",
+      "tags": [
+        "Market update",
+        "Pokémon",
+        "Magic"
+      ],
+      "take": "Rudy’s Dec 22 video is a state-of-the-market update on fear in the Magic and Pokémon markets. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=YudotelLbDo"
+    },
     {
       "name": "Danny Phantump",
       "game": "pokemon",
@@ -1298,18 +1315,6 @@
       ],
       "take": "Danny Phantump says the way product is allocated to stores is changing as demand shifts around Flowing Fists.",
       "url": "https://www.youtube.com/watch?v=mFYq__N1eFM"
-    },
-    {
-      "name": "Danny Phantump",
-      "game": "pokemon",
-      "date": "2026-12-16",
-      "call": "",
-      "tags": [
-        "Flowing Fists",
-        "Sealed"
-      ],
-      "take": "Danny Phantump says Flowing Fists is preordering below MSRP because of card burnout, and asks whether $100 booster boxes could come back.",
-      "url": "https://www.youtube.com/watch?v=8JnRZ8Xb51M"
     }
   ],
   "creatorsDisagree": ""
