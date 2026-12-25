@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "week": "Week of Dec 21–27, 2026",
   "area": "Drive times are from Providence, RI",
   "headline": "Quiet holiday week: no big-chain Pokémon or One Piece drops are dated through Wed Jan 6, so sell into strength at this weekend's shows",
   "keyPoints": [
     "Weekend plan for Sat Dec 26–Sun Dec 27: retail is quiet, so treat it as a selling weekend. Saturday's closest show is On The Level in West Greenwich (free, ~25 min). On Sunday, pick the Pokémon-focused Better Card Show in Quincy ($10, ~50 min) or the free 200+ table Solomon Pond show in Marlborough (~1 hr).",
-    "Only hunt worth trying as of Thu Dec 24: Target app drawings that opened Tue Dec 22 include the 30th Celebration UPC (Night) at $250. At its ~$350 market it makes about $12 at a show (80% of market, after 7% tax). No close time is posted. Skip the Mew Figure Collection ($40) and Hop's Zacian ex Box ($25) drawings: they make about $1 and lose about $1.",
+    "New date: ICv2 lists the Pokémon Valentine’s Box (20 special packs plus a mailbox) for Fri Jan 15. GameStop lists it at $39.99; at its ~$98 presale market (Thu Dec 24) that would make about $35 at a show, but presale prices usually drop at release, so check again closer to Jan 15.",
+    "Only hunt worth trying as of Fri Dec 25: Target app drawings that opened Tue Dec 22 include the 30th Celebration UPC (Night) at $250. At its ~$347 market (Thu Dec 24) it makes about $10 at a show (80% of market, after 7% tax), so it is barely worth it. No close time is posted. Skip the Mew Figure Collection ($40) and Hop’s Zacian ex Box ($25) drawings: they make about $1 and lose about $1.",
     "As of Thu Dec 24, Parlae, Cardwire and TCG Deals list no Walmart, Costco, Sam's Club or Pokémon Center drops through Wed Jan 6. The next dated release is GameStop's 30th Celebration Tin on Fri Jan 8.",
-    "Sell into strength (TCGplayer, Tue Dec 22): 30th Celebration UPC (Day) about $322 (+7% in a week), Pokémon Center ETB about $306 (+10%), Prismatic Evolutions ETB about $135 (+12%). More 30th supply is likely.",
-    "Newer product is still soft: Delta Reign ETB (about $72) loses about $8 at Walmart's $62 after tax, and Unova Heavy Hitters slipped 8% in a week to about $104."
+    "Sell into strength (TCGplayer, Tue Dec 22): 30th Celebration UPC (Day) about $322 (+7% in a week), Pokémon Center ETB about $306 (+10%), Prismatic Evolutions ETB about $135 (+12%). More 30th supply is likely."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -235,6 +235,30 @@
       "tip": "Date from GameStop’s product page. More supply may push tin prices down."
     },
     {
+      "date": "2027-01-15",
+      "game": "pokemon",
+      "type": "New release",
+      "stores": [
+        "GameStop"
+      ],
+      "moreStores": false,
+      "products": [
+        {
+          "name": "Valentine’s Box",
+          "retail": "GameStop $39.99 (listed, no sale date)",
+          "msrp": "$14.99",
+          "tcgId": 735297,
+          "links": [
+            {
+              "store": "GameStop",
+              "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-valentines-box/453381.html"
+            }
+          ]
+        }
+      ],
+      "tip": "Release date from ICv2’s 2027 calendar. At GameStop’s $39.99 it makes about $35 at a show at the ~$98 presale market (Thu Dec 24), but expect that market to fall once it is on shelves."
+    },
+    {
       "date": "2027-01-29",
       "game": "pokemon",
       "type": "Preorder",
@@ -248,7 +272,7 @@
           "tcgId": 736404
         }
       ],
-      "tip": "No store price verified yet. As of Tue Dec 22 the preorder market is about $39 (down 20% in a week), so it flips well at MSRP ($14.99) but gets thin near $20."
+      "tip": "No store price verified yet. As of Thu Dec 24 the preorder market is about $37 (down 24% in a week), so it flips well at MSRP ($14.99) but gets thin near $20."
     },
     {
       "date": "2027-01-29",
@@ -290,6 +314,22 @@
         }
       ],
       "tip": "As of Tue Dec 22 the preorder market is about $74 for the ETB and $166 for the box, both slipping. No MSRP is published. Wait for prerelease results."
+    },
+    {
+      "date": "2027-02-12",
+      "game": "pokemon",
+      "type": "New release",
+      "stores": [],
+      "moreStores": true,
+      "products": [
+        {
+          "name": "Mega Rayquaza ex Premium Tournament Collection",
+          "retail": "not found",
+          "msrp": "",
+          "tcgId": 739092
+        }
+      ],
+      "tip": "Release date from ICv2’s 2027 calendar. No store price yet; presale market about $101 (Thu Dec 24)."
     },
     {
       "date": "2027-03-05",
@@ -1261,9 +1301,29 @@
     {
       "title": "cardshows.gg: Connecticut",
       "url": "https://cardshows.gg/events/pillar/usa/connecticut"
+    },
+    {
+      "title": "ICv2: Pokémon TCG 2027 release calendar",
+      "url": "https://icv2.com/articles/news/view/64116/pokemon-tcg-2027-product-release-calendar"
+    },
+    {
+      "title": "ICv2: Pokémon Valentine’s Box",
+      "url": "https://icv2.com/articles/news/view/63755/the-pokemon-company-already-gearing-up-valentines-day"
     }
   ],
   "creators": [
+    {
+      "name": "Danny Phantump",
+      "game": "pokemon",
+      "date": "2026-12-23",
+      "call": "",
+      "tags": [
+        "Retail",
+        "Supply"
+      ],
+      "take": "Danny’s Dec 23 video asks whether buyers should stay loyal to local shops or shop around now that supply is growing. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=Ac3DnNJOkNE"
+    },
     {
       "name": "Alpha Investments (Rudy)",
       "game": "pokemon",
@@ -1312,18 +1372,6 @@
       ],
       "take": "The title says most Pokémon card businesses won’t survive 2027. The description gives no reasons, so treat it as a headline only.",
       "url": "https://www.youtube.com/watch?v=0ceHW6tx_Rk"
-    },
-    {
-      "name": "Danny Phantump",
-      "game": "pokemon",
-      "date": "2026-12-18",
-      "call": "",
-      "tags": [
-        "Allocations",
-        "Flowing Fists"
-      ],
-      "take": "Danny Phantump says the way product is allocated to stores is changing as demand shifts around Flowing Fists.",
-      "url": "https://www.youtube.com/watch?v=mFYq__N1eFM"
     }
   ],
   "creatorsDisagree": ""
