@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "week": "Week of Dec 21–27, 2026",
   "area": "Drive times are from Providence, RI",
-  "headline": "Quiet holiday week: no big-chain Pokémon or One Piece drops are dated through Wed Jan 6, so sell into strength at this weekend's shows",
+  "headline": "Walmart's Tue Dec 29 drawing (5–6 pm ET) is the best play of the week: the Prismatic ETB at $69 and the Black Bolt bundle at $39.98 each clear $35 or more at a show",
   "keyPoints": [
-    "Weekend plan for Sat Dec 26–Sun Dec 27: retail is quiet, so treat it as a selling weekend. Saturday's closest show is On The Level in West Greenwich (free, ~25 min). On Sunday, pick the Pokémon-focused Better Card Show in Quincy ($10, ~50 min) or the free 200+ table Solomon Pond show in Marlborough (~1 hr).",
-    "New date: ICv2 lists the Pokémon Valentine’s Box (20 special packs plus a mailbox) for Fri Jan 15. GameStop lists it at $39.99; at its ~$98 presale market (Thu Dec 24) that would make about $35 at a show, but presale prices usually drop at release, so check again closer to Jan 15.",
-    "Only hunt worth trying as of Fri Dec 25: Target app drawings that opened Tue Dec 22 include the 30th Celebration UPC (Night) at $250. At its ~$347 market (Thu Dec 24) it makes about $10 at a show (80% of market, after 7% tax), so it is barely worth it. No close time is posted. Skip the Mew Figure Collection ($40) and Hop’s Zacian ex Box ($25) drawings: they make about $1 and lose about $1.",
-    "As of Thu Dec 24, Parlae, Cardwire and TCG Deals list no Walmart, Costco, Sam's Club or Pokémon Center drops through Wed Jan 6. The next dated release is GameStop's 30th Celebration Tin on Fri Jan 8.",
-    "Sell into strength (TCGplayer, Tue Dec 22): 30th Celebration UPC (Day) about $322 (+7% in a week), Pokémon Center ETB about $306 (+10%), Prismatic Evolutions ETB about $135 (+12%). More 30th supply is likely."
+    "Walmart drawing on Tue Dec 29, 5–6 pm ET (walmart.com/shop/collectibles/draw): the Prismatic Evolutions ETB at $69 makes about $45 at a show, the Black Bolt Booster Bundle at $39.98 about $35, and the Destined Rivals ETB at $69.97 about $24 (80% of TCGplayer market on Sat Dec 26, after 7% tax). Skip the 30th Celebration Binder ($39.97, loses about $1).",
+    "Shows this week: Pokémart Expo's New Year's Party in Warwick on Thu Dec 31 (6–11 pm, ~15 min), the Dedham Pokémon & TCG show on Fri Jan 1 (4:15 pm), Cards After Dark in Westport on Sat Jan 2 (5 pm), and the free 100+ table New England's Card Con at Dartmouth Mall on Sat Jan 2–Sun Jan 3.",
+    "Sell into strength (TCGplayer, Sat Dec 26): Prismatic Evolutions ETB about $149 (+12% in a week), Destined Rivals ETB about $124 (+11%), 30th Celebration UPC (Day) about $325 (+8%). Walmart's Dec 29 drawing adds more of both ETBs.",
+    "Besides the Walmart drawing, Parlae and Cardwire list no big-chain drops through Wed Jan 6 (as of Sat Dec 26). Next dated: GameStop's 30th Celebration Tin on Fri Jan 8 and the Valentine’s Box on Fri Jan 15 (GameStop lists it at $39.99).",
+    "Pokémon Day 2027 Collection (out Fri Jan 29, $14.99 MSRP) keeps sliding: about $36 on Sat Dec 26, down 16% in a week. Still a good flip near MSRP, thin near $20."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -74,7 +74,7 @@
       "msrp": 21.99,
       "retail": "not found",
       "market": 48.04,
-      "change": "+5.2% in 7 days",
+      "change": "0% in 7 days (Sylveon retail version)",
       "trend": "steady",
       "note": "The big-box version has steadied at $48–50. International versions are about $35, so check which one it is."
     },
@@ -88,10 +88,10 @@
       "game": "pokemon",
       "msrp": 59.99,
       "retail": "not found",
-      "market": 305.88,
-      "change": "+9.6% in 7 days",
-      "trend": "up",
-      "note": "Still far under its $504 high. Good time to sell one."
+      "market": 296.39,
+      "change": "0% in 7 days",
+      "trend": "steady",
+      "note": "Flat this week and still far under its $504 high."
     },
     {
       "name": "30th Celebration Ultra-Premium Collection (Day)",
@@ -102,10 +102,10 @@
       "game": "pokemon",
       "msrp": 179.99,
       "retail": "$225–$250",
-      "market": 322.18,
-      "change": "+7% in 7 days",
-      "trend": "steady",
-      "note": "Completed sales on Dec 19 ran $285–323. More supply is likely, so sell into strength. The Night version is about $350."
+      "market": 324.91,
+      "change": "+8% in 7 days",
+      "trend": "up",
+      "note": "Up 8% this week. More supply is likely, so sell into strength. The Night version is about $345."
     },
     {
       "name": "Destined Rivals ETB",
@@ -116,10 +116,10 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$69.97–$99.99",
-      "market": 115.46,
-      "change": "+5.3% in 7 days",
+      "market": 123.85,
+      "change": "+11.2% in 7 days",
       "trend": "up",
-      "note": "eBay copies sold for $91–107 on Dec 20–21. Walmart’s drawing adds more supply, so sell soon."
+      "note": "Up 11% this week. Walmart's Dec 29 drawing at $69.97 adds more supply, so sell soon."
     },
     {
       "name": "Prismatic Evolutions ETB",
@@ -129,11 +129,11 @@
       ],
       "game": "pokemon",
       "msrp": 49.99,
-      "retail": "not found",
-      "market": 134.5,
+      "retail": "$69 (Walmart drawing Dec 29)",
+      "market": 149.06,
       "change": "+12.2% in 7 days",
       "trend": "up",
-      "note": "Up again this week. Fine to hold or sell at a show."
+      "note": "Up again this week. Walmart's Dec 29 drawing adds supply, so selling at a show is fine."
     },
     {
       "name": "Ascended Heroes ETB",
@@ -144,8 +144,8 @@
       "game": "pokemon",
       "msrp": null,
       "retail": "not found",
-      "market": 138.25,
-      "change": "+3% in 7 days",
+      "market": 133.3,
+      "change": "−0.1% in 7 days",
       "trend": "steady",
       "note": "Edging up. Fine to hold."
     },
@@ -157,9 +157,9 @@
       "game": "pokemon",
       "msrp": 59.99,
       "retail": "$60–$150",
-      "market": 104.29,
-      "change": "−8.4% in 7 days",
-      "trend": "soft",
+      "market": 110.55,
+      "change": "+5.3% in 7 days",
+      "trend": "steady",
       "note": "Good at about $60, thin at $80."
     },
     {
@@ -171,8 +171,8 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$62",
-      "market": 72.4,
-      "change": "+5.5% in 7 days, still below last month",
+      "market": 72.1,
+      "change": "+7.3% in 7 days, still below last month",
       "trend": "down",
       "note": "Still loses money at Walmart’s $62 after tax. Sell into this bounce and don’t buy at $62."
     },
@@ -185,8 +185,8 @@
       "game": "onepiece",
       "msrp": null,
       "retail": "not found",
-      "market": 159.7,
-      "change": "−13.7% in 7 days",
+      "market": 153.6,
+      "change": "−5.9% in 7 days",
       "trend": "down",
       "note": "Still falling after release. Wait before buying."
     },
@@ -199,19 +199,149 @@
       "game": "onepiece",
       "msrp": null,
       "retail": "not found",
-      "market": 249.7,
-      "change": "+15.5% in 7 days",
-      "trend": "up",
-      "note": "Strongest One Piece box this week."
+      "market": 253.89,
+      "change": "+1.9% in 7 days",
+      "trend": "steady",
+      "note": "Still the strongest of these One Piece boxes, but flat this week."
     }
   ],
-  "buys": [],
+  "buys": [
+    {
+      "name": "Prismatic Evolutions Elite Trainer Box",
+      "game": "pokemon",
+      "retail": 69,
+      "retailRange": "$69 (Walmart drawing)",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 69,
+          "seller": "the store itself",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-26",
+      "ends": "2026-12-29T18:00:00-05:00",
+      "msrp": 49.99,
+      "resale": 149.06,
+      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
+      "note": "At $69 plus tax ($73.83) it makes about $45 at a show (80% of the ~$149 market, Sat Dec 26). The best play of the drawing."
+    },
+    {
+      "name": "Black Bolt Booster Bundle",
+      "game": "pokemon",
+      "retail": 39.98,
+      "retailRange": "$39.98 (Walmart drawing)",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 39.98,
+          "seller": "the store itself",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-26",
+      "ends": "2026-12-29T18:00:00-05:00",
+      "msrp": null,
+      "resale": 97.37,
+      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
+      "note": "At $39.98 plus tax ($42.78) it makes about $35 at a show (80% of the ~$97 market, Sat Dec 26)."
+    },
+    {
+      "name": "Destined Rivals Elite Trainer Box",
+      "game": "pokemon",
+      "retail": 69.97,
+      "retailRange": "$69.97 (Walmart drawing)",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 69.97,
+          "seller": "the store itself",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-26",
+      "ends": "2026-12-29T18:00:00-05:00",
+      "msrp": 49.99,
+      "resale": 123.85,
+      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
+      "note": "At $69.97 plus tax ($74.87) it makes about $24 at a show (80% of the ~$124 market, Sat Dec 26). Good, but behind the other two."
+    },
+    {
+      "name": "30th Celebration Binder Collection",
+      "game": "pokemon",
+      "retail": 39.97,
+      "retailRange": "$39.97 (Walmart drawing)",
+      "retailStores": [
+        {
+          "store": "Walmart",
+          "price": 39.97,
+          "seller": "the store itself",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-26",
+      "ends": "2026-12-29T18:00:00-05:00",
+      "skip": true,
+      "skipWhy": "Loses about $1 at a show after tax.",
+      "msrp": null,
+      "resale": 52.76,
+      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
+      "note": "At $39.97 plus tax ($42.77) it loses about $1 at a show (80% of the ~$53 market, Sat Dec 26). Skip it."
+    }
+  ],
   "holdIdeas": [
-    "Prismatic Evolutions ETBs climbed to about $132 this week.",
+    "Prismatic Evolutions ETBs climbed to about $149 (Sat Dec 26), up 12% in a week.",
     "Older cards are still doing better than new ones: EX-era singles rose 1.9% while Mega Evolution sets fell 1.8% (Tallgrass).",
     "Skip Flowing Fists preorders until prerelease weekend starts on Jan 23. The Pokémon Center ETB preorder fell about 20% this week."
   ],
   "drops": [
+    {
+      "date": "2026-12-29",
+      "game": "pokemon",
+      "type": "Raffle",
+      "stores": [
+        "Walmart"
+      ],
+      "moreStores": false,
+      "links": [
+        {
+          "store": "Walmart",
+          "url": "https://www.walmart.com/shop/collectibles/draw"
+        }
+      ],
+      "products": [
+        {
+          "name": "Prismatic Evolutions Elite Trainer Box",
+          "retail": "$69.00",
+          "msrp": "$49.99",
+          "tcgId": 593355
+        },
+        {
+          "name": "Black Bolt Booster Bundle",
+          "retail": "$39.98",
+          "msrp": "",
+          "tcgId": 630431
+        },
+        {
+          "name": "Destined Rivals Elite Trainer Box",
+          "retail": "$69.97",
+          "msrp": "$49.99",
+          "tcgId": 624676
+        },
+        {
+          "name": "Ascended Heroes Mega Tin",
+          "retail": "$29.86",
+          "msrp": ""
+        },
+        {
+          "name": "30th Celebration Binder Collection",
+          "retail": "$39.97",
+          "msrp": "",
+          "tcgId": 704169
+        }
+      ],
+      "tip": "Entries open Tue Dec 29, 5–6 pm ET. Enter for the Prismatic ETB (~$45 at a show), Black Bolt bundle (~$35) and Destined Rivals ETB (~$24). Skip the Binder (loses ~$1) and the Mega Tin (thin)."
+    },
     {
       "date": "2027-01-08",
       "game": "pokemon",
@@ -351,44 +481,6 @@
   ],
   "shows": [
     {
-      "date": "2026-12-26",
-      "time": "9 am – 2 pm",
-      "name": "On The Level Card Show",
-      "venue": "Coventry-West Greenwich Elks Lodge #2285",
-      "address": "42 Nooseneck Hill Rd, West Greenwich, RI",
-      "where": "Coventry-WG Elks, West Greenwich, RI",
-      "drive": "~25 min",
-      "organizer": "On The Level Card Show",
-      "tables": "30+",
-      "admission": "Free",
-      "link": "https://cardshows.gg/events/on-the-level-card-show-west-greenwich-2026-12-26",
-      "source": {
-        "title": "TCDB card shows",
-        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=33108"
-      },
-      "verified": "2026-12-24",
-      "notes": "Closest show after Christmas. Kids get a free pack at the door. The listing doesn't name games, so message the organizer first."
-    },
-    {
-      "date": "2026-12-26",
-      "time": "8:30 am – 2 pm",
-      "name": "The Best Flippin' Card Show Monthly Mixer (Holiday Edition)",
-      "venue": "Crowne Plaza Woburn",
-      "address": "15 Middlesex Canal Park Dr, Woburn, MA",
-      "where": "Crowne Plaza, Woburn, MA",
-      "drive": "~1 hr",
-      "organizer": "Best Flippin' Card Promotions",
-      "tables": "80+",
-      "admission": "$5",
-      "link": "https://cardshows.gg/events/the-best-flippin-card-show-monthly-mixer-holiday-edition-woburn-2026-12-26",
-      "source": {
-        "title": "TCDB card shows",
-        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=35621"
-      },
-      "verified": "2026-12-24",
-      "notes": "Bigger morning show north of Boston."
-    },
-    {
       "date": "2026-12-27",
       "time": "9 am – 2 pm",
       "name": "Allsport Collectibles Christmas Hobby Show",
@@ -525,8 +617,23 @@
       "link": "https://cardshows.gg/events/stacked-hits-collectibles-event-colchester-2026-12-27",
       "verified": "2026-12-24",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "Collectibles event in eastern Connecticut. Only one listing found and games aren't listed, so check first."
+    },
+    {
+      "date": "2026-12-29",
+      "time": "5 – 9 pm",
+      "name": "CPS Productions Card Show",
+      "venue": "VFW Post #5392",
+      "address": "134 Shove St, Tiverton, RI",
+      "where": "VFW Post #5392, Tiverton, RI",
+      "drive": "~25 min",
+      "organizer": "CPS Productions",
+      "admission": "$3 · kids free",
+      "link": "https://cardshows.gg/events/cps-productions-card-show-tiverton-2026-12-29",
+      "verified": "2026-12-27",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Tuesday night show with a prize draw. Only one listing found and games aren't listed, so check first."
     },
     {
       "date": "2026-12-31",
@@ -545,7 +652,7 @@
         "title": "Treasure tickets",
         "url": "https://www.ontreasure.com/events/pokemart-expo-12312026"
       },
-      "verified": "2026-12-24",
+      "verified": "2026-12-27",
       "notes": "Best local TCG night of the week. One listing says free entry, but the organizer sells tickets on Treasure, so check the price first."
     },
     {
@@ -1073,6 +1180,23 @@
       "notes": "Sports-focused. cardshows.gg and TCDB now say Jan 24, but CardShowHub said Jan 31. Confirm before you go."
     },
     {
+      "date": "2027-01-24",
+      "time": "1 – 5 pm",
+      "name": "495 Card Show @ CraftRoots Brewing",
+      "venue": "CraftRoots Brewing",
+      "address": "4 Industrial Rd #3, Milford, MA",
+      "where": "CraftRoots Brewing, Milford, MA",
+      "drive": "~45 min",
+      "organizer": "495 Card Show",
+      "tables": "20+",
+      "admission": "Free",
+      "link": "https://cardshows.gg/events/495-card-show-craftroots-brewing-milford-2027-01-24",
+      "verified": "2026-12-27",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Small afternoon show at a brewery. Only one listing found, so check first."
+    },
+    {
       "date": "2027-01-25",
       "time": "5:30 – 10:30 pm",
       "name": "The Collector Expo: Medford/Boston",
@@ -1131,8 +1255,7 @@
       "promo": "",
       "notes": "Store tournaments. Bandai’s events page doesn’t show the promo, so ask your store.",
       "link": "https://en.onepiece-cardgame.com/events/",
-      "verified": "2026-12-21",
-      "isNew": true
+      "verified": "2026-12-21"
     },
     {
       "date": "2027-01-01",
@@ -1179,8 +1302,7 @@
       "promo": "Nami (EB02-017); the winner gets a silver-foil, gold-stamped version",
       "notes": "Sign-ups open Jan 15. You need a Bandai Namco ID.",
       "link": "https://en.onepiece-cardgame.com/events/store-tournament-eb06.html",
-      "verified": "2026-12-21",
-      "isNew": true
+      "verified": "2026-12-21"
     }
   ],
   "tellUs": {
@@ -1189,7 +1311,7 @@
   },
   "risks": [
     "Price trackers can be out of date. Check recent sold listings before you pay up for sealed product.",
-    "More 30th Celebration supply is likely: Walmart, Target and Costco all sold UPCs this month, and GameStop lists a new tin for Jan 8.",
+    "More supply is coming: Walmart's Dec 29 drawing adds Prismatic and Destined Rivals ETBs, and GameStop lists a new 30th Celebration tin for Jan 8.",
     "Fake PSA slab labels are sold online, some with real cert numbers. Compare the card in hand to the photo on PSA’s cert page.",
     "Holiday scams: preorder scams, new accounts listing below market, and fake drop alerts that steal logins."
   ],
@@ -1231,16 +1353,8 @@
       "url": "https://www.pricecharting.com/game/pokemon-30th-celebration/ultra-premium-collection-day"
     },
     {
-      "title": "Parlae: upcoming restocks",
-      "url": "https://parlae.io/restocks/upcoming"
-    },
-    {
       "title": "Cardwire: restock tracker",
       "url": "https://cardwire.com/article/pokemon-restock-tracker"
-    },
-    {
-      "title": "Cardwire: Walmart Dec 21 drawing",
-      "url": "https://cardwire.com/wire/2026-12-18-walmart-s-70-destined-rivals-box-clears-about-21-after-fees-in-monday-s-pokemon-drawing"
     },
     {
       "title": "Cardwire: Unova Heavy Hitters",
@@ -1309,9 +1423,34 @@
     {
       "title": "ICv2: Pokémon Valentine’s Box",
       "url": "https://icv2.com/articles/news/view/63755/the-pokemon-company-already-gearing-up-valentines-day"
+    },
+    {
+      "title": "Parlae: upcoming restocks (Walmart Dec 29 drawing)",
+      "url": "https://parlae.io/restocks/upcoming"
+    },
+    {
+      "title": "Cardwire: Walmart Dec 29 drawing",
+      "url": "https://cardwire.com/wire/2026-12-24-black-bolt-booster-bundle-clears-about-35-after-fees-in-walmart-s-tuesday-pokemon-drawing"
+    },
+    {
+      "title": "Walmart collectibles drawings",
+      "url": "https://www.walmart.com/shop/collectibles/draw"
     }
   ],
   "creators": [
+    {
+      "name": "Alpha Investments (Rudy)",
+      "game": "pokemon",
+      "date": "2026-12-25",
+      "call": "",
+      "tags": [
+        "2027 outlook",
+        "Pokémon",
+        "Magic"
+      ],
+      "take": "Rudy’s Dec 25 video is titled “2027 Magic and Pokemon Market Crash.” The description gives no details or plain buy or sell call, so treat it as a headline only.",
+      "url": "https://www.youtube.com/watch?v=LTStMLkKsos"
+    },
     {
       "name": "Danny Phantump",
       "game": "pokemon",
@@ -1360,18 +1499,6 @@
       ],
       "take": "One Piece of Insight reviews how SP cards did in 2026 and updates the tier list for 2027.",
       "url": "https://www.youtube.com/watch?v=xdK3KVDN-m0"
-    },
-    {
-      "name": "PokeNE",
-      "game": "pokemon",
-      "date": "2026-12-19",
-      "call": "",
-      "tags": [
-        "Business",
-        "2027"
-      ],
-      "take": "The title says most Pokémon card businesses won’t survive 2027. The description gives no reasons, so treat it as a headline only.",
-      "url": "https://www.youtube.com/watch?v=0ceHW6tx_Rk"
     }
   ],
   "creatorsDisagree": ""
