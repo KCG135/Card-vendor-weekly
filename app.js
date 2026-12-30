@@ -120,6 +120,8 @@ function prodPrice(p){
   if(r&&!/^not found$/i.test(r))return `<i>${esc(r)}</i>${m?`<small>MSRP ${esc(m)}</small>`:''}`;
   if(m)return `<i>MSRP ${esc(m)}</i><small>Store price not found</small>`;
   return `<i>Price TBA</i>`;}
+/* a drop is unconfirmed when status says so or its tip starts with "Unconfirmed"; unconfirmed products never show as plays */
+const isUnc=d=>d.status==='unconfirmed'||/^\s*unconfirmed\b/i.test(d.tip||d.note||'');
 const DROP_TYPES=['Restock','New release','Raffle','Preorder'];
 const LINK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/><path d="M14 4h6v6"/><path d="M20 4l-9 9"/></svg>';
 function okLinks(a){return (Array.isArray(a)?a:[]).filter(l=>l&&/^https:\/\//i.test(String(l.url||'').trim())).map(l=>({store:String(l.store||'Store').trim(),url:String(l.url).trim()}));}
@@ -154,7 +156,7 @@ function dropRow(d,i){
   const rl=okLinks(d.links);
   DROPS_SHOWN[i]={d,prods};
   return `<tr><td class="dt"><b>${esc(dt.toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</b><span>${esc(dt.toLocaleDateString('en-US',{weekday:'short'}))}</span></td>`+
-    `<td class="st">${stores.length?stores.map(x=>`<span>${esc(x)}</span>`).join('')+(more?'<span class="more">and most retailers</span>':''):`<span>${more?'Most retailers':'Stores TBA'}</span>`}<span class="ty ${type.split(' ')[0]}">${esc(type)}</span></td>`+
+    `<td class="st">${stores.length?stores.map(x=>`<span>${esc(x)}</span>`).join('')+(more?'<span class="more">and most retailers</span>':''):`<span>${more?'Most retailers':'Stores TBA'}</span>`}<span class="ty ${type.split(' ')[0]}">${esc(type)}</span>${isUnc(d)?'<span class="ty Unc" style="background:#fff;color:#a03a00;border:1px dashed #c4561a;padding:1px 6px">Unconfirmed</span>':''}</td>`+
     `<td>${rl.map(l=>`<a class="rafl" href="${esc(l.url)}" target="_blank" rel="noopener">🎟️ ${rl.length>1?esc(l.store)+' drawing':'Enter drawing'} ›</a>`).join('')}`+
     `${prods.map((p,pi)=>prodCell(p,d,i,pi)).join('')}`+
     (tip?`<button type="button" class="tipb" aria-expanded="false" data-tip="${esc(tip)}">💡 Tip</button>`:'')+`</td></tr>`;
@@ -245,7 +247,7 @@ function evCard(x,showDate){
     links=(ok(d.link)||src)?`<div class="links">${ok(d.link)?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Event page ↗</a>`:''}${src?`<a class="alt" href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.title||'Source')} ↗</a>`:''}</div>`:'';
     chk=d.verified?`<div class="chk">${d.status==='unconfirmed'?'Last seen':'Checked'} ${esc(fmtDate(d.verified))}${d.status==='unconfirmed'?' · call ahead before you go':''}</div>`:'';
   }
-  const tags=(d.status==='unconfirmed'?'<span class="unc">UNCONFIRMED</span>':'')+(d.isNew?'<span class="new">NEW</span>':'');
+  const tags=(isUnc(d)?'<span class="unc">UNCONFIRMED</span>':'')+(d.isNew?'<span class="new">NEW</span>':'');
   return `<div class="ev ${x.k}"><div class="k"><span class="dot ${x.k}"></span>${esc(kind)}${game}${tags}${d.example?'<span class="ex">EXAMPLE</span>':''}</div><b class="t">${esc(title)}</b>`+chips+
     `<dl>${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`+links+chk+
     (tip?`<div class="tipbox"><b>Flip tip:</b> ${esc(tip)}</div>`:'')+`</div>`;
@@ -308,7 +310,7 @@ function renderMoves(){
   if(S.styles.includes('flip')&&S.budget>0){
     /* main profit = selling at a card show for 80% of market; if this visitor doesn't sell at shows, the best place they do sell */
     const atShow=S.sells.includes('show')||!S.sells.length;
-    const all=(FEED.buys||[]).filter(b=>games.includes(b.game)&&+(b.retail||b.msrp)>0&&+b.resale>0&&!buyOver(b)).map(b=>{
+    const all=(FEED.buys||[]).filter(b=>games.includes(b.game)&&+(b.retail||b.msrp)>0&&+b.resale>0&&!buyOver(b)&&!isUnc(b)).map(b=>{
       const base=+(b.retail||b.msrp),c=base*(1+tax),[chanName,best]=net(b.resale,S),sale=atShow?b.resale*showPct():best,pr=sale-c;
       const fb=atShow&&S.sells.includes('fb')?b.resale-(b.resale*R.paypalPct+R.paypalFixed)-c:null;
       return{...b,base,byMsrp:!b.retail,c,sale,pr,mg:pr/c,fb,chan:atShow?'show':'other',chanName}});
