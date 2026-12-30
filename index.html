@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>.rt .pr i{white-space:normal}.qa{margin-top:12px;border-left:4px solid var(--yel)}.qa p{margin:8px 0 0}.qa-b{display:flex;gap:10px;margin-top:12px}.qa-b .btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 10px}.qa-s{padding:12px 16px}.qa-s summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none}.qa-s summary::-webkit-details-marker{display:none}.qa-s summary::after{content:none}.qa-s summary .qa-t>span{display:block;font-weight:400;margin-top:2px}.qa-s summary i{font:700 24px Lexend;color:var(--red);transition:transform .15s}.qa-s[open] summary i{transform:rotate(90deg)}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -95,6 +96,7 @@
 <section class="band" id="drops-sec" style="padding-top:0"><div class="wrap">
   <h2>Restocks and releases</h2>
   <p class="small muted" style="margin:6px 0 0">Physical products only. Tap 💡 Tip for flip advice.</p>
+  <details class="card qa qa-s"><summary><span class="qa-t"><b>🔔 Pokémon Center queue alerts</b><span class="small muted">Get a free phone alert when the line opens</span></span><i aria-hidden="true">›</i></summary><p class="small">Pokémon Center drops open with an online waiting line, often with no warning. TYPA is a free app that alerts your phone when the line opens.</p><p class="small"><b>Setup:</b> install it, allow notifications, then follow Pokémon.</p><div class="qa-b"><a class="btn" href="https://apps.apple.com/us/app/typa-restock-alerts/id6744125469" target="_blank" rel="noopener">iPhone app ›</a><a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.stockbyte.TYPAAPP" target="_blank" rel="noopener">Android app ›</a></div><p class="small muted">Separate app, not run by this site. iPhone needs iOS 18.6 or later.</p></details>
   <div class="card" id="drops-card" style="margin-top:10px">
     <table class="rt" id="drops"><colgroup><col class="col-d"><col class="col-s"><col></colgroup><thead><tr><th>Date</th><th>Store</th><th>Products (store price)</th></tr></thead><tbody></tbody></table></div>
 </div></section>
