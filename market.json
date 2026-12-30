@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "week": "Week of Dec 28, 2026 – Jan 3, 2027",
   "area": "Drive times are from Providence, RI",
-  "headline": "Walmart's Tue Dec 29 drawing (5–6 pm ET) is still the best play of the week: the Prismatic ETB at $69 makes about $45 at a show and the Black Bolt bundle at $39.98 about $31",
+  "headline": "Walmart's online queue for the Pokémon Valentine's Box opens Tue Dec 29 at 9 pm ET: at $16 it makes about $64 at a show at the ~$101 TCGplayer market, or about $32 at the ~$62 eBay presale price",
   "keyPoints": [
-    "Walmart drawing on Tue Dec 29, 5–6 pm ET (walmart.com/shop/collectibles/draw): the Prismatic Evolutions ETB at $69 makes about $45 at a show, the Black Bolt Booster Bundle at $39.98 about $31 (the bundle fell 11% this week), and the Destined Rivals ETB at $69.97 about $21 (80% of TCGplayer market on Sun Dec 27, after 7% tax). Skip the 30th Binder (loses about $1) and the Mega Tin (about break-even).",
+    "Walmart queue on Tue Dec 29, 9 pm ET, online only (walmart.com/shop/collectibles/queue): the Valentine's Box at $16 makes about $64 at a show (80% of the ~$101 TCGplayer market on Tue Dec 29, after 7% tax). eBay presales are much lower, near $62, which would make about $32. It releases Fri Jan 15 and prices could drop then, so sell early.",
     "Shows this week: Pokémart Expo's New Year's Party in Warwick on Thu Dec 31 (6–11 pm, ~15 min), the Dedham Pokémon & TCG show on Fri Jan 1 (4:15 pm), Cards After Dark in Westport on Sat Jan 2 (5 pm), and the free 100+ table New England's Card Con at Dartmouth Mall on Sat Jan 2–Sun Jan 3.",
     "Sell into strength (TCGplayer, Sun Dec 27): Prismatic Evolutions ETB about $149 (+12% in a week), Surging Sparks ETB about $149 (+15%), Unova Heavy Hitters about $118 (+13%), 30th Celebration UPC (Day) about $324 (+8%). The Prismatic Surprise Box jumped 50% to about $85.",
-    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop's 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail tins sell near $48, about $15 profit at MSRP), and the Valentine's Box follows Fri Jan 15 (about $40 profit at GameStop's $39.99 at the ~$103 presale market on Sun Dec 27).",
+    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop's 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail tins sell near $48, about $15 profit at MSRP), and the Valentine's Box follows Fri Jan 15 (about $38 profit at GameStop's $39.99 at the ~$101 TCGplayer market on Tue Dec 29, but only about $7 at eBay's ~$62).",
     "Pokémon Day 2027 Collection (out Fri Jan 29) slid another 23% to about $33 (Sun Dec 27): now only about $10 profit even at the $14.99 MSRP. One Piece is soft too: the TCGIndex One Piece index is down 3.8% over 30 days (Mon Dec 28)."
   ],
   "rules": {
@@ -207,108 +207,24 @@
   ],
   "buys": [
     {
-      "name": "Prismatic Evolutions Elite Trainer Box",
+      "name": "Pokémon Valentine's Box",
       "game": "pokemon",
-      "retail": 69,
-      "retailRange": "$69 (Walmart drawing)",
+      "retail": 16,
+      "retailRange": "$16 (Walmart queue)",
       "retailStores": [
         {
           "store": "Walmart",
-          "price": 69,
+          "price": 16,
           "seller": "the store itself",
-          "stock": "Drawing"
+          "stock": ""
         }
       ],
-      "retailChecked": "2026-12-28",
-      "ends": "2026-12-29T18:00:00-05:00",
-      "msrp": 49.99,
-      "resale": 148.94,
-      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
-      "note": "At $69 plus tax ($73.83) it makes about $45 at a show (80% of the ~$149 market, Sun Dec 27). The best play of the drawing."
-    },
-    {
-      "name": "Black Bolt Booster Bundle",
-      "game": "pokemon",
-      "retail": 39.98,
-      "retailRange": "$39.98 (Walmart drawing)",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 39.98,
-          "seller": "the store itself",
-          "stock": "Drawing"
-        }
-      ],
-      "retailChecked": "2026-12-28",
-      "ends": "2026-12-29T18:00:00-05:00",
-      "msrp": null,
-      "resale": 92.2,
-      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
-      "note": "At $39.98 plus tax ($42.78) it makes about $31 at a show (80% of the ~$92 market, Sun Dec 27). The market fell 11% this week, so sell soon if you win."
-    },
-    {
-      "name": "Destined Rivals Elite Trainer Box",
-      "game": "pokemon",
-      "retail": 69.97,
-      "retailRange": "$69.97 (Walmart drawing)",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 69.97,
-          "seller": "the store itself",
-          "stock": "Drawing"
-        }
-      ],
-      "retailChecked": "2026-12-28",
-      "ends": "2026-12-29T18:00:00-05:00",
-      "msrp": 49.99,
-      "resale": 120.16,
-      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
-      "note": "At $69.97 plus tax ($74.87) it makes about $21 at a show (80% of the ~$120 market, Sun Dec 27). Good, but behind the other two."
-    },
-    {
-      "name": "30th Celebration Binder Collection",
-      "game": "pokemon",
-      "retail": 39.97,
-      "retailRange": "$39.97 (Walmart drawing)",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 39.97,
-          "seller": "the store itself",
-          "stock": "Drawing"
-        }
-      ],
-      "retailChecked": "2026-12-28",
-      "ends": "2026-12-29T18:00:00-05:00",
-      "skip": true,
-      "skipWhy": "Loses about $1 at a show after tax.",
-      "msrp": null,
-      "resale": 52.16,
-      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
-      "note": "At $39.97 plus tax ($42.77) it loses about $1 at a show (80% of the ~$52 market, Sun Dec 27). Skip it."
-    },
-    {
-      "name": "Ascended Heroes Mega Tin (1 at random)",
-      "game": "pokemon",
-      "retail": 29.86,
-      "retailRange": "$29.86 (Walmart drawing)",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 29.86,
-          "seller": "the store itself",
-          "stock": "Drawing"
-        }
-      ],
-      "retailChecked": "2026-12-28",
-      "ends": "2026-12-29T18:00:00-05:00",
-      "skip": true,
-      "skipWhy": "About break-even at a show after tax.",
-      "msrp": null,
-      "resale": 39.6,
-      "where": "Walmart drawing, Tue Dec 29, 5–6 pm ET",
-      "note": "At $29.86 plus tax ($31.95) it makes about $0 at a show (80% of the ~$40 market for the three Mega tins, Sun Dec 27). Not worth a drawing entry."
+      "retailChecked": "2026-12-29",
+      "ends": "2026-12-29",
+      "msrp": 14.99,
+      "resale": 101.36,
+      "where": "Walmart online queue, Tue Dec 29, 9 pm ET",
+      "note": "At $16 plus tax ($17.12) it makes about $64 at a show (80% of the ~$101 market, Tue Dec 29). eBay presales are near $62, which would make about $32. It releases Jan 15, so sell early."
     }
   ],
   "holdIdeas": [
@@ -320,49 +236,26 @@
     {
       "date": "2026-12-29",
       "game": "pokemon",
-      "type": "Raffle",
+      "type": "Restock",
       "stores": [
         "Walmart"
       ],
       "moreStores": false,
-      "links": [
-        {
-          "store": "Walmart",
-          "url": "https://www.walmart.com/shop/collectibles/draw"
-        }
-      ],
       "products": [
         {
-          "name": "Prismatic Evolutions Elite Trainer Box",
-          "retail": "$69.00",
-          "msrp": "$49.99",
-          "tcgId": 593355
-        },
-        {
-          "name": "Black Bolt Booster Bundle",
-          "retail": "$39.98",
-          "msrp": "",
-          "tcgId": 630431
-        },
-        {
-          "name": "Destined Rivals Elite Trainer Box",
-          "retail": "$69.97",
-          "msrp": "$49.99",
-          "tcgId": 624676
-        },
-        {
-          "name": "Ascended Heroes Mega Tin",
-          "retail": "$29.86",
-          "msrp": ""
-        },
-        {
-          "name": "30th Celebration Binder Collection",
-          "retail": "$39.97",
-          "msrp": "",
-          "tcgId": 704169
+          "name": "Valentine’s Box",
+          "retail": "$16.00",
+          "msrp": "$14.99",
+          "tcgId": 735297,
+          "links": [
+            {
+              "store": "Walmart queue",
+              "url": "https://www.walmart.com/shop/collectibles/queue"
+            }
+          ]
         }
       ],
-      "tip": "Entries open Tue Dec 29, 5–6 pm ET. Enter for the Prismatic ETB (~$45 at a show), Black Bolt bundle (~$31) and Destined Rivals ETB (~$21). Skip the Binder (loses ~$1) and the Mega Tin (break-even)."
+      "tip": "Online queue opens Tue Dec 29 at 9 pm ET. At $16 it makes about $64 at a show at the ~$101 TCGplayer market, or about $32 at eBay’s ~$62 presale price. It releases Jan 15, so sell early."
     },
     {
       "date": "2027-01-08",
@@ -408,7 +301,7 @@
           ]
         }
       ],
-      "tip": "Release date from ICv2’s 2027 calendar. At GameStop’s $39.99 it makes about $40 at a show at the ~$103 presale market (Sun Dec 27), but expect that market to fall once it is on shelves."
+      "tip": "Release date from ICv2’s 2027 calendar. At GameStop’s $39.99 it makes about $38 at a show at the ~$101 TCGplayer market (Tue Dec 29), but only about $7 at eBay’s ~$62 presale price. Expect prices to fall once it is on shelves."
     },
     {
       "date": "2027-01-29",
@@ -1352,6 +1245,10 @@
     {
       "title": "Card Vendor Weekly creator feed",
       "url": "https://kcg135.github.io/Card-vendor-weekly/feeds.json"
+    },
+    {
+      "title": "Cardwire: Valentine's Box, Walmart queue and eBay presales",
+      "url": "https://cardwire.com/wire/2026-12-29-pokemon-s-15-valentine-s-box-presells-around-62-on-ebay"
     }
   ],
   "creators": [
