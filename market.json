@@ -7,7 +7,7 @@
     "No Walmart drawing or queue has been announced after Tue Dec 29 (checked Wed Dec 30, Cardwire and TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
     "Shows this week: Pokémart Expo's New Year's Party in Warwick on Thu Dec 31 (6–11 pm, ~15 min), the Dedham Pokémon & TCG show on Fri Jan 1 (4:15 pm), Cards After Dark in Westport on Sat Jan 2 (5 pm), and the free 100+ table New England's Card Con at Dartmouth Mall on Sat Jan 2–Sun Jan 3.",
     "Sell into strength (TCGplayer, Tue Dec 29): Prismatic Evolutions ETB about $146 (+8% in a week), Surging Sparks ETB about $147, Unova Heavy Hitters about $116 (+11%), 30th Celebration UPC (Day) about $325. The Prismatic Surprise Box is up 34% to about $85.",
-    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop’s 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail ex tins sell near $51–53, about $17–19 profit at MSRP), and the Valentine’s Box follows Fri Jan 15 (about $38 profit at GameStop’s $39.99 at the ~$101 TCGplayer market on Tue Dec 29; eBay presales are lower).",
+    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop’s 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail ex tins sell near $51–53, about $17–19 profit at MSRP), and the Valentine’s Box follows Fri Jan 15 (GameStop now lists it at $49.99 and not available to order; about $28 profit at that price at the ~$101 TCGplayer market on Wed Dec 30, but a small loss at eBay’s ~$62 presale price).",
     "Pokémon Day 2027 Collection (out Fri Jan 29) slid 24% in a week to about $30 (Tue Dec 29): now only about $8 profit even at the $14.99 MSRP. One Piece is soft too: the TCGIndex One Piece index is down 3.8% over 30 days (Mon Dec 28)."
   ],
   "rules": {
@@ -245,7 +245,7 @@
       "products": [
         {
           "name": "Valentine’s Box",
-          "retail": "GameStop $39.99 (listed, no sale date)",
+          "retail": "GameStop $49.99 (not available to order)",
           "msrp": "$14.99",
           "tcgId": 735297,
           "links": [
@@ -256,7 +256,7 @@
           ]
         }
       ],
-      "tip": "Release date from ICv2’s 2027 calendar. At GameStop’s $39.99 it makes about $38 at a show at the ~$101 TCGplayer market (Tue Dec 29), but only about $7 at eBay’s ~$62 presale price. Expect prices to fall once it is on shelves."
+      "tip": "Release date from ICv2’s 2027 calendar. GameStop’s page shows $49.99 and not available (checked Wed Dec 30); Cardwire’s tracker lists $70, so check the price before paying. At $49.99 it makes about $28 at a show at the ~$101 TCGplayer market, but loses about $4 at eBay’s ~$62 presale price."
     },
     {
       "date": "2027-01-29",
