@@ -1,0 +1,47 @@
+name: Drop watcher
+
+on:
+  schedule:
+    - cron: '11,41 0-4,11-23 * * *'
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: 'Send a test alert to your phone'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: drop-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Remember which posts were already checked
+        uses: actions/cache/restore@v5
+        continue-on-error: true
+        with:
+          path: watch-state
+          key: watch-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: watch-state-
+      - name: Look for new drops
+        run: node watch-drops.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TEST_ALERT: ${{ inputs.test_alert || false }}
+      - name: Save the list
+        uses: actions/cache/save@v5
+        continue-on-error: true
+        with:
+          path: watch-state
+          key: watch-state-${{ github.run_id }}-${{ github.run_attempt }}
