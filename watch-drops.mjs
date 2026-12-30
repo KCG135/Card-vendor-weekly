@@ -1,6 +1,6 @@
 // watch-drops.mjs: free drop watcher for Card Vendor Weekly.
 // Runs on GitHub about every 30 minutes (.github/workflows/drop-watch.yml). No Claude usage, no price downloads,
-// and it never changes the site. It reads two public news feeds and, when a post looks like a Pokémon or One Piece
+// and it never changes the site. It reads three public news feeds and, when a post looks like a Pokémon or One Piece
 // store drop, opens one GitHub issue labeled "drop-alert" that mentions the owner, so the GitHub app can notify them.
 // Alerts are automatic and unchecked: Claude's drop checks confirm them before anything goes on the site.
 import fs from 'node:fs';
@@ -8,6 +8,8 @@ import fs from 'node:fs';
 const FEEDS = [
   { id: 'cardwire', name: 'Cardwire', url: 'https://cardwire.com/feed.xml', openPost: true },
   { id: 'tcgdropradar', name: 'TCG Drop Radar', url: 'https://buttondown.com/tcgdropradar/rss', openPost: false, allPokemon: true },
+  /* reports Pokémon Center stock loaded days before a queue opens; dates its posts by day only, so it gets 3 days; titles only, since most posts are guides */
+  { id: 'pokepursuit', name: 'Poke Pursuit', url: 'https://blog.pokepursuittcg.com/rss.xml', titleOnly: true, hours: 72 },
 ];
 const LABEL = 'drop-alert', STATE = 'watch-state/state.json';
 const HOURS = 24;          // only alert about posts this fresh
@@ -42,7 +44,7 @@ async function get(url) {
 const GAME = /pok[eé]mon|one piece/i;
 const STORES = [['Walmart', /walmart/i], ['Target', /\bTarget\b/], ['Best Buy', /best buy/i], ['Pokémon Center', /pok[eé]mon center(?! (etb|elite))/i],
   ['GameStop', /gamestop/i], ['Costco', /costco/i], ["Sam's Club", /sam[’']?s club/i], ['Amazon', /amazon/i], ['Five Below', /five below/i], ['Barnes & Noble', /barnes (&|and) noble/i]];
-const ACTION = /\b(drawings?|queues?|raffles?|lotter(y|ies)|restock(s|ed|ing)?|pre-?orders?|drops?|invit(e|es|ation|ations)|in stock|goes live|is live|live now)\b/i;
+const ACTION = /\b(drawings?|queues?|raffles?|lotter(y|ies)|restock(s|ed|ing)?|pre-?orders?|drops?|invit(e|es|ation|ations)|in stock|stock (is |now )?load(s|ed)|goes live|is live|live now)\b/i;
 const TIME = /\b\d{1,2}(:\d\d)?\s*[ap]\.?m\b/i;
 const stores = s => STORES.filter(([, re]) => re.test(s)).map(([n]) => n);
 /* titles and summaries: game + store + drop word */
@@ -60,14 +62,14 @@ export function fromPost(text) {
   return null;
 }
 export async function check(p, feed, read = get) {
-  let st = fromSummary(feed.allPokemon ? { ...p, text: `${p.text} Pokémon` } : p), near = '';
+  let st = fromSummary(feed.titleOnly ? { title: p.title, text: '' } : feed.allPokemon ? { ...p, text: `${p.text} Pokémon` } : p), near = '';
   if (!st.length && feed.openPost && GAME.test(`${p.title} ${p.text}`)) {
     const h = await read(p.link), hit = fromPost(strip(tag(h, 'article') || tag(h, 'main') || h));
     if (hit) { st = hit.stores; near = hit.near; }
   }
   if (!st.length) return null;
   const all = `${p.title} ${p.text} ${near}`;
-  const kind = /\bqueues?\b/i.test(all) ? 'queue' : /\b(drawings?|raffles?|lotter)/i.test(all) ? 'drawing' : 'drop';
+  const kind = /stock (is |now )?load(s|ed)/i.test(p.title) ? 'early sign' : /\bqueues?\b/i.test(all) ? 'queue' : /\b(drawings?|raffles?|lotter)/i.test(all) ? 'drawing' : 'drop';
   return { ...p, feed: feed.name, stores: st, kind };
 }
 
@@ -111,7 +113,7 @@ async function main() {
       continue;
     }
     for (const p of posts) {
-      const fresh = now - p.at < HOURS * 36e5, recent = now - p.at < 14 * 864e5;
+      const fresh = now - p.at < (f.hours || HOURS) * 36e5, recent = now - p.at < 14 * 864e5;
       if (!(TEST ? recent : fresh)) continue;
       const done = state.seen[p.link] || past.includes(mark(p.link));
       if (done && !TEST) continue;
