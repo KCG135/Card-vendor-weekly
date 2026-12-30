@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "week": "Week of Dec 28, 2026 – Jan 3, 2027",
   "area": "Drive times are from Providence, RI",
-  "headline": "Walmart's online queue for the Pokémon Valentine's Box opens Tue Dec 29 at 9 pm ET: at $16 it makes about $64 at a show at the ~$101 TCGplayer market, or about $32 at the ~$62 eBay presale price",
+  "headline": "Quiet New Year’s week: no new Walmart drawing or queue announced as of Wed Dec 30. Sell sealed into strength at this week’s shows (Warwick Thu Dec 31, Dartmouth Mall Sat Jan 2–Sun Jan 3) and watch GameStop’s 30th Celebration Tin on Fri Jan 8.",
   "keyPoints": [
-    "Walmart queue on Tue Dec 29, 9 pm ET, online only (walmart.com/shop/collectibles/queue): the Valentine's Box at $16 makes about $64 at a show (80% of the ~$101 TCGplayer market on Tue Dec 29, after 7% tax). eBay presales are much lower, near $62, which would make about $32. It releases Fri Jan 15 and prices could drop then, so sell early.",
+    "No Walmart drawing or queue has been announced after Tue Dec 29 (checked Wed Dec 30, Cardwire and TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
     "Shows this week: Pokémart Expo's New Year's Party in Warwick on Thu Dec 31 (6–11 pm, ~15 min), the Dedham Pokémon & TCG show on Fri Jan 1 (4:15 pm), Cards After Dark in Westport on Sat Jan 2 (5 pm), and the free 100+ table New England's Card Con at Dartmouth Mall on Sat Jan 2–Sun Jan 3.",
-    "Sell into strength (TCGplayer, Sun Dec 27): Prismatic Evolutions ETB about $149 (+12% in a week), Surging Sparks ETB about $149 (+15%), Unova Heavy Hitters about $118 (+13%), 30th Celebration UPC (Day) about $324 (+8%). The Prismatic Surprise Box jumped 50% to about $85.",
-    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop's 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail tins sell near $48, about $15 profit at MSRP), and the Valentine's Box follows Fri Jan 15 (about $38 profit at GameStop's $39.99 at the ~$101 TCGplayer market on Tue Dec 29, but only about $7 at eBay's ~$62).",
-    "Pokémon Day 2027 Collection (out Fri Jan 29) slid another 23% to about $33 (Sun Dec 27): now only about $10 profit even at the $14.99 MSRP. One Piece is soft too: the TCGIndex One Piece index is down 3.8% over 30 days (Mon Dec 28)."
+    "Sell into strength (TCGplayer, Tue Dec 29): Prismatic Evolutions ETB about $146 (+8% in a week), Surging Sparks ETB about $147, Unova Heavy Hitters about $116 (+11%), 30th Celebration UPC (Day) about $325. The Prismatic Surprise Box is up 34% to about $85.",
+    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop’s 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail ex tins sell near $51–53, about $17–19 profit at MSRP), and the Valentine’s Box follows Fri Jan 15 (about $38 profit at GameStop’s $39.99 at the ~$101 TCGplayer market on Tue Dec 29; eBay presales are lower).",
+    "Pokémon Day 2027 Collection (out Fri Jan 29) slid 24% in a week to about $30 (Tue Dec 29): now only about $8 profit even at the $14.99 MSRP. One Piece is soft too: the TCGIndex One Piece index is down 3.8% over 30 days (Mon Dec 28)."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -205,58 +205,13 @@
       "note": "Still the strongest of these One Piece boxes; its alt-art singles (Sabo, Lucy) jumped this week."
     }
   ],
-  "buys": [
-    {
-      "name": "Pokémon Valentine's Box",
-      "game": "pokemon",
-      "retail": 16,
-      "retailRange": "$16 (Walmart queue)",
-      "retailStores": [
-        {
-          "store": "Walmart",
-          "price": 16,
-          "seller": "the store itself",
-          "stock": ""
-        }
-      ],
-      "retailChecked": "2026-12-29",
-      "ends": "2026-12-29",
-      "msrp": 14.99,
-      "resale": 101.36,
-      "where": "Walmart online queue, Tue Dec 29, 9 pm ET",
-      "note": "At $16 plus tax ($17.12) it makes about $64 at a show (80% of the ~$101 market, Tue Dec 29). eBay presales are near $62, which would make about $32. It releases Jan 15, so sell early."
-    }
-  ],
+  "buys": [],
   "holdIdeas": [
     "Prismatic Evolutions sealed keeps climbing: the ETB is about $149 (+12%), the Booster Bundle about $99 (+25%) and the Surprise Box about $85 (+50%) in a week (Sun Dec 27).",
     "Older cards are still beating new ones: big 7-day gains were vintage singles like Expedition Abra and Call of Legends Dialga, while Delta Reign was the weakest set on Tallgrass (−6.2%, Dec 19).",
     "Skip Flowing Fists preorders until prerelease weekend starts on Sat Jan 23. The Pokémon Center ETB preorder fell 39% this week to about $195."
   ],
   "drops": [
-    {
-      "date": "2026-12-29",
-      "game": "pokemon",
-      "type": "Restock",
-      "stores": [
-        "Walmart"
-      ],
-      "moreStores": false,
-      "products": [
-        {
-          "name": "Valentine’s Box",
-          "retail": "$16.00",
-          "msrp": "$14.99",
-          "tcgId": 735297,
-          "links": [
-            {
-              "store": "Walmart queue",
-              "url": "https://www.walmart.com/shop/collectibles/queue"
-            }
-          ]
-        }
-      ],
-      "tip": "Online queue opens Tue Dec 29 at 9 pm ET. At $16 it makes about $64 at a show at the ~$101 TCGplayer market, or about $32 at eBay’s ~$62 presale price. It releases Jan 15, so sell early."
-    },
     {
       "date": "2027-01-08",
       "game": "pokemon",
@@ -277,7 +232,7 @@
           "photoNote": "Styles may vary: you get either the Greninja ex or the Sylveon ex tin."
         }
       ],
-      "tip": "Date from GameStop’s product page. At the $21.99 MSRP plus tax, a retail-version tin (~$48) makes about $15 at a show; more supply may push tin prices down."
+      "tip": "Date from GameStop’s product page. At the $21.99 MSRP plus tax, a retail-version ex tin (~$51–53 on Tue Dec 29) makes about $17–19 at a show; more supply may push tin prices down."
     },
     {
       "date": "2027-01-15",
@@ -317,7 +272,7 @@
           "tcgId": 736404
         }
       ],
-      "tip": "No store price verified yet. The preorder market fell to about $33 (Sun Dec 27, down 23% in a week), so it makes only about $10 at a show even at the $14.99 MSRP."
+      "tip": "No store price verified yet. The preorder market fell to about $30 (Tue Dec 29, down 24% in a week), so it makes only about $8 at a show even at the $14.99 MSRP."
     },
     {
       "date": "2027-01-29",
@@ -395,24 +350,6 @@
     }
   ],
   "shows": [
-    {
-      "date": "2026-12-29",
-      "time": "5 – 9 pm",
-      "name": "CPS Productions Card Show",
-      "venue": "VFW Post #5392",
-      "address": "134 Shove St, Tiverton, RI",
-      "where": "VFW Post #5392, Tiverton, RI",
-      "drive": "~25 min",
-      "organizer": "CPS Productions",
-      "admission": "$3 · kids free",
-      "link": "https://cardshows.gg/events/cps-productions-card-show-tiverton-2026-12-29",
-      "verified": "2026-12-28",
-      "notes": "Tuesday night show with a prize draw. Games aren't listed.",
-      "source": {
-        "title": "TCDB card shows",
-        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=42155"
-      }
-    },
     {
       "date": "2026-12-31",
       "time": "6 – 11 pm",
@@ -498,7 +435,6 @@
       "link": "https://cardshows.gg/events/amarante-s-sports-tcg-card-show-new-haven-2027-01-02",
       "verified": "2026-12-28",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "A long drive, listed for its size. Only one listing found, so check first."
     },
     {
@@ -1060,7 +996,6 @@
       "link": "https://cardshows.gg/events/the-better-card-show-quincy-2027-02-06",
       "verified": "2026-12-28",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "Next monthly date of this Pokémon-focused show, on Flowing Fists release day. Only one listing so far."
     },
     {
@@ -1077,7 +1012,6 @@
       "link": "https://cardshows.gg/events/hard-hittin-card-shows-at-foxwoods-mashantucket-2027-02-07",
       "verified": "2026-12-28",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "Very large casino show. A second listing shows a smaller Feb 6 date, so confirm the day before you go."
     }
   ],
@@ -1161,7 +1095,7 @@
   },
   "risks": [
     "Price trackers can be out of date. Check recent sold listings before you pay up for sealed product.",
-    "More supply is coming: Walmart's Dec 29 drawing adds Prismatic and Destined Rivals ETBs, GameStop lists a 30th Celebration tin for Jan 8, and Target has drawing pages up for the 30th UPC and Delta Reign ETB.",
+    "More supply is coming: Walmart’s Tue Dec 29 drawing added Prismatic and Destined Rivals ETBs, GameStop lists a 30th Celebration tin for Fri Jan 8, and Target has drawing pages up for the 30th UPC and Delta Reign ETB.",
     "Fake PSA slab labels are sold online, some with real cert numbers. Compare the card in hand to the photo on PSA’s cert page.",
     "Scams: preorder scams, new accounts listing below market, and fake drop alerts that steal logins."
   ],
@@ -1249,6 +1183,10 @@
     {
       "title": "Cardwire: Valentine's Box, Walmart queue and eBay presales",
       "url": "https://cardwire.com/wire/2026-12-29-pokemon-s-15-valentine-s-box-presells-around-62-on-ebay"
+    },
+    {
+      "title": "Cardwire: Walmart Pokémon drawings and drops",
+      "url": "https://cardwire.com/article/walmart-pokemon-cards"
     }
   ],
   "creators": [
