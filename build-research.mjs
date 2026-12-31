@@ -11,7 +11,10 @@
 // feeds.json   Latest videos from the tracked YouTube creators (public channel
 //              feeds), for the Claude research tasks. (Reddit blocks GitHub, so
 //              it isn't read.)
-//              Titles, dates, links and descriptions only.
+//              Titles, dates, links and descriptions only. YouTube's feeds go
+//              down now and then, so each channel is tried 3 times. If it still
+//              fails, the last good list is used, with status "saved copy" and
+//              the time it was read ("savedAt"). It's kept in price-cache/.
 //
 // Past prices: each day's prices are kept in price-cache/ for 10 days. TCGCSV's
 // price archive is only downloaded for a day that isn't saved yet, and never twice.
@@ -50,8 +53,12 @@ const CREATORS = [
   { name: 'Alpha Investments (Rudy)', game: 'pokemon', handle: 'AlphaInvestments69', id: 'UCTp-iVOtTrKau0skmfZlo5Q' },
   { name: 'Danny Phantump', game: 'pokemon', handle: 'DannyPhantump', id: 'UCcWWKSAKzPkwGCr7B7QJ1hA' },
   { name: 'PokeNE', game: 'pokemon', handle: 'PokeNE_Pokemon', id: 'UCmsaaIoiGBvvt22HELiqlfA' },
+  { name: 'PokeBeard', game: 'pokemon', handle: 'pokebeardtcg', id: 'UCqzXp7LclD9t_uHErntQh-g' },
   { name: 'One Piece of Insight', game: 'onepiece', handle: 'OnePieceofInsight', id: 'UCkBxtWqLvEoyHtCw-y44UpA' },
 ];
+
+// Seconds to wait before each try at the channels that haven't answered yet.
+const FEED_WAITS = (process.env.FEED_WAITS || '0,20,60').split(',').map(Number);
 
 async function get(url, { asText = false, tries = 3, quiet = false } = {}) {
   for (let i = 0; i < tries; i++) {
@@ -225,27 +232,56 @@ async function channelId(c) {
   return m ? m[1] : null;
 }
 
-async function creatorFeed(c, since) {
+// Reads one channel. Returns its recent videos, or null if YouTube didn't answer
+// properly (an outage can be an error page or an empty feed).
+async function readChannel(c, since) {
   const id = await channelId(c);
-  const base = { name: c.name, game: c.game, channel: `https://www.youtube.com/@${c.handle}` };
-  if (!id) return { ...base, status: 'channel not reachable', videos: [] };
-  const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { asText: true, quiet: true });
-  if (!xml) return { ...base, status: 'feed not reachable', videos: [] };
-  const videos = xml.split('<entry>').slice(1).map(e => ({
+  if (!id) return null;
+  const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { asText: true, quiet: true, tries: 1 });
+  if (!xml || !xml.includes('<entry>')) return null;
+  return xml.split('<entry>').slice(1).map(e => ({
     title: tag(e, 'title'),
     published: tag(e, 'published').slice(0, 10),
     url: (e.match(/<link rel="alternate" href="([^"]+)"/) || [])[1] || '',
     description: tag(e, 'media:description').slice(0, 800),
   })).filter(v => v.published >= since).slice(0, 8);
-  return { ...base, status: 'ok', videos };
 }
 
+// The last good list for each channel: { handle: { savedAt, videos } }
+const FEED_COPY = path.join(CACHE, 'feeds-last-good.json');
+function readFeedCopy() {
+  try { return JSON.parse(fs.readFileSync(FEED_COPY, 'utf8')) || {}; } catch { return {}; }
+}
+
+const FEED_NOTE = 'Every channel listed here is tracked. "ok" = read at "updated". "saved copy" = YouTube did not answer, so these are the videos as of "savedAt" and newer ones may be missing. "feed not reachable" = no videos to show.';
+
 async function buildFeeds() {
+  const now = new Date().toISOString();
   const since = iso(new Date(Date.now() - 30 * DAY));
-  const creators = [];
-  for (const c of CREATORS) { creators.push(await creatorFeed(c, since)); await sleep(500); }
-  fs.writeFileSync('feeds.json', JSON.stringify({ updated: new Date().toISOString(), creators }, null, 1));
+  const fresh = new Map();
+  for (const wait of FEED_WAITS) {
+    const left = CREATORS.filter(c => !fresh.has(c.handle));
+    if (!left.length) break;
+    await sleep(wait * 1000);
+    for (const c of left) {
+      const videos = await readChannel(c, since).catch(() => null);
+      if (videos) fresh.set(c.handle, videos);
+      await sleep(500);
+    }
+  }
+  const copy = readFeedCopy();
+  const creators = CREATORS.map(c => {
+    const base = { name: c.name, game: c.game, channel: `https://www.youtube.com/@${c.handle}` };
+    const videos = fresh.get(c.handle);
+    if (videos) { copy[c.handle] = { savedAt: now, videos }; return { ...base, status: 'ok', videos }; }
+    const last = copy[c.handle];
+    if (last) return { ...base, status: 'saved copy', savedAt: last.savedAt, videos: last.videos.filter(v => v.published >= since) };
+    return { ...base, status: 'feed not reachable', videos: [] };
+  });
+  fs.writeFileSync('feeds.json', JSON.stringify({ updated: now, note: FEED_NOTE, creators }, null, 1));
   console.log('feeds.json:', creators.map(c => `${c.name} ${c.status} (${c.videos.length})`).join(', '));
+  fs.mkdirSync(CACHE, { recursive: true });
+  fs.writeFileSync(FEED_COPY, JSON.stringify(copy));
 }
 
 await buildMovers().catch(e => console.warn('movers failed:', e.message));
