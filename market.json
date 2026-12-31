@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "week": "Week of Dec 28, 2026 – Jan 3, 2027",
   "area": "Drive times are from Providence, RI",
-  "headline": "Quiet New Year’s week: no new Walmart drawing or queue announced as of Wed Dec 30. Sell sealed into strength at this week’s shows (Warwick Thu Dec 31, Dartmouth Mall Sat Jan 2–Sun Jan 3) and watch GameStop’s 30th Celebration Tin on Fri Jan 8.",
+  "headline": "New Year’s weekend is for selling: no big-chain drawing or queue is announced through Sun Jan 10 (checked Thu Dec 31). Best shows: Warwick Thu Dec 31, Dedham Fri Jan 1, and the free Dartmouth Mall Card Con Sat Jan 2–Sun Jan 3.",
   "keyPoints": [
-    "No Walmart drawing or queue has been announced after Tue Dec 29 (checked Wed Dec 30, Cardwire and TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
-    "Shows this week: Pokémart Expo's New Year's Party in Warwick on Thu Dec 31 (6–11 pm, ~15 min), the Dedham Pokémon & TCG show on Fri Jan 1 (4:15 pm), Cards After Dark in Westport on Sat Jan 2 (5 pm), and the free 100+ table New England's Card Con at Dartmouth Mall on Sat Jan 2–Sun Jan 3.",
-    "Sell into strength (TCGplayer, Tue Dec 29): Prismatic Evolutions ETB about $146 (+8% in a week), Surging Sparks ETB about $147, Unova Heavy Hitters about $116 (+11%), 30th Celebration UPC (Day) about $325. The Prismatic Surprise Box is up 34% to about $85.",
-    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores on Fri Jan 1, GameStop’s 30th Celebration Tin lands Fri Jan 8 ($21.99 MSRP; retail ex tins sell near $51–53, about $17–19 profit at MSRP), and the Valentine’s Box follows Fri Jan 15 (GameStop now lists it at $49.99 and not available to order; about $28 profit at that price at the ~$101 TCGplayer market on Wed Dec 30, but a small loss at eBay’s ~$62 presale price).",
-    "Pokémon Day 2027 Collection (out Fri Jan 29) slid 24% in a week to about $30 (Tue Dec 29): now only about $8 profit even at the $14.99 MSRP. One Piece is soft too: the TCGIndex One Piece index is down 3.8% over 30 days (Mon Dec 28)."
+    "Weekend plan (Fri Jan 1–Sun Jan 3): sell, don’t chase retail. Best stops: Dedham Pokémon & TCG show Fri Jan 1 (4:15 pm, $3, 70+ tables), Cards After Dark in Westport Sat Jan 2 (5 pm), and the free 100+ table New England’s Card Con at Dartmouth Mall Sat Jan 2–Sun Jan 3. Only retail hunt worth it: Unova Heavy Hitters at Best Buy for about $60 (about $29 profit at a show); pass at $80.",
+    "No Walmart drawing or queue, and no Target, Pokémon Center or Costco drop, is announced through Sun Jan 10 (checked Thu Dec 31: Cardwire, Parlae, TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
+    "Sell into strength (TCGplayer, Tue Dec 29): Prismatic Evolutions ETB about $146, Surging Sparks ETB about $147, Unova Heavy Hitters about $116 (+11%), Black Bolt Booster Bundle about $102, 30th Celebration UPC Day about $325 and Night about $372. Delta Reign ETB bounced 19% to about $86.",
+    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores Fri Jan 1. GameStop’s 30th Celebration Tin page now shows $69.99 and not available (Thu Dec 31), and the Fri Jan 8 date is unconfirmed: at $69.99 it loses about $33 at a show, so it only works near the $21.99 MSRP. The Valentine’s Box follows Fri Jan 15 (GameStop $49.99, not available to order).",
+    "Skip Pokémon Day 2027 Collection preorders for now: the market fell 24% in a week to about $30 (Tue Dec 29), only about $8 profit even at Best Buy’s $14.99. One Piece boxes firmed up: OP-17 about $227 (+8%) and OP-18 about $169 (+6%) in a week."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -88,10 +88,10 @@
       "game": "pokemon",
       "msrp": 59.99,
       "retail": "not found",
-      "market": 297.96,
-      "change": "+0.5% in 7 days",
+      "market": 315.82,
+      "change": "+3.2% in 7 days",
       "trend": "steady",
-      "note": "Flat again this week and still far under its $504 high."
+      "note": "Edged up but still far under its $504 high."
     },
     {
       "name": "30th Celebration Ultra-Premium Collection (Day)",
@@ -102,10 +102,10 @@
       "game": "pokemon",
       "msrp": 179.99,
       "retail": "$225–$250",
-      "market": 324.2,
-      "change": "+7.7% in 7 days",
-      "trend": "up",
-      "note": "Up 8% this week. Target has $249.99 drawing pages posted, so more supply is likely. The Night version is about $352."
+      "market": 325.09,
+      "change": "+0.9% in 7 days",
+      "trend": "steady",
+      "note": "Held near $325. Target has $249.99 drawing pages posted, so more supply is likely. The Night version is about $372."
     },
     {
       "name": "Destined Rivals ETB",
@@ -116,10 +116,10 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$69.97–$99.99",
-      "market": 120.16,
-      "change": "+7.9% in 7 days",
-      "trend": "up",
-      "note": "Up 8% this week. Walmart's Dec 29 drawing at $69.97 adds supply, so sell soon."
+      "market": 118.68,
+      "change": "+2.8% in 7 days",
+      "trend": "steady",
+      "note": "Cooled after last week’s jump. Walmart’s Dec 29 drawing at $69.97 added supply, so sell soon."
     },
     {
       "name": "Prismatic Evolutions ETB",
@@ -130,8 +130,8 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$69 (Walmart drawing Dec 29)",
-      "market": 148.94,
-      "change": "+12.1% in 7 days",
+      "market": 145.77,
+      "change": "+8.4% in 7 days",
       "trend": "up",
       "note": "Up 12% this week. Walmart's Dec 29 drawing adds supply, so selling at a show is fine."
     },
@@ -144,8 +144,8 @@
       "game": "pokemon",
       "msrp": null,
       "retail": "not found",
-      "market": 133.73,
-      "change": "+0.2% in 7 days",
+      "market": 137.71,
+      "change": "−0.4% in 7 days",
       "trend": "steady",
       "note": "Flat. Fine to hold."
     },
@@ -157,10 +157,10 @@
       "game": "pokemon",
       "msrp": 59.99,
       "retail": "$60–$150",
-      "market": 118.48,
-      "change": "+12.8% in 7 days",
+      "market": 115.95,
+      "change": "+11.2% in 7 days",
       "trend": "up",
-      "note": "Up 13% this week. Good at about $60, thin at $80."
+      "note": "Up 11% this week. Good at Best Buy’s $59.99, thin at $80."
     },
     {
       "name": "Delta Reign ETB",
@@ -171,10 +171,10 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$59.99 (Target drawing page, no date) – $62",
-      "market": 72.68,
-      "change": "+8.2% in 7 days",
-      "trend": "steady",
-      "note": "Bounced 8%, but still loses about $6 at a show at Target's $59.99 after tax. Don't buy at retail; sell into the bounce."
+      "market": 85.93,
+      "change": "+18.7% in 7 days",
+      "trend": "up",
+      "note": "Jumped 19%. At Target’s $59.99 drawing price it now makes about $5 at a show, so it’s still no retail buy; sell into the bounce."
     },
     {
       "name": "One Piece OP-18 The Dominance of God Booster Box",
@@ -185,10 +185,10 @@
       "game": "onepiece",
       "msrp": null,
       "retail": "not found",
-      "market": 166.03,
-      "change": "+1.7% in 7 days",
+      "market": 169.2,
+      "change": "+5.9% in 7 days",
       "trend": "steady",
-      "note": "Leveled off after its post-release slide. Still wait before buying."
+      "note": "Recovering after its post-release slide. Still wait before buying."
     },
     {
       "name": "One Piece OP-15 Adventure on Kami’s Island Booster Box",
@@ -199,13 +199,66 @@
       "game": "onepiece",
       "msrp": null,
       "retail": "not found",
-      "market": 252.29,
-      "change": "+1.3% in 7 days",
+      "market": 249.05,
+      "change": "−0.3% in 7 days",
       "trend": "steady",
       "note": "Still the strongest of these One Piece boxes; its alt-art singles (Sabo, Lucy) jumped this week."
     }
   ],
-  "buys": [],
+  "buys": [
+    {
+      "name": "Unova Heavy Hitters Premium Collection",
+      "game": "pokemon",
+      "retail": 59.99,
+      "retailRange": "$59.99–$80 (store), up to $150 at GameStop",
+      "retailStores": [
+        {
+          "store": "Best Buy",
+          "price": 59.99,
+          "seller": "the store itself",
+          "stock": ""
+        },
+        {
+          "store": "Target",
+          "price": 79.99,
+          "seller": "the store itself",
+          "stock": "Drawing"
+        },
+        {
+          "store": "Walmart",
+          "price": 79.99,
+          "seller": "the store itself",
+          "stock": "Drawing"
+        }
+      ],
+      "retailChecked": "2026-12-30",
+      "msrp": 59.99,
+      "resale": 115.95,
+      "where": "Best Buy stores; Target and Walmart drawings when they run",
+      "note": "At Best Buy’s $59.99 plus tax it makes about $29 at a show (80% of the ~$116 market). At the $80 drawing price it makes only about $7, so pass there."
+    },
+    {
+      "name": "Pokémon Day 2027 Collection (preorder)",
+      "game": "pokemon",
+      "retail": 14.99,
+      "retailRange": "$14.99",
+      "retailStores": [
+        {
+          "store": "Best Buy",
+          "price": 14.99,
+          "seller": "the store itself",
+          "stock": "Preorder"
+        }
+      ],
+      "retailChecked": "2026-12-31",
+      "skip": true,
+      "skipWhy": "Preorder price fell 24% in a week; wait for release day.",
+      "msrp": 14.99,
+      "resale": 29.77,
+      "where": "Best Buy reservation; out Fri Jan 29",
+      "note": "At $14.99 plus tax it makes about $8 at a show (80% of the ~$30 market), and the price is still sliding."
+    }
+  ],
   "holdIdeas": [
     "Prismatic Evolutions sealed keeps climbing: the ETB is about $149 (+12%), the Booster Bundle about $99 (+25%) and the Surprise Box about $85 (+50%) in a week (Sun Dec 27).",
     "Older cards are still beating new ones: big 7-day gains were vintage singles like Expedition Abra and Call of Legends Dialga, while Delta Reign was the weakest set on Tallgrass (−6.2%, Dec 19).",
@@ -223,16 +276,22 @@
       "products": [
         {
           "name": "30th Celebration Tin",
-          "retail": "not found",
+          "retail": "GameStop $69.99 (not available, Thu Dec 31)",
           "msrp": "$21.99",
           "photos": [
             718673,
             718674
           ],
-          "photoNote": "Styles may vary: you get either the Greninja ex or the Sylveon ex tin."
+          "photoNote": "Styles may vary: you get either the Greninja ex or the Sylveon ex tin.",
+          "links": [
+            {
+              "store": "GameStop",
+              "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-tin-styles-may-vary/453350.html"
+            }
+          ]
         }
       ],
-      "tip": "Date from GameStop’s product page. At the $21.99 MSRP plus tax, a retail-version ex tin (~$51–53 on Tue Dec 29) makes about $17–19 at a show; more supply may push tin prices down."
+      "tip": "The Fri Jan 8 date is unconfirmed (TCG Drop Radar). GameStop’s page shows $69.99 and not available on Thu Dec 31: at that price it loses about $33 at a show, while near the $21.99 MSRP a retail ex tin (~$51–53) makes about $17–19."
     },
     {
       "date": "2027-01-15",
@@ -262,17 +321,25 @@
       "date": "2027-01-29",
       "game": "pokemon",
       "type": "Preorder",
-      "stores": [],
+      "stores": [
+        "Best Buy"
+      ],
       "moreStores": true,
       "products": [
         {
           "name": "Pokémon Day 2027 Collection",
-          "retail": "not found",
+          "retail": "Best Buy $14.99 (reservation)",
           "msrp": "$14.99",
-          "tcgId": 736404
+          "tcgId": 736404,
+          "links": [
+            {
+              "store": "Best Buy",
+              "url": "https://www.bestbuy.com/product/trading-card-game-pokemon-day-2027-collection/JJG2TL8YJV"
+            }
+          ]
         }
       ],
-      "tip": "No store price verified yet. The preorder market fell to about $30 (Tue Dec 29, down 24% in a week), so it makes only about $8 at a show even at the $14.99 MSRP."
+      "tip": "Best Buy lists it at $14.99 by reservation. The preorder market fell to about $30 (Tue Dec 29, down 24% in a week), so it makes only about $8 at a show. Wait for release-day prices."
     },
     {
       "date": "2027-01-29",
@@ -367,7 +434,7 @@
         "title": "Treasure tickets",
         "url": "https://www.ontreasure.com/events/pokemart-expo-12312026"
       },
-      "verified": "2026-12-28",
+      "verified": "2026-12-31",
       "notes": "Best local TCG night of the week. cardshows.gg lists 70+ tables and free entry, but the organizer sells tickets on Treasure, so check the price first.",
       "tables": "70+"
     },
@@ -571,29 +638,6 @@
     {
       "date": "2027-01-09",
       "time": "9 am – 2 pm",
-      "name": "Pawtucket Card Show",
-      "venue": "Fallon Elementary School",
-      "address": "62 Lincoln Ave, Pawtucket, RI",
-      "where": "Fallon Elementary, Pawtucket, RI",
-      "drive": "~10 min",
-      "organizer": "Fallon PTA",
-      "games": [
-        "Sports"
-      ],
-      "tables": "40+",
-      "admission": "Free",
-      "link": "https://cardshows.gg/events/pawtucket-card-show-pawtucket-2027-01-09",
-      "source": {
-        "title": "TCDB card shows",
-        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=38706"
-      },
-      "verified": "2026-12-28",
-      "status": "unconfirmed",
-      "notes": "School fundraiser, about 90% sports cards. Dates conflict: cardshows.gg says Jan 9 and TCDB says Jan 16, so check with the school PTA. Posted vendor tables are $25, or $40 for two."
-    },
-    {
-      "date": "2027-01-09",
-      "time": "9 am – 2 pm",
       "name": "Bro-Bro Collectibles TCG, Sports & Memorabilia Show",
       "venue": "Our Lady of Lourdes Church",
       "address": "1650 Route 12, Gales Ferry, CT",
@@ -628,8 +672,10 @@
         "title": "TCDB card shows",
         "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=40989"
       },
-      "verified": "2026-12-24",
-      "notes": "Admission and games aren't listed."
+      "verified": "2026-12-31",
+      "notes": "Free entry, 70+ tables. Games aren't listed.",
+      "tables": "70+",
+      "admission": "Free"
     },
     {
       "date": "2027-01-09",
@@ -646,8 +692,46 @@
         "title": "TCDB card shows",
         "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=35139"
       },
-      "verified": "2026-12-24",
-      "notes": "Small local show."
+      "verified": "2026-12-31",
+      "notes": "Small local show. TCDB says Sat Jan 9 but cardshows.gg now says Sun Jan 10, so check first.",
+      "status": "unconfirmed"
+    },
+    {
+      "date": "2027-01-09",
+      "time": "10 am – 5 pm",
+      "name": "The Emerald Square Mall Card Show",
+      "venue": "Emerald Square Mall",
+      "address": "999 S Washington St, North Attleboro, MA",
+      "where": "Emerald Square Mall, North Attleboro, MA",
+      "drive": "~25 min",
+      "organizer": "Hometown Collectibles",
+      "games": [
+        "Sports",
+        "Pokémon"
+      ],
+      "admission": "Free",
+      "link": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=42545",
+      "verified": "2026-12-31",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Free mall show run by the mall's card shop. The listing's hours conflict and mention a Sunday session, so check first."
+    },
+    {
+      "date": "2027-01-10",
+      "time": "11 am – 4 pm",
+      "name": "Hard Hittin' @ The Truck Bar",
+      "venue": "The Truck Bar",
+      "address": "151 Webster Square Rd, Berlin, CT",
+      "where": "The Truck Bar, Berlin, CT",
+      "drive": "~1 hr 20 min",
+      "organizer": "Hard Hittin' Card Shows",
+      "tables": "110+",
+      "admission": "$5 · kids free",
+      "link": "https://cardshows.gg/events/hard-hittin-the-truck-bar-berlin-2027-01-10",
+      "verified": "2026-12-31",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "A long drive, listed for its size. Only one listing found."
     },
     {
       "date": "2027-01-12",
@@ -665,6 +749,44 @@
       "notes": "Tuesday night card event at a restaurant. Only one listing found, so call ahead."
     },
     {
+      "date": "2027-01-15",
+      "time": "6 – 10 pm",
+      "name": "Friday Night at the Den Trading Card Show",
+      "venue": "Wolves Den Sports Complex",
+      "where": "Wolves Den Sports Complex, Pembroke, MA",
+      "drive": "~50 min",
+      "organizer": "",
+      "tables": "70+",
+      "admission": "Free",
+      "link": "https://cardshows.gg/events/friday-night-at-the-den-trading-card-show-pembroke-2027-01-15",
+      "verified": "2026-12-31",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Friday night show with free entry. Only one listing found."
+    },
+    {
+      "date": "2027-01-16",
+      "time": "9 am – 2 pm",
+      "name": "Pawtucket Card Show",
+      "venue": "Fallon Elementary School",
+      "address": "62 Lincoln Ave, Pawtucket, RI",
+      "where": "Fallon Elementary, Pawtucket, RI",
+      "drive": "~10 min",
+      "organizer": "Fallon PTA",
+      "games": [
+        "Sports"
+      ],
+      "tables": "40+",
+      "admission": "Free",
+      "link": "https://cardshows.gg/events/pawtucket-card-show-pawtucket-2027-01-09",
+      "source": {
+        "title": "TCDB card shows",
+        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=38706"
+      },
+      "verified": "2026-12-31",
+      "notes": "School fundraiser, about 90% sports cards. cardshows.gg and TCDB now both say Sat Jan 16."
+    },
+    {
       "date": "2027-01-16",
       "time": "8:30 am – 2 pm",
       "name": "The Best Flippin' TCG Show",
@@ -676,14 +798,14 @@
       "games": [
         "TCG"
       ],
-      "tables": "80+",
+      "tables": "120+",
       "admission": "$5",
       "link": "https://cardshows.gg/events/the-best-flippin-tcg-show-woburn-2027-01-16",
       "source": {
         "title": "TCDB card shows",
         "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=36480"
       },
-      "verified": "2026-12-24",
+      "verified": "2026-12-31",
       "notes": "TCG edition of this promoter's monthly show."
     },
     {
@@ -710,7 +832,7 @@
     },
     {
       "date": "2027-01-17",
-      "time": "",
+      "time": "10 am – 4 pm",
       "name": "New England Card House Danvers",
       "venue": "DoubleTree by Hilton Danvers",
       "address": "50 Ferncroft Rd, Danvers, MA",
@@ -718,9 +840,11 @@
       "drive": "~1 hr 15 min",
       "organizer": "New England Card House",
       "link": "https://cardshows.gg/events/new-england-card-house-danvers-danvers-2027-01-17",
-      "verified": "2026-12-24",
+      "verified": "2026-12-31",
       "status": "unconfirmed",
-      "notes": "Same organizer as the 110-table Burlington Pokémon show. Hours and table count aren't posted yet."
+      "notes": "Same organizer as the 110-table Burlington Pokémon show. Hours and tables are now posted; still only one listing.",
+      "tables": "90+",
+      "admission": "$5"
     },
     {
       "date": "2027-01-17",
@@ -744,6 +868,25 @@
       },
       "verified": "2026-12-24",
       "notes": "The biggest show on this list. Hours are now posted."
+    },
+    {
+      "date": "2027-01-17",
+      "time": "9 am – 2 pm",
+      "name": "Pay It Forward Card Show",
+      "venue": "Leominster-Fitchburg Lodge of Elks",
+      "where": "Elks Lodge, Leominster, MA",
+      "drive": "~1 hr",
+      "organizer": "Pay It Forward Card Shows",
+      "tables": "60+",
+      "admission": "$3",
+      "link": "https://cardshows.gg/events/pay-it-forward-card-show-leominster-2027-01-17",
+      "source": {
+        "title": "TCDB card shows",
+        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=35274"
+      },
+      "verified": "2026-12-31",
+      "isNew": true,
+      "notes": "Monthly show near Fitchburg; on two listings."
     },
     {
       "date": "2027-01-18",
@@ -807,10 +950,10 @@
       "admission": "Free",
       "link": "https://cardshows.gg/events/sports-card-show-woonsocket-2027-01-21",
       "source": {
-        "title": "Treasure Hunter",
-        "url": "https://www.treasurehunter.show/shows/rhode-island"
+        "title": "cardshows.gg: Rhode Island",
+        "url": "https://cardshows.gg/events/pillar/usa/rhode-island"
       },
-      "verified": "2026-12-24",
+      "verified": "2026-12-31",
       "notes": "Weeknight show, sports-heavy."
     },
     {
@@ -852,6 +995,20 @@
       },
       "verified": "2026-12-24",
       "notes": "Day one of a two-day mall weekend. Sunday is the Pokémon day."
+    },
+    {
+      "date": "2027-01-23",
+      "time": "3 – 9 pm",
+      "name": "Cards After Dark",
+      "venue": "Taunton Conference Center",
+      "where": "Taunton Conference Center, Taunton, MA",
+      "drive": "~35 min",
+      "organizer": "Cards After Dark",
+      "link": "https://cardshows.gg/events/cards-after-dark-taunton-2027-01-23",
+      "verified": "2026-12-31",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "Evening show from the Westport organizer, on Flowing Fists prerelease weekend. Admission isn't posted yet."
     },
     {
       "date": "2027-01-24",
@@ -941,7 +1098,7 @@
       "drive": "~1 hr 10 min",
       "organizer": "The Collector Expo",
       "link": "https://cardshows.gg/events/the-collector-expo-medford-boston-medford-2027-01-25",
-      "verified": "2026-12-28",
+      "verified": "2026-12-31",
       "notes": "Large Monday night show, now on two listings. Admission isn't posted.",
       "tables": "150+",
       "source": {
@@ -967,6 +1124,23 @@
       },
       "verified": "2026-12-28",
       "notes": "Monthly show. Entry is $3 this time."
+    },
+    {
+      "date": "2027-01-30",
+      "time": "11 am – 4 pm",
+      "name": "Cardboard Culture Rocky Hill Card Show",
+      "venue": "Sheraton Hartford South",
+      "address": "100 Capitol Blvd, Rocky Hill, CT",
+      "where": "Sheraton Hartford South, Rocky Hill, CT",
+      "drive": "~1 hr 25 min",
+      "organizer": "Cardboard Culture",
+      "tables": "120+",
+      "admission": "$5 · kids free",
+      "link": "https://cardshows.gg/events/cardboard-culture-rocky-hill-card-show-rocky-hill-2027-01-30",
+      "verified": "2026-12-31",
+      "status": "unconfirmed",
+      "isNew": true,
+      "notes": "A long drive, listed for its size. Only one listing found."
     },
     {
       "date": "2027-01-31",
@@ -1010,9 +1184,9 @@
       "tables": "300+",
       "admission": "$15",
       "link": "https://cardshows.gg/events/hard-hittin-card-shows-at-foxwoods-mashantucket-2027-02-07",
-      "verified": "2026-12-28",
+      "verified": "2026-12-31",
       "status": "unconfirmed",
-      "notes": "Very large casino show. A second listing shows a smaller Feb 6 date, so confirm the day before you go."
+      "notes": "Very large casino show. A separate, smaller 30+ table Foxwoods show is listed for Sat Feb 6 ($12.50), so pick the right day."
     }
   ],
   "events": [
@@ -1050,8 +1224,7 @@
       "notes": "Handed out as prizes at League Challenges and other store tournaments; ask your store which events give them.",
       "link": "https://tcgdropradar.com/pokemon-tcg-drops-this-week/",
       "verified": "2026-12-28",
-      "status": "unconfirmed",
-      "isNew": true
+      "status": "unconfirmed"
     },
     {
       "date": "2027-01-23",
@@ -1095,7 +1268,7 @@
   },
   "risks": [
     "Price trackers can be out of date. Check recent sold listings before you pay up for sealed product.",
-    "More supply is coming: Walmart’s Tue Dec 29 drawing added Prismatic and Destined Rivals ETBs, GameStop lists a 30th Celebration tin for Fri Jan 8, and Target has drawing pages up for the 30th UPC and Delta Reign ETB.",
+    "More supply is coming: Walmart’s Tue Dec 29 drawing added Prismatic and Destined Rivals ETBs, and Target has drawing pages up for the 30th UPC and Delta Reign ETB. Sell sealed that has jumped this month instead of waiting.",
     "Fake PSA slab labels are sold online, some with real cert numbers. Compare the card in hand to the photo on PSA’s cert page.",
     "Scams: preorder scams, new accounts listing below market, and fake drop alerts that steal logins."
   ],
@@ -1187,6 +1360,22 @@
     {
       "title": "Cardwire: Walmart Pokémon drawings and drops",
       "url": "https://cardwire.com/article/walmart-pokemon-cards"
+    },
+    {
+      "title": "Cardwire: Unova Heavy Hitters store prices",
+      "url": "https://cardwire.com/article/unova-heavy-hitters-premium-collection"
+    },
+    {
+      "title": "Best Buy: Pokémon Day 2027 Collection",
+      "url": "https://www.bestbuy.com/product/trading-card-game-pokemon-day-2027-collection/JJG2TL8YJV"
+    },
+    {
+      "title": "GameStop: 30th Celebration Tin",
+      "url": "https://www.gamestop.com/toys-games/trading-cards/products/pokemon-trading-card-game-30th-celebration-tin-styles-may-vary/453350.html"
+    },
+    {
+      "title": "TCDB card shows: Massachusetts",
+      "url": "https://www.tcdb.com/CardShows.cfm?MODE=Location&State=MA&Country=United+States"
     }
   ],
   "creators": [
