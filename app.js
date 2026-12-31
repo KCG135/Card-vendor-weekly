@@ -479,16 +479,26 @@ function renderMovers(){
     const mx=Math.max(...list.map(x=>Math.abs(x.change)));
     $(id).innerHTML=list.map((x,i)=>{const key=`${g}|${t}|${up?'u':'d'}|${i}`,on=MOVSEL===key;
       const sub=[x.set,x.printing].filter(Boolean).join(' · ');
-      return `<div class="cvm-r${on?' on':''}" role="button" tabindex="0" aria-expanded="${on}" data-k="${key}"><span class="cvm-k">${i+1}</span><div class="cvm-n">${esc(x.name)}</div><div class="cvm-t"><div class="cvm-f ${up?'up':'dn'}" style="width:calc(${(Math.abs(x.change)/mx*100).toFixed(1)}% - 64px)"></div><span class="cvm-v">${up?'+':'−'}${Math.abs(x.change).toLocaleString('en-US',{maximumFractionDigits:0})}%</span></div></div>`+
-        (on?`<div class="cvm-d"><b>${esc(x.name)}</b><div class="muted small">${esc(sub)}</div><div class="small" style="margin-top:6px">${usd(x.old)} <span class="muted">${md(MOV.from)}</span> → ${usd(x.mid)} <span class="muted">${md(MOV.mid)}</span> → <b>${usd(x.now)}</b> <span class="muted">${md(MOV.to)}</span></div><div class="row" style="margin-top:8px"><button class="btn" type="button" data-calc="${key}">Open in calculator</button><a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">TCGplayer ↗</a></div></div>`:'');
+      return `<div class="cvm-r${on?' on':''}" role="button" tabindex="0" aria-expanded="${on}" data-k="${key}"><span class="cvm-k">${i+1}</span><span class="thumb">${imgTag(exactChain({tcgId:x.productId},false),'','📦','loading="lazy"')}</span><div class="cvm-n">${esc(x.name)}</div><div class="cvm-t"><div class="cvm-f ${up?'up':'dn'}" style="width:calc(${(Math.abs(x.change)/mx*100).toFixed(1)}% - 64px)"></div><span class="cvm-v">${up?'+':'−'}${Math.abs(x.change).toLocaleString('en-US',{maximumFractionDigits:0})}%</span></div></div>`+
+        (on?`<div class="cvm-d"><button type="button" class="thumb cvm-p" data-mz="${key}" aria-label="Bigger photo of ${esc(x.name)}">${imgTag(exactChain({tcgId:x.productId},true).slice(1),'','📦')}</button><div class="cvm-i"><b>${esc(x.name)}</b><div class="muted small">${esc(sub)}</div><div class="small" style="margin-top:6px">${usd(x.old)} <span class="muted">${md(MOV.from)}</span> → ${usd(x.mid)} <span class="muted">${md(MOV.mid)}</span> → <b>${usd(x.now)}</b> <span class="muted">${md(MOV.to)}</span></div><div class="row" style="margin-top:8px"><button class="btn" type="button" data-calc="${key}">Open in calculator</button><a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">TCGplayer ↗</a></div></div></div>`:'');
     }).join('');
   };
   one(L.gainers||[],true,'#cvm-up');one(L.losers||[],false,'#cvm-dn');
+}
+/* tap the photo in an open row: same big-photo window as Restocks */
+function openMoverZoom(k){
+  const x=moverAt(k),z=$('#zoom'),zi=z.querySelector('.zi');if(!x)return;
+  zi.classList.remove('multi');zi.innerHTML=imgTag(exactChain({tcgId:x.productId},true),x.name,'Photo not available yet');
+  z.querySelector('.zn').hidden=true;z.querySelector('h3').textContent=x.name;
+  z.querySelector('p').innerHTML=`${esc([x.set,x.printing].filter(Boolean).join(' · '))} · <i>${usd(x.now)}</i>`;
+  z.querySelector('.zb').innerHTML=`<a href="${esc(x.url)}" target="_blank" rel="noopener">TCGplayer ›</a><button type="button" data-close>Close</button>`;
+  z.showModal();
 }
 function moverAt(k){const [g,t,d,i]=k.split('|');return ((MOV[g]||{})[t]||{})[d==='u'?'gainers':'losers'][+i]}
 for(const id of ['#cvm-up','#cvm-dn'])$(id).addEventListener('click',e=>{
   const c=e.target.closest('[data-calc]');
   if(c){const x=moverAt(c.dataset.calc);pick({name:x.name,num:x.number,meta:[x.set,x.printing].filter(Boolean).join(' · '),p:x.now,url:x.url});$('#calc').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const mz=e.target.closest('[data-mz]');if(mz){openMoverZoom(mz.dataset.mz);return}
   const r=e.target.closest('.cvm-r');if(!r)return;MOVSEL=MOVSEL===r.dataset.k?null:r.dataset.k;renderMovers();
 });
 for(const id of ['#cvm-up','#cvm-dn'])$(id).addEventListener('keydown',e=>{const r=e.target.closest('.cvm-r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
