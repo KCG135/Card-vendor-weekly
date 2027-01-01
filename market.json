@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "week": "Week of Dec 28, 2026 – Jan 3, 2027",
   "area": "Drive times are from Providence, RI",
-  "headline": "New Year’s weekend is for selling: no big-chain drawing or queue is announced through Sun Jan 10 (checked Thu Dec 31). Best shows: Warwick Thu Dec 31, Dedham Fri Jan 1, and the free Dartmouth Mall Card Con Sat Jan 2–Sun Jan 3.",
+  "headline": "New Year’s weekend is for selling: no big-chain drawing or queue is announced through Sun Jan 10 (checked Fri Jan 1). Best shows: Dedham Fri Jan 1 and the free Dartmouth Mall Card Con Sat Jan 2–Sun Jan 3. December’s Month in Review is up.",
   "keyPoints": [
-    "Weekend plan (Fri Jan 1–Sun Jan 3): sell, don’t chase retail. Best stops: Dedham Pokémon & TCG show Fri Jan 1 (4:15 pm, $3, 70+ tables), Cards After Dark in Westport Sat Jan 2 (5 pm), and the free 100+ table New England’s Card Con at Dartmouth Mall Sat Jan 2–Sun Jan 3. Only retail hunt worth it: Unova Heavy Hitters at Best Buy for about $60 (about $29 profit at a show); pass at $80.",
-    "No Walmart drawing or queue, and no Target, Pokémon Center or Costco drop, is announced through Sun Jan 10 (checked Thu Dec 31: Cardwire, Parlae, TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
-    "Sell into strength (TCGplayer, Tue Dec 29): Prismatic Evolutions ETB about $146, Surging Sparks ETB about $147, Unova Heavy Hitters about $116 (+11%), Black Bolt Booster Bundle about $102, 30th Celebration UPC Day about $325 and Night about $372. Delta Reign ETB bounced 19% to about $86.",
+    "Weekend plan (Fri Jan 1–Sun Jan 3): sell, don’t chase retail. Best stops: Dedham Pokémon & TCG show Fri Jan 1 (4:15 pm, $3, 70+ tables), Cards After Dark in Westport Sat Jan 2 (5 pm), and the free 100+ table New England’s Card Con at Dartmouth Mall Sat Jan 2–Sun Jan 3. Only retail hunt worth it: Unova Heavy Hitters at Best Buy for about $60 (about $25 profit at a show); pass at $80.",
+    "No Walmart drawing or queue, and no Target, Pokémon Center or Costco drop, is announced through Sun Jan 10 (checked Fri Jan 1: Cardwire, TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
+    "Sell into strength (TCGplayer, Thu Dec 31): Prismatic Evolutions ETB about $143, Surging Sparks ETB about $145, Destined Rivals ETB about $114, Unova Heavy Hitters about $112, Black Bolt Booster Bundle about $102, 30th Celebration UPC Day about $327 and Night about $361.",
     "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores Fri Jan 1. GameStop’s 30th Celebration Tin page now shows $69.99 and not available (Thu Dec 31), and the Fri Jan 8 date is unconfirmed: at $69.99 it loses about $33 at a show, so it only works near the $21.99 MSRP. The Valentine’s Box follows Fri Jan 15 (GameStop $49.99, not available to order).",
-    "Skip Pokémon Day 2027 Collection preorders for now: the market fell 24% in a week to about $30 (Tue Dec 29), only about $8 profit even at Best Buy’s $14.99. One Piece boxes firmed up: OP-17 about $227 (+8%) and OP-18 about $169 (+6%) in a week."
+    "Skip Pokémon Day 2027 Collection preorders for now: the market fell about 20% in a week to about $30 (Thu Dec 31), only about $8 profit even at Best Buy’s $14.99. One Piece boxes firmed up: OP-18 about $176 (+10%) and OP-17 about $236 (+10%) in a week."
   ],
   "rules": {
     "psaFee": 39.99,
@@ -171,10 +171,10 @@
       "game": "pokemon",
       "msrp": 49.99,
       "retail": "$59.99 (Target drawing page, no date) – $62",
-      "market": 85.93,
-      "change": "+18.7% in 7 days",
+      "market": 79.62,
+      "change": "+24.9% in 7 days",
       "trend": "up",
-      "note": "Jumped 19%. At Target’s $59.99 drawing price it now makes about $5 at a show, so it’s still no retail buy; sell into the bounce."
+      "note": "Up sharply this week but off its Tue Dec 29 high of about $86. At Target’s $59.99 drawing price it about breaks even at a show, so it’s still no retail buy; sell into the bounce."
     },
     {
       "name": "One Piece OP-18 The Dominance of God Booster Box",
@@ -185,8 +185,8 @@
       "game": "onepiece",
       "msrp": null,
       "retail": "not found",
-      "market": 169.2,
-      "change": "+5.9% in 7 days",
+      "market": 176.4,
+      "change": "+10.3% in 7 days",
       "trend": "steady",
       "note": "Recovering after its post-release slide. Still wait before buying."
     },
@@ -199,8 +199,8 @@
       "game": "onepiece",
       "msrp": null,
       "retail": "not found",
-      "market": 249.05,
-      "change": "−0.3% in 7 days",
+      "market": 244.25,
+      "change": "−3.7% in 7 days",
       "trend": "steady",
       "note": "Still the strongest of these One Piece boxes; its alt-art singles (Sabo, Lucy) jumped this week."
     }
@@ -233,9 +233,9 @@
       ],
       "retailChecked": "2026-12-30",
       "msrp": 59.99,
-      "resale": 115.95,
+      "resale": 112.06,
       "where": "Best Buy stores; Target and Walmart drawings when they run",
-      "note": "At Best Buy’s $59.99 plus tax it makes about $29 at a show (80% of the ~$116 market). At the $80 drawing price it makes only about $7, so pass there."
+      "note": "At Best Buy’s $59.99 plus tax it makes about $25 at a show (80% of the ~$112 market). At the $80 drawing price it makes only about $4, so pass there."
     },
     {
       "name": "Pokémon Day 2027 Collection (preorder)",
@@ -252,9 +252,9 @@
       ],
       "retailChecked": "2026-12-31",
       "skip": true,
-      "skipWhy": "Preorder price fell 24% in a week; wait for release day.",
+      "skipWhy": "Preorder price fell about 20% in a week; wait for release day.",
       "msrp": 14.99,
-      "resale": 29.77,
+      "resale": 29.95,
       "where": "Best Buy reservation; out Fri Jan 29",
       "note": "At $14.99 plus tax it makes about $8 at a show (80% of the ~$30 market), and the price is still sliding."
     }
@@ -417,27 +417,6 @@
     }
   ],
   "shows": [
-    {
-      "date": "2026-12-31",
-      "time": "6 – 11 pm",
-      "name": "Pokémart Expo: New Year's Party",
-      "venue": "Teamworks Warwick",
-      "address": "170 Jefferson Blvd, Warwick, RI",
-      "where": "Teamworks Warwick, Warwick, RI",
-      "drive": "~15 min",
-      "organizer": "Pokémart Expo",
-      "games": [
-        "Pokémon"
-      ],
-      "link": "https://www.pokemartexpo.com/events/the-trading-card-market-expo-new-years-party",
-      "source": {
-        "title": "Treasure tickets",
-        "url": "https://www.ontreasure.com/events/pokemart-expo-12312026"
-      },
-      "verified": "2026-12-31",
-      "notes": "Best local TCG night of the week. cardshows.gg lists 70+ tables and free entry, but the organizer sells tickets on Treasure, so check the price first.",
-      "tables": "70+"
-    },
     {
       "date": "2027-01-01",
       "time": "4:15 – 9:15 pm",
@@ -713,7 +692,6 @@
       "link": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=42545",
       "verified": "2026-12-31",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "Free mall show run by the mall's card shop. The listing's hours conflict and mention a Sunday session, so check first."
     },
     {
@@ -730,7 +708,6 @@
       "link": "https://cardshows.gg/events/hard-hittin-the-truck-bar-berlin-2027-01-10",
       "verified": "2026-12-31",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "A long drive, listed for its size. Only one listing found."
     },
     {
@@ -761,7 +738,6 @@
       "link": "https://cardshows.gg/events/friday-night-at-the-den-trading-card-show-pembroke-2027-01-15",
       "verified": "2026-12-31",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "Friday night show with free entry. Only one listing found."
     },
     {
@@ -885,7 +861,6 @@
         "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=35274"
       },
       "verified": "2026-12-31",
-      "isNew": true,
       "notes": "Monthly show near Fitchburg; on two listings."
     },
     {
@@ -1007,7 +982,6 @@
       "link": "https://cardshows.gg/events/cards-after-dark-taunton-2027-01-23",
       "verified": "2026-12-31",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "Evening show from the Westport organizer, on Flowing Fists prerelease weekend. Admission isn't posted yet."
     },
     {
@@ -1139,7 +1113,6 @@
       "link": "https://cardshows.gg/events/cardboard-culture-rocky-hill-card-show-rocky-hill-2027-01-30",
       "verified": "2026-12-31",
       "status": "unconfirmed",
-      "isNew": true,
       "notes": "A long drive, listed for its size. Only one listing found."
     },
     {
@@ -1376,70 +1349,216 @@
     {
       "title": "TCDB card shows: Massachusetts",
       "url": "https://www.tcdb.com/CardShows.cfm?MODE=Location&State=MA&Country=United+States"
+    },
+    {
+      "title": "TCGIndex: Pokémon and One Piece 30-day change",
+      "url": "https://tcgindex.io"
+    },
+    {
+      "title": "PokeZentrum: English special set reported for April 2027",
+      "url": "https://pokezentrum.de/pokemon-karten-news/englisches-pokemon-tcg-spezialset-erscheint-im-april-2027/"
+    },
+    {
+      "title": "Cardwire: Pokémon and trading card news",
+      "url": "https://cardwire.com/"
     }
   ],
   "creators": [
     {
       "name": "Danny Phantump",
       "game": "pokemon",
-      "date": "2026-12-27",
+      "date": "2026-12-30",
       "call": "",
       "tags": [
-        "Vintage",
-        "Gen 2"
+        "2027 sets",
+        "Mega Parade"
       ],
-      "take": "Danny’s Dec 27 video, “GEN 2 TAKEOVER!”, looks at how vintage Gen 2 cards are performing. No plain buy or sell call.",
-      "url": "https://www.youtube.com/watch?v=ej--Kv_cpIs"
-    },
-    {
-      "name": "Alpha Investments (Rudy)",
-      "game": "pokemon",
-      "date": "2026-12-25",
-      "call": "",
-      "tags": [
-        "2027 outlook",
-        "Pokémon",
-        "Magic"
-      ],
-      "take": "Rudy’s Dec 25 video is titled “2027 Magic and Pokemon Market Crash.” The description gives no details or plain buy or sell call, so treat it as a headline only.",
-      "url": "https://www.youtube.com/watch?v=LTStMLkKsos"
-    },
-    {
-      "name": "Danny Phantump",
-      "game": "pokemon",
-      "date": "2026-12-23",
-      "call": "",
-      "tags": [
-        "Retail",
-        "Supply"
-      ],
-      "take": "Danny’s Dec 23 video asks whether buyers should stay loyal to local shops or shop around now that supply is growing. No plain buy or sell call.",
-      "url": "https://www.youtube.com/watch?v=Ac3DnNJOkNE"
-    },
-    {
-      "name": "One Piece of Insight",
-      "game": "onepiece",
-      "date": "2026-12-21",
-      "call": "",
-      "tags": [
-        "SP cards",
-        "2027 tier list"
-      ],
-      "take": "One Piece of Insight reviews how SP cards did in 2026 and updates the tier list for 2027.",
-      "url": "https://www.youtube.com/watch?v=xdK3KVDN-m0"
+      "take": "Danny’s Dec 30 video points to a PokeBeach report of a new English special set in April 2027 modeled on Japan’s Mega Parade. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=U9G-gQefhwE"
     },
     {
       "name": "PokeNE",
       "game": "pokemon",
-      "date": "2026-12-19",
+      "date": "2026-12-30",
       "call": "",
       "tags": [
-        "Card businesses",
-        "2027"
+        "Q1 2027",
+        "Leaks"
       ],
-      "take": "PokeNE’s Dec 19 video is titled “99% of Pokemon Card Businesses will END in 2027.” The description has only store and grading links, so treat it as a headline only.",
-      "url": "https://www.youtube.com/watch?v=0ceHW6tx_Rk"
+      "take": "PokeNE’s Dec 30 video, “Pokemon Leaked EVERYTHING for Q1 2027,” covers PokeBeach reports on early-2027 products. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=TScWN1pgcRI"
+    },
+    {
+      "name": "Alpha Investments (Rudy)",
+      "game": "pokemon",
+      "date": "2026-12-29",
+      "call": "",
+      "tags": [
+        "Market cycle"
+      ],
+      "take": "Rudy’s Dec 29 video is titled “6 Month - Bear Market Ends.” The description gives no details, so treat it as a headline only.",
+      "url": "https://www.youtube.com/watch?v=Ap-nn9Jrruc"
+    },
+    {
+      "name": "Danny Phantump",
+      "game": "pokemon",
+      "date": "2026-12-28",
+      "call": "",
+      "tags": [
+        "30th Celebration",
+        "UPC"
+      ],
+      "take": "Danny’s Dec 28 video asks why 30th Celebration products keep selling above retail and whether buying and opening the UPC makes sense. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=7hwPOf7xthY"
+    },
+    {
+      "name": "One Piece of Insight",
+      "game": "onepiece",
+      "date": "2026-12-28",
+      "call": "",
+      "tags": [
+        "Booster boxes",
+        "2027 tier list"
+      ],
+      "take": "One Piece of Insight looks back at how booster boxes did in 2026, grades their own predictions, and gives a 2027 tier list. No plain call on one product.",
+      "url": "https://www.youtube.com/watch?v=yExnPxEo6xc"
     }
   ],
-  "creatorsDisagree": ""
+  "creatorsDisagree": "",
+  "monthReview": {
+    "month": "December 2026",
+    "updated": "2027-01-01",
+    "sections": [
+      {
+        "title": "Biggest monthly movers: Pokémon",
+        "items": [
+          {
+            "text": "The overall Pokémon market rose about 2.5% over the 30 days to Dec 31 (TCGIndex), and about 8.9% over 90 days. The TCGCSV month-start archive couldn’t be downloaded, so item prices below compare mid-December to Thu Dec 31.",
+            "source": "TCGIndex",
+            "url": "https://tcgindex.io"
+          },
+          {
+            "text": "Destined Rivals ETB climbed from about $97 (Sun Dec 13) to about $114 (Thu Dec 31), up about 17%, even after Walmart’s Tue Dec 29 drawing at $69.97.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Delta Reign ETB went from about $69 (Sun Dec 20) to about $80 (Thu Dec 31), up about 15%, after touching about $86 on Tue Dec 29.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Pokémon Day 2027 Collection preorders fell from about $50 (Sun Dec 13) to about $30 (Thu Dec 31), down about 40%, toward its $14.99 price.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Flowing Fists Pokémon Center ETB preorders roughly halved, from about $389 (Sun Dec 13) to about $195 (Tue Dec 29).",
+            "source": "Card Vendor Weekly movers",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/movers.json"
+          }
+        ]
+      },
+      {
+        "title": "Biggest monthly movers: One Piece",
+        "items": [
+          {
+            "text": "The overall One Piece market slipped about 3% over the 30 days to Dec 31, and about 4.8% over 90 days (TCGIndex).",
+            "source": "TCGIndex",
+            "url": "https://tcgindex.io"
+          },
+          {
+            "text": "OP-15 Adventure on Kami’s Island box rose from about $216 (Sun Dec 13) to about $244 (Thu Dec 31), up about 13%, helped by alt-art Sabo and Lucy singles.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "OP-18 The Dominance of God box recovered from about $161 (Sun Dec 20) to about $176 (Thu Dec 31), up about 10%.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "OP-17 box gained about 10% in the last week of December to about $236 (Thu Dec 31).",
+            "source": "Card Vendor Weekly movers",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/movers.json"
+          },
+          {
+            "text": "New starter decks dropped fast after release: ST-37 fell from about $38 to about $19 in the week to Sun Dec 20, and ST-31 and ST-32 fell 21–27% in the last week of December.",
+            "source": "Card Vendor Weekly movers",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/movers.json"
+          }
+        ]
+      },
+      {
+        "title": "Sealed vs. singles",
+        "items": [
+          {
+            "text": "In Tallgrass’s week to Sat Dec 19, more modern Pokémon singles fell (956) than rose (667), while popular sealed ETBs like Destined Rivals and Prismatic Evolutions kept climbing through the month.",
+            "source": "Tallgrass",
+            "url": "https://tallgrass.io/en/market/reports/2026-12-19"
+          },
+          {
+            "text": "Prismatic Evolutions ETB went from about $135 (Tue Dec 22) to about $143 (Thu Dec 31), up about 6%.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          }
+        ]
+      },
+      {
+        "title": "How this month's plays did",
+        "items": [
+          {
+            "text": "Unova Heavy Hitters at Best Buy’s $59.99 held up: the market went from about $109 (Sun Dec 20) to about $112 (Thu Dec 31), about $25 profit at a show.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Skipping Pokémon Day 2027 preorders was right: the market fell from about $42 (Sun Dec 20) to about $30 (Thu Dec 31), so a $14.99 preorder now makes only about $8.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Walmart’s Tue Dec 29 drawing prices now work out to about $40 profit at a show for Prismatic Evolutions ETB ($69.00) and about $16 for Destined Rivals ETB ($69.97).",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Passing on Delta Reign ETB at Target’s $59.99 still looks right: even after its bounce to about $80 it only breaks even at a show.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "GameStop’s 30th Celebration Tin at $69.99 would lose about $34 at a show against the ~$51 retail ex tin market (Thu Dec 31); it only works near the $21.99 MSRP.",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          }
+        ]
+      },
+      {
+        "title": "Watch next month",
+        "items": [
+          {
+            "text": "Valentine’s Box releases Fri Jan 15 (ICv2): TCGplayer market about $99, but eBay presales were about $62 (Tue Dec 29), so expect the price to settle lower.",
+            "source": "Cardwire",
+            "url": "https://cardwire.com/wire/2026-12-29-pokemon-s-15-valentine-s-box-presells-around-62-on-ebay"
+          },
+          {
+            "text": "Flowing Fists prerelease events run Sat Jan 23–Sun Jan 31 before the Fri Feb 6 release; ETB preorders are about $71 and boxes about $164 (Thu Dec 31).",
+            "source": "Card Vendor Weekly sealed price list",
+            "url": "https://kcg135.github.io/Card-vendor-weekly/prices-sealed.json"
+          },
+          {
+            "text": "Pokémon Day 2027 Collection and One Piece EB-06 East Blue both arrive Fri Jan 29; EB-06 boxes are about $250 before release.",
+            "source": "ICv2",
+            "url": "https://icv2.com/articles/news/view/64116/pokemon-tcg-2027-product-release-calendar"
+          },
+          {
+            "text": "Reported, not official: an English special set based on Japan’s Mega x Mega Parade is expected Sat Apr 3, 2027, with boosters only in special products.",
+            "source": "PokeZentrum",
+            "url": "https://pokezentrum.de/pokemon-karten-news/englisches-pokemon-tcg-spezialset-erscheint-im-april-2027/"
+          }
+        ]
+      }
+    ]
+  }
 }
