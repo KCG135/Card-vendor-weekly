@@ -1,13 +1,13 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "week": "Week of Dec 28, 2026 – Jan 3, 2027",
   "area": "Drive times are from Providence, RI",
-  "headline": "New Year’s weekend is for selling: no big-chain drawing or queue is announced through Sun Jan 10 (checked Fri Jan 1). Best shows: Dedham Fri Jan 1 and the free Dartmouth Mall Card Con Sat Jan 2–Sun Jan 3. December’s Month in Review is up.",
+  "headline": "New Year’s weekend is for selling: no big-chain drawing or queue is announced through Sun Jan 10 (checked Fri Jan 1). Best show: the free Dartmouth Mall Card Con Sat Jan 2–Sun Jan 3. December’s Month in Review is up.",
   "keyPoints": [
-    "Weekend plan (Fri Jan 1–Sun Jan 3): sell, don’t chase retail. Best stops: Dedham Pokémon & TCG show Fri Jan 1 (4:15 pm, $3, 70+ tables), Cards After Dark in Westport Sat Jan 2 (5 pm), and the free 100+ table New England’s Card Con at Dartmouth Mall Sat Jan 2–Sun Jan 3. Only retail hunt worth it: Unova Heavy Hitters at Best Buy for about $60 (about $25 profit at a show); pass at $80.",
+    "Weekend plan (Sat Jan 2–Sun Jan 3): sell, don’t chase retail. Best stops: Cards After Dark in Westport Sat Jan 2 (5 pm), and the free 100+ table New England’s Card Con at Dartmouth Mall Sat Jan 2–Sun Jan 3. Only retail hunt worth it: Unova Heavy Hitters at Best Buy for about $60 (about $25 profit at a show); pass at $80.",
     "No Walmart drawing or queue, and no Target, Pokémon Center or Costco drop, is announced through Sun Jan 10 (checked Fri Jan 1: Cardwire, TCG Drop Radar). Walmart can add a 5–6 pm ET drawing or a 9 pm ET queue with little notice, so check walmart.com/shop/collectibles/draw and /queue.",
     "Sell into strength (TCGplayer, Thu Dec 31): Prismatic Evolutions ETB about $143, Surging Sparks ETB about $145, Destined Rivals ETB about $114, Unova Heavy Hitters about $112, Black Bolt Booster Bundle about $102, 30th Celebration UPC Day about $327 and Night about $361.",
-    "Coming up: Prize Pack Series Ten starts at Play! Pokémon stores Fri Jan 1. GameStop’s 30th Celebration Tin page now shows $69.99 and not available (Thu Dec 31), and the Fri Jan 8 date is unconfirmed: at $69.99 it loses about $33 at a show, so it only works near the $21.99 MSRP. The Valentine’s Box follows Fri Jan 15 (GameStop $49.99, not available to order).",
+    "Coming up: Prize Pack Series Ten started at Play! Pokémon stores Fri Jan 1. GameStop’s 30th Celebration Tin page now shows $69.99 and not available (Thu Dec 31), and the Fri Jan 8 date is unconfirmed: at $69.99 it loses about $33 at a show, so it only works near the $21.99 MSRP. The Valentine’s Box follows Fri Jan 15 (GameStop $49.99, not available to order).",
     "Skip Pokémon Day 2027 Collection preorders for now: the market fell about 20% in a week to about $30 (Thu Dec 31), only about $8 profit even at Best Buy’s $14.99. One Piece boxes firmed up: OP-18 about $176 (+10%) and OP-17 about $236 (+10%) in a week."
   ],
   "rules": {
@@ -417,52 +417,6 @@
     }
   ],
   "shows": [
-    {
-      "date": "2027-01-01",
-      "time": "4:15 – 9:15 pm",
-      "name": "New Year's Day Pokémon & TCG Show",
-      "venue": "Holiday Inn Boston-Dedham",
-      "address": "55 Ariadne Rd, Dedham, MA",
-      "where": "Holiday Inn, Dedham, MA",
-      "drive": "~35 min",
-      "organizer": "Cardboard Promotions",
-      "games": [
-        "Pokémon",
-        "One Piece",
-        "Magic"
-      ],
-      "tables": "70+",
-      "admission": "$3 · under 16 free",
-      "link": "https://cardshows.gg/events/new-years-day-pokemon-tcg-show-dedham-2027-01-01",
-      "source": {
-        "title": "TCDB card shows",
-        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=37132"
-      },
-      "verified": "2026-12-28",
-      "notes": "Evening TCG show. Now confirmed on more than one listing."
-    },
-    {
-      "date": "2027-01-01",
-      "time": "8:30 am – 2 pm",
-      "name": "New Year's Day Sports Card & Autograph Show",
-      "venue": "Holiday Inn Boston-Dedham",
-      "address": "55 Ariadne Rd, Dedham, MA",
-      "where": "Holiday Inn, Dedham, MA",
-      "drive": "~35 min",
-      "organizer": "Cardboard Promotions",
-      "games": [
-        "Sports"
-      ],
-      "tables": "80+",
-      "admission": "$3",
-      "link": "https://cardshows.gg/events/new-years-day-sports-card-autograph-show-dedham-2027-01-01",
-      "source": {
-        "title": "TCDB card shows",
-        "url": "https://www.tcdb.com/CardShows.cfm?MODE=VIEW&ID=37131"
-      },
-      "verified": "2026-12-24",
-      "notes": "Sports show in the morning. The TCG show follows at 4:15 pm."
-    },
     {
       "date": "2027-01-02",
       "time": "11 am – 4 pm",
@@ -1188,18 +1142,6 @@
       "verified": "2026-12-21"
     },
     {
-      "date": "2027-01-01",
-      "game": "pokemon",
-      "type": "Promo giveaway",
-      "name": "Play! Pokémon Prize Pack Series Ten",
-      "where": "Participating local game stores (Play! Pokémon)",
-      "promo": "Prize Pack Series Ten promo packs",
-      "notes": "Handed out as prizes at League Challenges and other store tournaments; ask your store which events give them.",
-      "link": "https://tcgdropradar.com/pokemon-tcg-drops-this-week/",
-      "verified": "2026-12-28",
-      "status": "unconfirmed"
-    },
-    {
       "date": "2027-01-23",
       "endDate": "2027-01-31",
       "game": "pokemon",
@@ -1365,6 +1307,18 @@
   ],
   "creators": [
     {
+      "name": "PokeNE",
+      "game": "pokemon",
+      "date": "2026-12-31",
+      "call": "",
+      "tags": [
+        "retail",
+        "scalping"
+      ],
+      "take": "PokeNE’s Thu Dec 31 video asks whether parents buying up Pokémon product are now worse for store shelves than scalpers. No plain buy or sell call.",
+      "url": "https://www.youtube.com/watch?v=RQ3jWvhbLRQ"
+    },
+    {
       "name": "Danny Phantump",
       "game": "pokemon",
       "date": "2026-12-30",
@@ -1398,18 +1352,6 @@
       ],
       "take": "Rudy’s Dec 29 video is titled “6 Month - Bear Market Ends.” The description gives no details, so treat it as a headline only.",
       "url": "https://www.youtube.com/watch?v=Ap-nn9Jrruc"
-    },
-    {
-      "name": "Danny Phantump",
-      "game": "pokemon",
-      "date": "2026-12-28",
-      "call": "",
-      "tags": [
-        "30th Celebration",
-        "UPC"
-      ],
-      "take": "Danny’s Dec 28 video asks why 30th Celebration products keep selling above retail and whether buying and opening the UPC makes sense. No plain buy or sell call.",
-      "url": "https://www.youtube.com/watch?v=7hwPOf7xthY"
     },
     {
       "name": "One Piece of Insight",
